@@ -1,0 +1,11 @@
+# Ignore backup and video files
+*.avi
+*.asv
+
+# Ignore MATLAB specific files
+*.fig
+*.mexw32
+*.mexw64
+*.slxc
+*.mdl.autosave
+
