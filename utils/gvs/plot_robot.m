@@ -1,23 +1,22 @@
 function [] = plot_robot(x,prop)
 
+
+
 figure;
 % Visualize the dynamic evolution of the robot
 writerObj = VideoWriter(prop.video_filename);
 writerObj.FrameRate = 30;
 open(writerObj);
-for i = 1:size(x,1)
-    i
+% times = prop.dt:N*prop.dt;
+% times = times + prop.dt;
+for i= 1:size(x,1)
+    % i = round(times(j)*100)
     % Compute points using forward kinematics for the current state
     [points,X_patch,Y_patch,Z_patch,g] = FK(x(i, 1:prop.ndof)', prop);
     
     title(prop.title)
     % axis equal;
-    xlim([-1 1]);
-    ylim([-1 1]);
-    zlim([-1 1]);
-    xlabel("X-axis");
-    ylabel("Y-axis");
-    zlabel("Z-axis");
+    
     grid on;
     
     plot3(0,0,0);
@@ -28,6 +27,13 @@ for i = 1:size(x,1)
     % ylim([-0.25 0.25]);
     % zlim([-0.25 1.25]);
     axis equal;
+
+    % xlim([0 1]);
+    % ylim([-0.2 0.2]);
+    % zlim([0 1.3]);
+    xlabel("X-axis");
+    ylabel("Y-axis");
+    zlabel("Z-axis");
     R = g(1:3, 1:3);  % Rotation matrix
     t = g(1:3, 4);    % Translation vector
     
@@ -46,6 +52,7 @@ for i = 1:size(x,1)
     quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
     
     % Labels
+    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+(i/100 -0.01)+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');

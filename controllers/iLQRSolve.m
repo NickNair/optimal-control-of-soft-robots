@@ -1,4 +1,4 @@
-function [X,U,Quus,Qus,Quxs,ddp]=ddpSolve(U0,x0,fd,derivatives,J,ddp,prop)
+function [X,U,Quus,Qus,Quxs,ddp]=iLQRSolve(U0,x0,fd,derivatives,J,ddp,prop)
 
 Nx = ddp.Nx;
 Nu = ddp.Nu;
@@ -13,7 +13,7 @@ for i=1:N
 end
 
 prev_cost = J(X,U,ddp);
-
+alpha = ddp.alpha;
 ddp.deriv_time = 0;
 start_time = tic ;
 % Start the algorithm
@@ -61,14 +61,10 @@ for itr=1:ddp.max_iters
 
     X_star(1,:) = X(1,:);
     for i=1:N
-        i
+        
         error = X_star(i,:)' - X(i,:)';
-        Qus{i}
-        Quus{i}
-        Quxs{i}
-        X_star(i,:)
-        U_star(i,:)
-        U_star(i,:) = U(i,:)' - inv(Quus{i})*(Qus{i} + Quxs{i}*error);
+        
+        U_star(i,:) = U(i,:)' - inv(Quus{i})*(alpha*Qus{i} + Quxs{i}*error);
         X_star(i+1,:) = (fd(X_star(i,:)',U_star(i,:)',prop))';
     end
     
@@ -97,5 +93,5 @@ ddp.U_ref = U;
 ddp.Quus  = Quus;
 ddp.Quxs  = Quxs;
 ddp.Qus   = Qus;
-
+ddp.total_costs = total_costs;
 end
