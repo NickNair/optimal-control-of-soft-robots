@@ -1,0 +1,6016 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: (MATLAB, The Mathworks, Inc. Version 23.2.0.2485118 \(R2023b\) Update 6. Operating System: Linux)
+%%Title: (/home/nicknair/Nikhil/Work/Systems and Control/Thesis/Thesis/code/plots_and_videos/SIP_iLQR_v2_1e6_bal_plots.eps)
+%%CreationDate: 2025-03-20T09:10:52
+%%Pages: (atend)
+%%BoundingBox:     0     0   413   319
+%%LanguageLevel: 3
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset (Apache XML Graphics Std ProcSet) 1.2 0
+%%Version: 1.2 0
+%%Copyright: (Copyright 2001-2003,2010 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+/bd{bind def}bind def
+/ld{load def}bd
+/GR/grestore ld
+/GS/gsave ld
+/RM/rmoveto ld
+/C/curveto ld
+/t/show ld
+/L/lineto ld
+/ML/setmiterlimit ld
+/CT/concat ld
+/f/fill ld
+/N/newpath ld
+/S/stroke ld
+/CC/setcmykcolor ld
+/A/ashow ld
+/cp/closepath ld
+/RC/setrgbcolor ld
+/LJ/setlinejoin ld
+/GC/setgray ld
+/LW/setlinewidth ld
+/M/moveto ld
+/re {4 2 roll M
+1 index 0 rlineto
+0 exch rlineto
+neg 0 rlineto
+cp } bd
+/_ctm matrix def
+/_tm matrix def
+/BT { _ctm currentmatrix pop matrix _tm copy pop 0 0 moveto } bd
+/ET { _ctm setmatrix } bd
+/iTm { _ctm setmatrix _tm concat } bd
+/Tm { _tm astore pop iTm 0 0 moveto } bd
+/ux 0.0 def
+/uy 0.0 def
+/F {
+  /Tp exch def
+  /Tf exch def
+  Tf findfont Tp scalefont setfont
+  /cf Tf def  /cs Tp def
+} bd
+/ULS {currentpoint /uy exch def /ux exch def} bd
+/ULE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add moveto  Tcx uy To add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/OLE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs add moveto Tcx uy To add cs add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/SOE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs 10 mul 26 idiv add moveto Tcx uy To add cs 10 mul 26 idiv add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/QT {
+/Y22 exch store
+/X22 exch store
+/Y21 exch store
+/X21 exch store
+currentpoint
+/Y21 load 2 mul add 3 div exch
+/X21 load 2 mul add 3 div exch
+/X21 load 2 mul /X22 load add 3 div
+/Y21 load 2 mul /Y22 load add 3 div
+/X22 load /Y22 load curveto
+} bd
+/SSPD {
+dup length /d exch dict def
+{
+/v exch def
+/k exch def
+currentpagedevice k known {
+/cpdv currentpagedevice k get def
+v cpdv ne {
+/upd false def
+/nullv v type /nulltype eq def
+/nullcpdv cpdv type /nulltype eq def
+nullv nullcpdv or
+{
+/upd true def
+} {
+/sametype v type cpdv type eq def
+sametype {
+v type /arraytype eq {
+/vlen v length def
+/cpdvlen cpdv length def
+vlen cpdvlen eq {
+0 1 vlen 1 sub {
+/i exch def
+/obj v i get def
+/cpdobj cpdv i get def
+obj cpdobj ne {
+/upd true def
+exit
+} if
+} for
+} {
+/upd true def
+} ifelse
+} {
+v type /dicttype eq {
+v {
+/dv exch def
+/dk exch def
+/cpddv cpdv dk get def
+dv cpddv ne {
+/upd true def
+exit
+} if
+} forall
+} {
+/upd true def
+} ifelse
+} ifelse
+} if
+} ifelse
+upd true eq {
+d k v put
+} if
+} if
+} if
+} forall
+d length 0 gt {
+d setpagedevice
+} if
+} bd
+/RE { % /NewFontName [NewEncodingArray] /FontName RE -
+  findfont dup length dict begin
+  {
+    1 index /FID ne
+    {def} {pop pop} ifelse
+  } forall
+  /Encoding exch def
+  /FontName 1 index def
+  currentdict definefont pop
+  end
+} bind def
+%%EndResource
+%%BeginResource: procset (Apache XML Graphics EPS ProcSet) 1.0 0
+%%Version: 1.0 0
+%%Copyright: (Copyright 2002-2003 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+/BeginEPSF { %def
+/b4_Inc_state save def         % Save state for cleanup
+/dict_count countdictstack def % Count objects on dict stack
+/op_count count 1 sub def      % Count objects on operand stack
+userdict begin                 % Push userdict on dict stack
+/showpage { } def              % Redefine showpage, { } = null proc
+0 setgray 0 setlinecap         % Prepare graphics state
+1 setlinewidth 0 setlinejoin
+10 setmiterlimit [ ] 0 setdash newpath
+/languagelevel where           % If level not equal to 1 then
+{pop languagelevel             % set strokeadjust and
+1 ne                           % overprint to their defaults.
+{false setstrokeadjust false setoverprint
+} if
+} if
+} bd
+/EndEPSF { %def
+count op_count sub {pop} repeat            % Clean up stacks
+countdictstack dict_count sub {end} repeat
+b4_Inc_state restore
+} bd
+%%EndResource
+%FOPBeginFontDict
+%%IncludeResource: font Courier-Oblique
+%%IncludeResource: font Courier-BoldOblique
+%%IncludeResource: font Courier-Bold
+%%IncludeResource: font ZapfDingbats
+%%IncludeResource: font Symbol
+%%IncludeResource: font Helvetica
+%%IncludeResource: font Helvetica-Oblique
+%%IncludeResource: font Helvetica-Bold
+%%IncludeResource: font Helvetica-BoldOblique
+%%IncludeResource: font Times-Roman
+%%IncludeResource: font Times-Italic
+%%IncludeResource: font Times-Bold
+%%IncludeResource: font Times-BoldItalic
+%%IncludeResource: font Courier
+%FOPEndFontDict
+%%BeginResource: encoding WinAnsiEncoding
+/WinAnsiEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle
+/parenleft /parenright /asterisk /plus /comma
+/hyphen /period /slash /zero /one
+/two /three /four /five /six
+/seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at
+/A /B /C /D /E
+/F /G /H /I /J
+/K /L /M /N /O
+/P /Q /R /S /T
+/U /V /W /X /Y
+/Z /bracketleft /backslash /bracketright /asciicircum
+/underscore /quoteleft /a /b /c
+/d /e /f /g /h
+/i /j /k /l /m
+/n /o /p /q /r
+/s /t /u /v /w
+/x /y /z /braceleft /bar
+/braceright /asciitilde /bullet /Euro /bullet
+/quotesinglbase /florin /quotedblbase /ellipsis /dagger
+/daggerdbl /circumflex /perthousand /Scaron /guilsinglleft
+/OE /bullet /Zcaron /bullet /bullet
+/quoteleft /quoteright /quotedblleft /quotedblright /bullet
+/endash /emdash /asciitilde /trademark /scaron
+/guilsinglright /oe /bullet /zcaron /Ydieresis
+/space /exclamdown /cent /sterling /currency
+/yen /brokenbar /section /dieresis /copyright
+/ordfeminine /guillemotleft /logicalnot /sfthyphen /registered
+/macron /degree /plusminus /twosuperior /threesuperior
+/acute /mu /paragraph /middot /cedilla
+/onesuperior /ordmasculine /guillemotright /onequarter /onehalf
+/threequarters /questiondown /Agrave /Aacute /Acircumflex
+/Atilde /Adieresis /Aring /AE /Ccedilla
+/Egrave /Eacute /Ecircumflex /Edieresis /Igrave
+/Iacute /Icircumflex /Idieresis /Eth /Ntilde
+/Ograve /Oacute /Ocircumflex /Otilde /Odieresis
+/multiply /Oslash /Ugrave /Uacute /Ucircumflex
+/Udieresis /Yacute /Thorn /germandbls /agrave
+/aacute /acircumflex /atilde /adieresis /aring
+/ae /ccedilla /egrave /eacute /ecircumflex
+/edieresis /igrave /iacute /icircumflex /idieresis
+/eth /ntilde /ograve /oacute /ocircumflex
+/otilde /odieresis /divide /oslash /ugrave
+/uacute /ucircumflex /udieresis /yacute /thorn
+/ydieresis
+] def
+%%EndResource
+%FOPBeginFontReencode
+/Courier-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Oblique exch definefont pop
+/Courier-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-BoldOblique exch definefont pop
+/Courier-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Bold exch definefont pop
+/Helvetica findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica exch definefont pop
+/Helvetica-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Oblique exch definefont pop
+/Helvetica-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Bold exch definefont pop
+/Helvetica-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-BoldOblique exch definefont pop
+/Times-Roman findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Roman exch definefont pop
+/Times-Italic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Italic exch definefont pop
+/Times-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Bold exch definefont pop
+/Times-BoldItalic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-BoldItalic exch definefont pop
+/Courier findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier exch definefont pop
+%FOPEndFontReencode
+%%EndProlog
+%%Page: 1 1
+%%PageBoundingBox: 0 0 413 319
+%%BeginPageSetup
+[1 0 0 -1 0 319] CT
+%%EndPageSetup
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 GC
+N
+0 0 579 448 re
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 GC
+N
+0 0 579 448 re
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 GC
+N
+330 399 M
+522 399 L
+522 34 L
+330 34 L
+cp
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+330 399 M
+330 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+394 399 M
+394 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+458 399 M
+458 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 399 M
+522 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 399 M
+330 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 346.857 M
+330 346.857 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 294.714 M
+330 294.714 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 242.571 M
+330 242.571 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 190.429 M
+330 190.429 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 138.286 M
+330 138.286 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 86.143 M
+330 86.143 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+522 34 M
+330 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 399 M
+522 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 34 M
+522 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 399 M
+330 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+394 399 M
+394 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+458 399 M
+458 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 399 M
+522 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 34 M
+330 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+394 34 M
+394 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+458 34 M
+458 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 34 M
+522 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 235.24752 286.86932] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-4.5 12 moveto 
+1 -1 scale
+(0) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 280.87128 286.86932] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-12.5 12 moveto 
+1 -1 scale
+(100) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 326.49505 286.86932] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-12.5 12 moveto 
+1 -1 scale
+(200) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 372.11881 286.86932] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-12.5 12 moveto 
+1 -1 scale
+(300) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 303.68323 298.06236] CT
+0.149 GC
+/Helvetica 13.888 F
+GS
+[1 0 0 1 0 0] CT
+-35.5 13 moveto 
+1 -1 scale
+(Time Step) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 399 M
+330 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 399 M
+522 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 399 M
+333.65 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 346.857 M
+333.65 346.857 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 294.714 M
+333.65 294.714 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 242.571 M
+333.65 242.571 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 190.429 M
+333.65 190.429 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 138.286 M
+333.65 138.286 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 86.143 M
+333.65 86.143 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+330 34 M
+333.65 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 399 M
+518.35 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 346.857 M
+518.35 346.857 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 294.714 M
+518.35 294.714 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 242.571 M
+518.35 242.571 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 190.429 M
+518.35 190.429 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 138.286 M
+518.35 138.286 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 86.143 M
+518.35 86.143 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+522 34 M
+518.35 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 284.06931] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-13 4.5 moveto 
+1 -1 scale
+(-8) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 246.89817] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-13 4.5 moveto 
+1 -1 scale
+(-6) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 209.72702] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-13 4.5 moveto 
+1 -1 scale
+(-4) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 172.55587] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-13 4.5 moveto 
+1 -1 scale
+(-2) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 135.38473] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-9 4.5 moveto 
+1 -1 scale
+(0) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 98.21359] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-9 4.5 moveto 
+1 -1 scale
+(2) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 61.04244] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-9 4.5 moveto 
+1 -1 scale
+(4) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 232.44753 23.87129] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-9 4.5 moveto 
+1 -1 scale
+(6) t 
+GR
+GR
+GS
+[0 -0.71287 0.71287 0 221.18019 153.97018] CT
+0.149 GC
+/Helvetica 13.888 F
+GS
+[1 0 0 1 0 0] CT
+-45.5 -4 moveto 
+1 -1 scale
+(Control Input) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 303.68345 22.10693] CT
+/Helvetica-Bold 13.888 F
+GS
+[1 0 0 1 0 0] CT
+-94.5 -4 moveto 
+1 -1 scale
+(Control Input Over Time) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0 0.447 0.741 RC
+10.0 ML
+2.806 LW
+N
+330.64 377.275 M
+331.28 377.275 L
+331.28 199.545 L
+331.92 199.545 L
+331.92 200.743 L
+332.56 200.743 L
+332.56 204.427 L
+333.2 204.427 L
+333.2 208.143 L
+333.84 208.143 L
+333.84 211.85 L
+334.48 211.85 L
+334.48 215.542 L
+335.12 215.542 L
+335.12 219.216 L
+335.76 219.216 L
+335.76 222.866 L
+336.4 222.866 L
+336.4 226.488 L
+337.04 226.488 L
+337.04 230.08 L
+337.68 230.08 L
+337.68 233.624 L
+338.32 233.624 L
+338.32 237.129 L
+338.96 237.129 L
+338.96 240.584 L
+339.6 240.584 L
+339.6 243.987 L
+340.24 243.987 L
+340.24 247.332 L
+340.88 247.332 L
+340.88 250.614 L
+341.52 250.614 L
+341.52 253.831 L
+342.16 253.831 L
+342.16 256.979 L
+342.8 256.979 L
+342.8 260.055 L
+343.44 260.055 L
+343.44 263.056 L
+344.08 263.056 L
+344.08 265.979 L
+344.72 265.979 L
+344.72 268.824 L
+345.36 268.824 L
+345.36 271.587 L
+346 271.587 L
+346 274.269 L
+346.64 274.269 L
+346.64 276.867 L
+347.28 276.867 L
+347.28 279.382 L
+347.92 279.382 L
+347.92 281.813 L
+348.56 281.813 L
+348.56 284.159 L
+349.2 284.159 L
+349.2 286.421 L
+349.84 286.421 L
+349.84 288.598 L
+350.48 288.598 L
+350.48 290.691 L
+351.12 290.691 L
+351.12 292.7 L
+351.76 292.7 L
+351.76 294.626 L
+352.4 294.626 L
+352.4 296.468 L
+353.04 296.468 L
+353.04 298.228 L
+353.68 298.228 L
+353.68 299.905 L
+354.32 299.905 L
+354.32 301.501 L
+354.96 301.501 L
+354.96 303.016 L
+355.6 303.016 L
+355.6 304.449 L
+356.24 304.449 L
+356.24 305.803 L
+356.88 305.803 L
+356.88 307.073 L
+357.52 307.073 L
+357.52 308.272 L
+358.16 308.272 L
+358.16 309.369 L
+358.8 309.369 L
+358.8 310.42 L
+359.44 310.42 L
+359.44 311.369 L
+360.08 311.369 L
+360.08 312.249 L
+360.72 312.249 L
+360.72 313.048 L
+361.36 313.048 L
+361.36 313.769 L
+362 313.769 L
+362 314.413 L
+362.64 314.413 L
+362.64 314.98 L
+363.28 314.98 L
+363.28 315.47 L
+363.92 315.47 L
+363.92 315.884 L
+364.56 315.884 L
+364.56 316.222 L
+365.2 316.222 L
+365.2 316.486 L
+365.84 316.486 L
+365.84 316.675 L
+366.48 316.675 L
+366.48 316.79 L
+367.12 316.79 L
+367.12 316.833 L
+367.76 316.833 L
+367.76 316.803 L
+368.4 316.803 L
+368.4 316.703 L
+369.04 316.703 L
+369.04 316.533 L
+369.68 316.533 L
+369.68 316.294 L
+370.32 316.294 L
+370.32 315.987 L
+370.96 315.987 L
+370.96 315.614 L
+371.6 315.614 L
+371.6 315.177 L
+372.24 315.177 L
+372.24 314.676 L
+372.88 314.676 L
+372.88 314.113 L
+373.52 314.113 L
+373.52 313.49 L
+374.16 313.49 L
+374.16 312.809 L
+374.8 312.809 L
+374.8 312.07 L
+375.44 312.07 L
+375.44 311.277 L
+376.08 311.277 L
+376.08 310.43 L
+376.72 310.43 L
+376.72 309.532 L
+377.36 309.532 L
+377.36 308.584 L
+378 308.584 L
+378 307.588 L
+378.64 307.588 L
+378.64 306.546 L
+379.28 306.546 L
+379.28 305.461 L
+379.92 305.461 L
+379.92 304.333 L
+380.56 304.333 L
+380.56 303.165 L
+381.2 303.165 L
+381.2 301.959 L
+381.84 301.959 L
+381.84 300.716 L
+382.48 300.716 L
+382.48 299.438 L
+383.12 299.438 L
+383.12 298.128 L
+383.76 298.128 L
+383.76 296.787 L
+384.4 296.787 L
+384.4 295.416 L
+385.04 295.416 L
+385.04 294.018 L
+385.68 294.018 L
+385.68 292.595 L
+386.32 292.595 L
+386.32 291.146 L
+386.96 291.146 L
+386.96 289.676 L
+387.6 289.676 L
+387.6 288.184 L
+388.24 288.184 L
+388.24 286.673 L
+388.88 286.673 L
+388.88 285.143 L
+389.52 285.143 L
+389.52 283.597 L
+390.16 283.597 L
+390.16 282.036 L
+390.8 282.036 L
+390.8 280.46 L
+391.44 280.46 L
+391.44 278.872 L
+392.08 278.872 L
+392.08 277.272 L
+392.72 277.272 L
+392.72 275.661 L
+393.36 275.661 L
+393.36 274.041 L
+394 274.041 L
+394 272.413 L
+394.64 272.413 L
+394.64 270.777 L
+395.28 270.777 L
+395.28 269.135 L
+395.92 269.135 L
+395.92 267.488 L
+396.56 267.488 L
+396.56 265.836 L
+397.2 265.836 L
+397.2 264.18 L
+397.84 264.18 L
+397.84 262.521 L
+398.48 262.521 L
+398.48 260.859 L
+399.12 260.859 L
+399.12 259.196 L
+399.76 259.196 L
+399.76 257.532 L
+400.4 257.532 L
+400.4 255.868 L
+401.04 255.868 L
+401.04 254.204 L
+401.68 254.204 L
+401.68 252.541 L
+402.32 252.541 L
+402.32 250.88 L
+402.96 250.88 L
+402.96 249.221 L
+403.6 249.221 L
+403.6 247.564 L
+404.24 247.564 L
+404.24 245.91 L
+404.88 245.91 L
+404.88 244.26 L
+405.52 244.26 L
+405.52 242.614 L
+406.16 242.614 L
+406.16 240.972 L
+406.8 240.972 L
+406.8 239.335 L
+407.44 239.335 L
+407.44 237.704 L
+408.08 237.704 L
+408.08 236.078 L
+408.72 236.078 L
+408.72 234.459 L
+409.36 234.459 L
+409.36 232.847 L
+410 232.847 L
+410 231.241 L
+410.64 231.241 L
+410.64 229.644 L
+411.28 229.644 L
+411.28 228.054 L
+411.92 228.054 L
+411.92 226.473 L
+412.56 226.473 L
+412.56 224.902 L
+413.2 224.902 L
+413.2 223.339 L
+413.84 223.339 L
+413.84 221.787 L
+414.48 221.787 L
+414.48 220.246 L
+415.12 220.246 L
+415.12 218.715 L
+415.76 218.715 L
+415.76 217.196 L
+416.4 217.196 L
+416.4 215.69 L
+417.04 215.69 L
+417.04 214.196 L
+417.68 214.196 L
+417.68 212.715 L
+418.32 212.715 L
+418.32 211.249 L
+418.96 211.249 L
+418.96 209.797 L
+419.6 209.797 L
+419.6 208.361 L
+420.24 208.361 L
+420.24 206.941 L
+420.88 206.941 L
+420.88 205.538 L
+421.52 205.538 L
+421.52 204.152 L
+422.16 204.152 L
+422.16 202.785 L
+422.8 202.785 L
+422.8 201.437 L
+423.44 201.437 L
+423.44 200.109 L
+424.08 200.109 L
+424.08 198.803 L
+424.72 198.803 L
+424.72 197.518 L
+425.36 197.518 L
+425.36 196.257 L
+426 196.257 L
+426 195.009 L
+426.64 195.009 L
+426.64 193.807 L
+427.28 193.807 L
+427.28 192.621 L
+427.92 192.621 L
+427.92 191.463 L
+428.56 191.463 L
+428.56 190.348 L
+429.2 190.348 L
+429.2 189.235 L
+429.84 189.235 L
+429.84 188.166 L
+430.48 188.166 L
+430.48 187.133 L
+431.12 187.133 L
+431.12 186.132 L
+431.76 186.132 L
+431.76 185.167 L
+432.4 185.167 L
+432.4 184.24 L
+433.04 184.24 L
+433.04 183.351 L
+433.68 183.351 L
+433.68 182.504 L
+434.32 182.504 L
+434.32 181.647 L
+434.96 181.647 L
+434.96 180.932 L
+435.6 180.932 L
+435.6 180.173 L
+436.24 180.173 L
+436.24 179.542 L
+436.88 179.542 L
+436.88 178.923 L
+437.52 178.923 L
+437.52 178.359 L
+438.16 178.359 L
+438.16 177.839 L
+438.8 177.839 L
+438.8 177.395 L
+439.44 177.395 L
+439.44 176.972 L
+440.08 176.972 L
+440.08 176.901 L
+440.72 176.901 L
+440.72 176.379 L
+441.36 176.379 L
+441.36 176.21 L
+442 176.21 L
+442 176.054 L
+442.64 176.054 L
+442.64 176.005 L
+443.28 176.005 L
+443.28 176.008 L
+443.92 176.008 L
+443.92 176.1 L
+444.56 176.1 L
+444.56 176.266 L
+445.2 176.266 L
+445.2 176.518 L
+445.84 176.518 L
+445.84 176.854 L
+446.48 176.854 L
+446.48 177.28 L
+447.12 177.28 L
+447.12 177.799 L
+447.76 177.799 L
+447.76 178.414 L
+448.4 178.414 L
+448.4 179.128 L
+449.04 179.128 L
+449.04 179.948 L
+449.68 179.948 L
+449.68 180.873 L
+450.32 180.873 L
+450.32 181.914 L
+450.96 181.914 L
+450.96 183.069 L
+451.6 183.069 L
+451.6 184.348 L
+452.24 184.348 L
+452.24 185.755 L
+452.88 185.755 L
+452.88 187.297 L
+453.52 187.297 L
+453.52 188.98 L
+454.16 188.98 L
+454.16 190.814 L
+454.8 190.814 L
+454.8 192.808 L
+455.44 192.808 L
+455.44 194.968 L
+456.08 194.968 L
+456.08 197.342 L
+456.72 197.342 L
+456.72 199.613 L
+457.36 199.613 L
+457.36 206.595 L
+458 206.595 L
+458 84.969 L
+458.64 84.969 L
+458.64 190.377 L
+459.28 190.377 L
+459.28 190.378 L
+459.92 190.378 L
+459.92 190.38 L
+460.56 190.38 L
+460.56 190.382 L
+461.2 190.382 L
+461.2 190.384 L
+461.84 190.384 L
+461.84 190.385 L
+462.48 190.385 L
+462.48 190.387 L
+463.12 190.387 L
+463.12 190.388 L
+463.76 190.388 L
+463.76 190.389 L
+464.4 190.389 L
+464.4 190.391 L
+465.04 190.391 L
+465.04 190.392 L
+465.68 190.392 L
+465.68 190.393 L
+466.32 190.393 L
+466.32 190.395 L
+466.96 190.395 L
+466.96 190.396 L
+467.6 190.396 L
+467.6 190.397 L
+468.24 190.397 L
+468.24 190.398 L
+468.88 190.398 L
+468.88 190.399 L
+469.52 190.399 L
+469.52 190.4 L
+470.16 190.4 L
+470.16 190.401 L
+470.8 190.401 L
+470.8 190.402 L
+471.44 190.402 L
+471.44 190.403 L
+472.08 190.403 L
+472.08 190.404 L
+472.72 190.404 L
+472.72 190.404 L
+473.36 190.404 L
+473.36 190.405 L
+474 190.405 L
+474 190.406 L
+474.64 190.406 L
+474.64 190.407 L
+475.28 190.407 L
+475.28 190.408 L
+475.92 190.408 L
+475.92 190.408 L
+476.56 190.408 L
+476.56 190.409 L
+477.2 190.409 L
+477.2 190.41 L
+477.84 190.41 L
+477.84 190.41 L
+478.48 190.41 L
+478.48 190.411 L
+479.12 190.411 L
+479.12 190.411 L
+479.76 190.411 L
+479.76 190.412 L
+480.4 190.412 L
+480.4 190.412 L
+481.04 190.412 L
+481.04 190.413 L
+481.68 190.413 L
+481.68 190.413 L
+482.32 190.413 L
+482.32 190.414 L
+482.96 190.414 L
+482.96 190.414 L
+483.6 190.414 L
+483.6 190.415 L
+484.24 190.415 L
+484.24 190.415 L
+484.88 190.415 L
+484.88 190.416 L
+485.52 190.416 L
+485.52 190.416 L
+486.16 190.416 L
+486.16 190.416 L
+486.8 190.416 L
+486.8 190.417 L
+487.44 190.417 L
+487.44 190.417 L
+488.08 190.417 L
+488.08 190.418 L
+488.72 190.418 L
+488.72 190.418 L
+489.36 190.418 L
+489.36 190.418 L
+490 190.418 L
+490 190.419 L
+490.64 190.419 L
+490.64 190.419 L
+491.28 190.419 L
+491.28 190.419 L
+491.92 190.419 L
+491.92 190.419 L
+492.56 190.419 L
+492.56 190.42 L
+493.2 190.42 L
+493.2 190.42 L
+493.84 190.42 L
+493.84 190.42 L
+494.48 190.42 L
+494.48 190.42 L
+495.12 190.42 L
+495.12 190.421 L
+495.76 190.421 L
+495.76 190.421 L
+496.4 190.421 L
+496.4 190.421 L
+497.04 190.421 L
+497.04 190.421 L
+497.68 190.421 L
+497.68 190.421 L
+498.32 190.421 L
+498.32 190.422 L
+498.96 190.422 L
+498.96 190.422 L
+499.6 190.422 L
+499.6 190.422 L
+500.24 190.422 L
+500.24 190.422 L
+500.88 190.422 L
+500.88 190.422 L
+501.52 190.422 L
+501.52 190.422 L
+502.16 190.422 L
+502.16 190.422 L
+502.8 190.422 L
+502.8 190.423 L
+503.44 190.423 L
+503.44 190.423 L
+504.08 190.423 L
+504.08 190.423 L
+504.72 190.423 L
+504.72 190.423 L
+505.36 190.423 L
+505.36 190.423 L
+506 190.423 L
+506 190.423 L
+506.64 190.423 L
+506.64 190.423 L
+507.28 190.423 L
+507.28 190.423 L
+507.92 190.423 L
+507.92 190.423 L
+508.56 190.423 L
+508.56 190.423 L
+509.2 190.423 L
+509.2 190.424 L
+509.84 190.424 L
+509.84 190.424 L
+510.48 190.424 L
+510.48 190.424 L
+511.12 190.424 L
+511.12 190.424 L
+511.76 190.424 L
+511.76 190.424 L
+512.4 190.424 L
+512.4 190.424 L
+513.04 190.424 L
+513.04 190.424 L
+513.68 190.424 L
+513.68 190.424 L
+514.32 190.424 L
+514.32 190.424 L
+514.96 190.424 L
+514.96 190.424 L
+515.6 190.424 L
+515.6 190.424 L
+516.24 190.424 L
+516.24 190.424 L
+516.88 190.424 L
+516.88 190.424 L
+517.52 190.424 L
+517.52 190.424 L
+518.16 190.424 L
+518.16 190.424 L
+518.8 190.424 L
+518.8 190.424 L
+519.44 190.424 L
+519.44 190.424 L
+520.08 190.424 L
+520.08 190.424 L
+520.72 190.424 L
+520.72 190.424 L
+521.36 190.424 L
+521.36 190.424 L
+522 190.424 L
+522 190.424 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+[8 8] 0 setdash
+2 LJ
+2.806 LW
+N
+330.64 377.262 M
+331.28 377.262 L
+331.28 199.545 L
+331.92 199.545 L
+331.92 200.743 L
+332.56 200.743 L
+332.56 204.426 L
+333.2 204.426 L
+333.2 208.142 L
+333.84 208.142 L
+333.84 211.848 L
+334.48 211.848 L
+334.48 215.54 L
+335.12 215.54 L
+335.12 219.214 L
+335.76 219.214 L
+335.76 222.864 L
+336.4 222.864 L
+336.4 226.485 L
+337.04 226.485 L
+337.04 230.098 L
+337.68 230.098 L
+337.68 233.621 L
+338.32 233.621 L
+338.32 237.126 L
+338.96 237.126 L
+338.96 240.582 L
+339.6 240.582 L
+339.6 243.985 L
+340.24 243.985 L
+340.24 247.33 L
+340.88 247.33 L
+340.88 250.613 L
+341.52 250.613 L
+341.52 253.83 L
+342.16 253.83 L
+342.16 256.978 L
+342.8 256.978 L
+342.8 260.054 L
+343.44 260.054 L
+343.44 263.055 L
+344.08 263.055 L
+344.08 265.979 L
+344.72 265.979 L
+344.72 268.824 L
+345.36 268.824 L
+345.36 271.587 L
+346 271.587 L
+346 274.269 L
+346.64 274.269 L
+346.64 276.868 L
+347.28 276.868 L
+347.28 279.383 L
+347.92 279.383 L
+347.92 281.814 L
+348.56 281.814 L
+348.56 284.16 L
+349.2 284.16 L
+349.2 286.422 L
+349.84 286.422 L
+349.84 288.599 L
+350.48 288.599 L
+350.48 290.692 L
+351.12 290.692 L
+351.12 292.701 L
+351.76 292.701 L
+351.76 294.627 L
+352.4 294.627 L
+352.4 296.469 L
+353.04 296.469 L
+353.04 298.229 L
+353.68 298.229 L
+353.68 299.906 L
+354.32 299.906 L
+354.32 301.502 L
+354.96 301.502 L
+354.96 303.016 L
+355.6 303.016 L
+355.6 304.449 L
+356.24 304.449 L
+356.24 305.803 L
+356.88 305.803 L
+356.88 307.072 L
+357.52 307.072 L
+357.52 308.277 L
+358.16 308.277 L
+358.16 309.37 L
+358.8 309.37 L
+358.8 310.425 L
+359.44 310.425 L
+359.44 311.369 L
+360.08 311.369 L
+360.08 312.251 L
+360.72 312.251 L
+360.72 313.049 L
+361.36 313.049 L
+361.36 313.771 L
+362 313.771 L
+362 314.415 L
+362.64 314.415 L
+362.64 314.981 L
+363.28 314.981 L
+363.28 315.472 L
+363.92 315.472 L
+363.92 315.886 L
+364.56 315.886 L
+364.56 316.224 L
+365.2 316.224 L
+365.2 316.488 L
+365.84 316.488 L
+365.84 316.677 L
+366.48 316.677 L
+366.48 316.792 L
+367.12 316.792 L
+367.12 316.834 L
+367.76 316.834 L
+367.76 316.805 L
+368.4 316.805 L
+368.4 316.705 L
+369.04 316.705 L
+369.04 316.534 L
+369.68 316.534 L
+369.68 316.295 L
+370.32 316.295 L
+370.32 315.989 L
+370.96 315.989 L
+370.96 315.616 L
+371.6 315.616 L
+371.6 315.178 L
+372.24 315.178 L
+372.24 314.677 L
+372.88 314.677 L
+372.88 314.115 L
+373.52 314.115 L
+373.52 313.492 L
+374.16 313.492 L
+374.16 312.81 L
+374.8 312.81 L
+374.8 312.072 L
+375.44 312.072 L
+375.44 311.278 L
+376.08 311.278 L
+376.08 310.431 L
+376.72 310.431 L
+376.72 309.533 L
+377.36 309.533 L
+377.36 308.585 L
+378 308.585 L
+378 307.589 L
+378.64 307.589 L
+378.64 306.547 L
+379.28 306.547 L
+379.28 305.461 L
+379.92 305.461 L
+379.92 304.333 L
+380.56 304.333 L
+380.56 303.165 L
+381.2 303.165 L
+381.2 301.959 L
+381.84 301.959 L
+381.84 300.716 L
+382.48 300.716 L
+382.48 299.438 L
+383.12 299.438 L
+383.12 298.128 L
+383.76 298.128 L
+383.76 296.787 L
+384.4 296.787 L
+384.4 295.416 L
+385.04 295.416 L
+385.04 294.018 L
+385.68 294.018 L
+385.68 292.594 L
+386.32 292.594 L
+386.32 291.146 L
+386.96 291.146 L
+386.96 289.675 L
+387.6 289.675 L
+387.6 288.183 L
+388.24 288.183 L
+388.24 286.671 L
+388.88 286.671 L
+388.88 285.142 L
+389.52 285.142 L
+389.52 283.595 L
+390.16 283.595 L
+390.16 282.034 L
+390.8 282.034 L
+390.8 280.458 L
+391.44 280.458 L
+391.44 278.869 L
+392.08 278.869 L
+392.08 277.269 L
+392.72 277.269 L
+392.72 275.658 L
+393.36 275.658 L
+393.36 274.038 L
+394 274.038 L
+394 272.41 L
+394.64 272.41 L
+394.64 270.774 L
+395.28 270.774 L
+395.28 269.132 L
+395.92 269.132 L
+395.92 267.484 L
+396.56 267.484 L
+396.56 265.832 L
+397.2 265.832 L
+397.2 264.176 L
+397.84 264.176 L
+397.84 262.516 L
+398.48 262.516 L
+398.48 260.855 L
+399.12 260.855 L
+399.12 259.192 L
+399.76 259.192 L
+399.76 257.527 L
+400.4 257.527 L
+400.4 255.863 L
+401.04 255.863 L
+401.04 254.199 L
+401.68 254.199 L
+401.68 252.536 L
+402.32 252.536 L
+402.32 250.874 L
+402.96 250.874 L
+402.96 249.215 L
+403.6 249.215 L
+403.6 247.558 L
+404.24 247.558 L
+404.24 245.904 L
+404.88 245.904 L
+404.88 244.253 L
+405.52 244.253 L
+405.52 242.607 L
+406.16 242.607 L
+406.16 240.965 L
+406.8 240.965 L
+406.8 239.328 L
+407.44 239.328 L
+407.44 237.696 L
+408.08 237.696 L
+408.08 236.07 L
+408.72 236.07 L
+408.72 234.451 L
+409.36 234.451 L
+409.36 232.838 L
+410 232.838 L
+410 231.233 L
+410.64 231.233 L
+410.64 229.635 L
+411.28 229.635 L
+411.28 228.045 L
+411.92 228.045 L
+411.92 226.464 L
+412.56 226.464 L
+412.56 224.892 L
+413.2 224.892 L
+413.2 223.33 L
+413.84 223.33 L
+413.84 221.777 L
+414.48 221.777 L
+414.48 220.236 L
+415.12 220.236 L
+415.12 218.705 L
+415.76 218.705 L
+415.76 217.186 L
+416.4 217.186 L
+416.4 215.679 L
+417.04 215.679 L
+417.04 214.185 L
+417.68 214.185 L
+417.68 212.704 L
+418.32 212.704 L
+418.32 211.237 L
+418.96 211.237 L
+418.96 209.785 L
+419.6 209.785 L
+419.6 208.349 L
+420.24 208.349 L
+420.24 206.928 L
+420.88 206.928 L
+420.88 205.525 L
+421.52 205.525 L
+421.52 204.139 L
+422.16 204.139 L
+422.16 202.772 L
+422.8 202.772 L
+422.8 201.423 L
+423.44 201.423 L
+423.44 200.095 L
+424.08 200.095 L
+424.08 198.789 L
+424.72 198.789 L
+424.72 197.504 L
+425.36 197.504 L
+425.36 196.243 L
+426 196.243 L
+426 195.005 L
+426.64 195.005 L
+426.64 193.793 L
+427.28 193.793 L
+427.28 192.607 L
+427.92 192.607 L
+427.92 191.448 L
+428.56 191.448 L
+428.56 190.358 L
+429.2 190.358 L
+429.2 189.223 L
+429.84 189.223 L
+429.84 188.152 L
+430.48 188.152 L
+430.48 187.123 L
+431.12 187.123 L
+431.12 186.121 L
+431.76 186.121 L
+431.76 185.157 L
+432.4 185.157 L
+432.4 184.23 L
+433.04 184.23 L
+433.04 183.342 L
+433.68 183.342 L
+433.68 182.495 L
+434.32 182.495 L
+434.32 181.662 L
+434.96 181.662 L
+434.96 180.926 L
+435.6 180.926 L
+435.6 180.232 L
+436.24 180.232 L
+436.24 179.546 L
+436.88 179.546 L
+436.88 178.927 L
+437.52 178.927 L
+437.52 178.374 L
+438.16 178.374 L
+438.16 177.837 L
+438.8 177.837 L
+438.8 177.425 L
+439.44 177.425 L
+439.44 176.962 L
+440.08 176.962 L
+440.08 176.811 L
+440.72 176.811 L
+440.72 176.364 L
+441.36 176.364 L
+441.36 176.242 L
+442 176.242 L
+442 176.045 L
+442.64 176.045 L
+442.64 176.018 L
+443.28 176.018 L
+443.28 176.012 L
+443.92 176.012 L
+443.92 176.107 L
+444.56 176.107 L
+444.56 176.271 L
+445.2 176.271 L
+445.2 176.523 L
+445.84 176.523 L
+445.84 176.859 L
+446.48 176.859 L
+446.48 177.284 L
+447.12 177.284 L
+447.12 177.803 L
+447.76 177.803 L
+447.76 178.418 L
+448.4 178.418 L
+448.4 179.131 L
+449.04 179.131 L
+449.04 179.952 L
+449.68 179.952 L
+449.68 180.875 L
+450.32 180.875 L
+450.32 181.917 L
+450.96 181.917 L
+450.96 183.071 L
+451.6 183.071 L
+451.6 184.351 L
+452.24 184.351 L
+452.24 185.756 L
+452.88 185.756 L
+452.88 187.298 L
+453.52 187.298 L
+453.52 188.981 L
+454.16 188.981 L
+454.16 190.814 L
+454.8 190.814 L
+454.8 192.809 L
+455.44 192.809 L
+455.44 194.967 L
+456.08 194.967 L
+456.08 197.34 L
+456.72 197.34 L
+456.72 199.616 L
+457.36 199.616 L
+457.36 206.601 L
+458 206.601 L
+458 84.986 L
+458.64 84.986 L
+458.64 190.377 L
+459.28 190.377 L
+459.28 190.378 L
+459.92 190.378 L
+459.92 190.38 L
+460.56 190.38 L
+460.56 190.382 L
+461.2 190.382 L
+461.2 190.384 L
+461.84 190.384 L
+461.84 190.385 L
+462.48 190.385 L
+462.48 190.387 L
+463.12 190.387 L
+463.12 190.388 L
+463.76 190.388 L
+463.76 190.389 L
+464.4 190.389 L
+464.4 190.391 L
+465.04 190.391 L
+465.04 190.392 L
+465.68 190.392 L
+465.68 190.393 L
+466.32 190.393 L
+466.32 190.395 L
+466.96 190.395 L
+466.96 190.396 L
+467.6 190.396 L
+467.6 190.397 L
+468.24 190.397 L
+468.24 190.398 L
+468.88 190.398 L
+468.88 190.399 L
+469.52 190.399 L
+469.52 190.4 L
+470.16 190.4 L
+470.16 190.401 L
+470.8 190.401 L
+470.8 190.402 L
+471.44 190.402 L
+471.44 190.403 L
+472.08 190.403 L
+472.08 190.404 L
+472.72 190.404 L
+472.72 190.404 L
+473.36 190.404 L
+473.36 190.405 L
+474 190.405 L
+474 190.406 L
+474.64 190.406 L
+474.64 190.407 L
+475.28 190.407 L
+475.28 190.408 L
+475.92 190.408 L
+475.92 190.408 L
+476.56 190.408 L
+476.56 190.409 L
+477.2 190.409 L
+477.2 190.41 L
+477.84 190.41 L
+477.84 190.41 L
+478.48 190.41 L
+478.48 190.411 L
+479.12 190.411 L
+479.12 190.411 L
+479.76 190.411 L
+479.76 190.412 L
+480.4 190.412 L
+480.4 190.412 L
+481.04 190.412 L
+481.04 190.413 L
+481.68 190.413 L
+481.68 190.413 L
+482.32 190.413 L
+482.32 190.414 L
+482.96 190.414 L
+482.96 190.414 L
+483.6 190.414 L
+483.6 190.415 L
+484.24 190.415 L
+484.24 190.415 L
+484.88 190.415 L
+484.88 190.416 L
+485.52 190.416 L
+485.52 190.416 L
+486.16 190.416 L
+486.16 190.416 L
+486.8 190.416 L
+486.8 190.417 L
+487.44 190.417 L
+487.44 190.417 L
+488.08 190.417 L
+488.08 190.418 L
+488.72 190.418 L
+488.72 190.418 L
+489.36 190.418 L
+489.36 190.418 L
+490 190.418 L
+490 190.419 L
+490.64 190.419 L
+490.64 190.419 L
+491.28 190.419 L
+491.28 190.419 L
+491.92 190.419 L
+491.92 190.419 L
+492.56 190.419 L
+492.56 190.42 L
+493.2 190.42 L
+493.2 190.42 L
+493.84 190.42 L
+493.84 190.42 L
+494.48 190.42 L
+494.48 190.42 L
+495.12 190.42 L
+495.12 190.421 L
+495.76 190.421 L
+495.76 190.421 L
+496.4 190.421 L
+496.4 190.421 L
+497.04 190.421 L
+497.04 190.421 L
+497.68 190.421 L
+497.68 190.421 L
+498.32 190.421 L
+498.32 190.422 L
+498.96 190.422 L
+498.96 190.422 L
+499.6 190.422 L
+499.6 190.422 L
+500.24 190.422 L
+500.24 190.422 L
+500.88 190.422 L
+500.88 190.422 L
+501.52 190.422 L
+501.52 190.422 L
+502.16 190.422 L
+502.16 190.422 L
+502.8 190.422 L
+502.8 190.423 L
+503.44 190.423 L
+503.44 190.423 L
+504.08 190.423 L
+504.08 190.423 L
+504.72 190.423 L
+504.72 190.423 L
+505.36 190.423 L
+505.36 190.423 L
+506 190.423 L
+506 190.423 L
+506.64 190.423 L
+506.64 190.423 L
+507.28 190.423 L
+507.28 190.423 L
+507.92 190.423 L
+507.92 190.423 L
+508.56 190.423 L
+508.56 190.423 L
+509.2 190.423 L
+509.2 190.424 L
+509.84 190.424 L
+509.84 190.424 L
+510.48 190.424 L
+510.48 190.424 L
+511.12 190.424 L
+511.12 190.424 L
+511.76 190.424 L
+511.76 190.424 L
+512.4 190.424 L
+512.4 190.424 L
+513.04 190.424 L
+513.04 190.424 L
+513.68 190.424 L
+513.68 190.424 L
+514.32 190.424 L
+514.32 190.424 L
+514.96 190.424 L
+514.96 190.424 L
+515.6 190.424 L
+515.6 190.424 L
+516.24 190.424 L
+516.24 190.424 L
+516.88 190.424 L
+516.88 190.424 L
+517.52 190.424 L
+517.52 190.424 L
+518.16 190.424 L
+518.16 190.424 L
+518.8 190.424 L
+518.8 190.424 L
+519.44 190.424 L
+519.44 190.424 L
+520.08 190.424 L
+520.08 190.424 L
+520.72 190.424 L
+520.72 190.424 L
+521.36 190.424 L
+521.36 190.424 L
+522 190.424 L
+522 190.424 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 GC
+N
+513 77 M
+513 45 L
+441 45 L
+441 77 L
+cp
+f
+GR
+GS
+[0.71287 0 0 0.71287 349.16389 38.04412] CT
+N
+1.172 1.524 M
+1.172 1.164 1.266 0.789 QT
+1.359 0.414 1.531 -0.054 QT
+1.703 -0.523 1.844 -0.867 QT
+1.984 -1.257 1.984 -1.523 QT
+1.984 -1.851 1.734 -1.851 QT
+1.313 -1.851 1.023 -1.398 QT
+0.734 -0.945 0.609 -0.398 QT
+0.578 -0.336 0.516 -0.336 QT
+0.391 -0.336 L
+0.297 -0.336 0.297 -0.429 QT
+0.297 -0.461 L
+0.469 -1.117 0.836 -1.625 QT
+1.203 -2.132 1.766 -2.132 QT
+2.156 -2.132 2.43 -1.875 QT
+2.703 -1.617 2.703 -1.226 QT
+2.703 -1.023 2.609 -0.789 QT
+2.563 -0.664 2.391 -0.211 QT
+2.219 0.243 2.125 0.539 QT
+2.031 0.836 1.969 1.118 QT
+1.906 1.399 1.906 1.696 QT
+1.906 2.055 2.063 2.305 QT
+2.219 2.555 2.578 2.555 QT
+3.281 2.555 3.813 1.696 QT
+3.813 1.649 3.82 1.61 QT
+3.828 1.571 3.844 1.524 QT
+4.625 -1.664 L
+4.672 -1.804 4.805 -1.914 QT
+4.938 -2.023 5.094 -2.023 QT
+5.219 -2.023 5.32 -1.937 QT
+5.422 -1.851 5.422 -1.711 QT
+5.422 -1.632 5.422 -1.617 QT
+4.625 1.555 L
+4.547 1.883 4.547 2.086 QT
+4.547 2.555 4.859 2.555 QT
+5.219 2.555 5.391 2.118 QT
+5.563 1.68 5.688 1.118 QT
+5.703 1.039 5.781 1.039 QT
+5.906 1.039 L
+5.953 1.039 5.977 1.079 QT
+6 1.118 6 1.149 QT
+5.891 1.633 5.781 1.969 QT
+5.672 2.305 5.43 2.579 QT
+5.188 2.852 4.844 2.852 QT
+4.484 2.852 4.211 2.657 QT
+3.938 2.461 3.844 2.149 QT
+3.594 2.461 3.258 2.657 QT
+2.922 2.852 2.547 2.852 QT
+1.922 2.852 1.547 2.508 QT
+1.172 2.164 1.172 1.524 QT
+cp
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0 0.447 0.741 RC
+1 LJ
+2.806 LW
+N
+444.977 53.881 M
+486.817 53.881 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 349.16389 48.19351] CT
+N
+/f827069881{1.172 1.524 M
+1.172 1.164 1.266 0.789 QT
+1.359 0.414 1.531 -0.054 QT
+1.703 -0.523 1.844 -0.867 QT
+1.984 -1.257 1.984 -1.523 QT
+1.984 -1.851 1.734 -1.851 QT
+1.313 -1.851 1.023 -1.398 QT
+0.734 -0.945 0.609 -0.398 QT
+0.578 -0.336 0.516 -0.336 QT
+0.391 -0.336 L
+0.297 -0.336 0.297 -0.429 QT
+0.297 -0.461 L
+0.469 -1.117 0.836 -1.625 QT
+1.203 -2.132 1.766 -2.132 QT
+2.156 -2.132 2.43 -1.875 QT
+2.703 -1.617 2.703 -1.226 QT
+2.703 -1.023 2.609 -0.789 QT
+2.563 -0.664 2.391 -0.211 QT
+2.219 0.243 2.125 0.539 QT
+2.031 0.836 1.969 1.118 QT
+1.906 1.399 1.906 1.696 QT
+1.906 2.055 2.063 2.305 QT
+2.219 2.555 2.578 2.555 QT
+3.281 2.555 3.813 1.696 QT
+3.813 1.649 3.82 1.61 QT
+3.828 1.571 3.844 1.524 QT
+4.625 -1.664 L
+4.672 -1.804 4.805 -1.914 QT
+4.938 -2.023 5.094 -2.023 QT
+5.219 -2.023 5.32 -1.937 QT
+5.422 -1.851 5.422 -1.711 QT
+5.422 -1.632 5.422 -1.617 QT
+4.625 1.555 L
+4.547 1.883 4.547 2.086 QT
+4.547 2.555 4.859 2.555 QT
+5.219 2.555 5.391 2.118 QT
+5.563 1.68 5.688 1.118 QT
+5.703 1.039 5.781 1.039 QT
+5.906 1.039 L
+5.953 1.039 5.977 1.079 QT
+6 1.118 6 1.149 QT
+5.891 1.633 5.781 1.969 QT
+5.672 2.305 5.43 2.579 QT
+5.188 2.852 4.844 2.852 QT
+4.484 2.852 4.211 2.657 QT
+3.938 2.461 3.844 2.149 QT
+3.594 2.461 3.258 2.657 QT
+2.922 2.852 2.547 2.852 QT
+1.922 2.852 1.547 2.508 QT
+1.172 2.164 1.172 1.524 QT
+cp}def
+f827069881
+f
+GR
+GS
+[0.71287 0 0 0.71287 349.16389 48.19351] CT
+N
+/f-1316999826{7.13 4.291 M
+7.13 4.244 7.13 4.228 QT
+7.723 1.838 L
+7.786 1.619 7.786 1.447 QT
+7.786 1.103 7.551 1.103 QT
+7.301 1.103 7.184 1.4 QT
+7.067 1.697 6.942 2.15 QT
+6.942 2.181 6.919 2.197 QT
+6.895 2.213 6.88 2.213 QT
+6.786 2.213 L
+6.755 2.213 6.739 2.181 QT
+6.723 2.15 6.723 2.119 QT
+6.801 1.775 6.887 1.533 QT
+6.973 1.291 7.137 1.095 QT
+7.301 0.9 7.567 0.9 QT
+7.833 0.9 8.044 1.056 QT
+8.255 1.213 8.301 1.478 QT
+8.505 1.213 8.77 1.056 QT
+9.036 0.9 9.333 0.9 QT
+9.598 0.9 9.786 1.049 QT
+9.973 1.197 9.973 1.447 QT
+9.973 1.65 9.848 1.799 QT
+9.723 1.947 9.52 1.947 QT
+9.38 1.947 9.294 1.869 QT
+9.208 1.791 9.208 1.666 QT
+9.208 1.478 9.34 1.345 QT
+9.473 1.213 9.63 1.213 QT
+9.505 1.103 9.317 1.103 QT
+8.973 1.103 8.723 1.345 QT
+8.473 1.588 8.27 1.963 QT
+7.692 4.259 L
+7.676 4.369 7.575 4.447 QT
+7.473 4.525 7.364 4.525 QT
+7.27 4.525 7.2 4.463 QT
+7.13 4.4 7.13 4.291 QT
+cp}def
+f-1316999826
+f
+GR
+GS
+[0.71287 0 0 0.71287 349.16389 48.19351] CT
+N
+/f1768882911{11.923 4.525 M
+11.548 4.525 11.259 4.322 QT
+10.97 4.119 10.822 3.783 QT
+10.673 3.447 10.673 3.072 QT
+10.673 2.494 10.955 1.994 QT
+11.236 1.494 11.728 1.197 QT
+12.22 0.9 12.783 0.9 QT
+13.126 0.9 13.384 1.072 QT
+13.642 1.244 13.642 1.588 QT
+13.642 2.041 13.275 2.267 QT
+12.908 2.494 12.447 2.549 QT
+11.986 2.603 11.423 2.603 QT
+11.408 2.603 L
+11.283 3.072 11.283 3.416 QT
+11.283 3.775 11.447 4.041 QT
+11.611 4.306 11.939 4.306 QT
+12.423 4.306 12.861 4.088 QT
+13.298 3.869 13.58 3.478 QT
+13.595 3.463 13.642 3.463 QT
+13.673 3.463 13.712 3.509 QT
+13.751 3.556 13.751 3.588 QT
+13.751 3.619 13.736 3.634 QT
+13.455 4.041 12.955 4.283 QT
+12.455 4.525 11.923 4.525 QT
+cp
+11.455 2.384 M
+11.923 2.384 12.314 2.345 QT
+12.705 2.306 13.025 2.134 QT
+13.345 1.963 13.345 1.588 QT
+13.345 1.447 13.267 1.33 QT
+13.189 1.213 13.056 1.158 QT
+12.923 1.103 12.783 1.103 QT
+12.439 1.103 12.165 1.283 QT
+11.892 1.463 11.72 1.759 QT
+11.548 2.056 11.455 2.384 QT
+cp}def
+f1768882911
+f
+GR
+GS
+[0.71287 0 0 0.71287 349.16389 48.19351] CT
+N
+/f1694152016{14.799 5.759 M
+14.939 5.869 15.158 5.869 QT
+15.439 5.869 15.627 5.228 QT
+15.689 4.931 16.033 3.228 QT
+16.392 1.259 L
+15.705 1.259 L
+15.627 1.259 15.627 1.15 QT
+15.658 0.978 15.736 0.978 QT
+16.439 0.978 L
+16.533 0.463 L
+16.58 0.213 16.619 0.041 QT
+16.658 -0.131 16.705 -0.28 QT
+16.752 -0.428 16.845 -0.616 QT
+16.986 -0.866 17.213 -1.037 QT
+17.439 -1.209 17.72 -1.209 QT
+17.892 -1.209 18.056 -1.147 QT
+18.22 -1.084 18.33 -0.951 QT
+18.439 -0.819 18.439 -0.647 QT
+18.439 -0.444 18.299 -0.295 QT
+18.158 -0.147 17.97 -0.147 QT
+17.845 -0.147 17.752 -0.225 QT
+17.658 -0.303 17.658 -0.428 QT
+17.658 -0.616 17.775 -0.741 QT
+17.892 -0.866 18.08 -0.897 QT
+17.924 -1.006 17.705 -1.006 QT
+17.58 -1.006 17.478 -0.889 QT
+17.377 -0.772 17.345 -0.647 QT
+17.283 -0.444 17.111 0.447 QT
+17.017 0.978 L
+17.845 0.978 L
+17.924 0.978 17.924 1.088 QT
+17.924 1.103 17.908 1.15 QT
+17.892 1.197 17.869 1.228 QT
+17.845 1.259 17.814 1.259 QT
+16.97 1.259 L
+16.595 3.213 L
+16.517 3.634 16.431 4.08 QT
+16.345 4.525 16.174 4.986 QT
+16.002 5.447 15.744 5.759 QT
+15.486 6.072 15.142 6.072 QT
+14.877 6.072 14.658 5.916 QT
+14.439 5.759 14.439 5.509 QT
+14.439 5.306 14.572 5.158 QT
+14.705 5.009 14.908 5.009 QT
+15.033 5.009 15.127 5.088 QT
+15.22 5.166 15.22 5.291 QT
+15.22 5.463 15.095 5.611 QT
+14.97 5.759 14.799 5.759 QT
+cp}def
+f1694152016
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+[8 8] 0 setdash
+2 LJ
+2.806 LW
+N
+444.977 68.119 M
+486.817 68.119 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+10.0 ML
+0.701 LW
+N
+441 77 M
+441 45 L
+513 45 L
+513 77 L
+cp
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 GC
+N
+75 399 M
+267 399 L
+267 34 L
+75 34 L
+cp
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+75 399 M
+75 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+139 399 M
+139 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+203 399 M
+203 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 399 M
+267 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 399 M
+75 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 353.375 M
+75 353.375 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 307.75 M
+75 307.75 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 262.125 M
+75 262.125 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 216.5 M
+75 216.5 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 170.875 M
+75 170.875 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 125.25 M
+75 125.25 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 79.625 M
+75 79.625 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.873 GC
+1 LJ
+0.701 LW
+N
+267 34 M
+75 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 399 M
+267 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 34 M
+267 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 399 M
+75 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+139 399 M
+139 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+203 399 M
+203 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 399 M
+267 395.35 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 34 M
+75 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+139 34 M
+139 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+203 34 M
+203 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 34 M
+267 37.65 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 53.46535 286.8693] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-4.5 12 moveto 
+1 -1 scale
+(0) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 99.08911 286.8693] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-12.5 12 moveto 
+1 -1 scale
+(100) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 144.71287 286.8693] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-12.5 12 moveto 
+1 -1 scale
+(200) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 190.33663 286.8693] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-12.5 12 moveto 
+1 -1 scale
+(300) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 121.90105 298.06239] CT
+0.149 GC
+/Helvetica 13.888 F
+GS
+[1 0 0 1 0 0] CT
+-35.5 13 moveto 
+1 -1 scale
+(Time Step) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 399 M
+75 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 399 M
+267 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 399 M
+78.65 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 353.375 M
+78.65 353.375 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 307.75 M
+78.65 307.75 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 262.125 M
+78.65 262.125 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 216.5 M
+78.65 216.5 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 170.875 M
+78.65 170.875 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 125.25 M
+78.65 125.25 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 79.625 M
+78.65 79.625 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+75 34 M
+78.65 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 399 M
+263.35 399 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 353.375 M
+263.35 353.375 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 307.75 M
+263.35 307.75 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 262.125 M
+263.35 262.125 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 216.5 M
+263.35 216.5 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 170.875 M
+263.35 170.875 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 125.25 M
+263.35 125.25 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 79.625 M
+263.35 79.625 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+2 setlinecap
+1 LJ
+0.701 LW
+N
+267 34 M
+263.35 34 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 284.06931] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-21 4.5 moveto 
+1 -1 scale
+(-25) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 251.54456] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-21 4.5 moveto 
+1 -1 scale
+(-20) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 219.0198] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-21 4.5 moveto 
+1 -1 scale
+(-15) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 186.49505] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-21 4.5 moveto 
+1 -1 scale
+(-10) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 153.9703] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-13 4.5 moveto 
+1 -1 scale
+(-5) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 121.44555] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-9 4.5 moveto 
+1 -1 scale
+(0) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 88.92079] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-9 4.5 moveto 
+1 -1 scale
+(5) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 56.39604] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-17 4.5 moveto 
+1 -1 scale
+(10) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 50.66534 23.87129] CT
+0.149 GC
+/Helvetica 12.625 F
+GS
+[1 0 0 1 0 0] CT
+-17 4.5 moveto 
+1 -1 scale
+(15) t 
+GR
+GR
+GS
+[0 -0.71287 0.71287 0 33.69505 153.97018] CT
+0.149 GC
+/Helvetica 13.888 F
+GS
+[1 0 0 1 0 0] CT
+-18.5 -4 moveto 
+1 -1 scale
+(State) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 121.90111 22.10694] CT
+/Helvetica-Bold 13.888 F
+GS
+[1 0 0 1 0 0] CT
+-60.5 -4 moveto 
+1 -1 scale
+(State Evolution) t 
+GR
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0 0 1 RC
+10.0 ML
+2.806 LW
+N
+75.64 92.511 M
+76.28 92.511 L
+76.28 92.511 L
+76.92 92.511 L
+76.92 91.73 L
+77.56 91.73 L
+77.56 90.941 L
+78.2 90.941 L
+78.2 90.156 L
+78.84 90.156 L
+78.84 89.376 L
+79.48 89.376 L
+79.48 88.603 L
+80.12 88.603 L
+80.12 87.84 L
+80.76 87.84 L
+80.76 87.087 L
+81.4 87.087 L
+81.4 86.347 L
+82.04 86.347 L
+82.04 85.62 L
+82.68 85.62 L
+82.68 84.909 L
+83.32 84.909 L
+83.32 84.215 L
+83.96 84.215 L
+83.96 83.54 L
+84.6 83.54 L
+84.6 82.884 L
+85.24 82.884 L
+85.24 82.25 L
+85.88 82.25 L
+85.88 81.638 L
+86.52 81.638 L
+86.52 81.05 L
+87.16 81.05 L
+87.16 80.487 L
+87.8 80.487 L
+87.8 79.95 L
+88.44 79.95 L
+88.44 79.44 L
+89.08 79.44 L
+89.08 78.958 L
+89.72 78.958 L
+89.72 78.505 L
+90.36 78.505 L
+90.36 78.081 L
+91 78.081 L
+91 77.687 L
+91.64 77.687 L
+91.64 77.325 L
+92.28 77.325 L
+92.28 76.994 L
+92.92 76.994 L
+92.92 76.695 L
+93.56 76.695 L
+93.56 76.429 L
+94.2 76.429 L
+94.2 76.195 L
+94.84 76.195 L
+94.84 75.995 L
+95.48 75.995 L
+95.48 75.828 L
+96.12 75.828 L
+96.12 75.694 L
+96.76 75.694 L
+96.76 75.594 L
+97.4 75.594 L
+97.4 75.528 L
+98.04 75.528 L
+98.04 75.495 L
+98.68 75.495 L
+98.68 75.496 L
+99.32 75.496 L
+99.32 75.53 L
+99.96 75.53 L
+99.96 75.598 L
+100.6 75.598 L
+100.6 75.698 L
+101.24 75.698 L
+101.24 75.832 L
+101.88 75.832 L
+101.88 75.997 L
+102.52 75.997 L
+102.52 76.195 L
+103.16 76.195 L
+103.16 76.425 L
+103.8 76.425 L
+103.8 76.686 L
+104.44 76.686 L
+104.44 76.978 L
+105.08 76.978 L
+105.08 77.3 L
+105.72 77.3 L
+105.72 77.652 L
+106.36 77.652 L
+106.36 78.033 L
+107 78.033 L
+107 78.443 L
+107.64 78.443 L
+107.64 78.881 L
+108.28 78.881 L
+108.28 79.347 L
+108.92 79.347 L
+108.92 79.839 L
+109.56 79.839 L
+109.56 80.357 L
+110.2 80.357 L
+110.2 80.901 L
+110.84 80.901 L
+110.84 81.469 L
+111.48 81.469 L
+111.48 82.062 L
+112.12 82.062 L
+112.12 82.678 L
+112.76 82.678 L
+112.76 83.316 L
+113.4 83.316 L
+113.4 83.976 L
+114.04 83.976 L
+114.04 84.657 L
+114.68 84.657 L
+114.68 85.358 L
+115.32 85.358 L
+115.32 86.078 L
+115.96 86.078 L
+115.96 86.818 L
+116.6 86.818 L
+116.6 87.574 L
+117.24 87.574 L
+117.24 88.348 L
+117.88 88.348 L
+117.88 89.139 L
+118.52 89.139 L
+118.52 89.944 L
+119.16 89.944 L
+119.16 90.765 L
+119.8 90.765 L
+119.8 91.599 L
+120.44 91.599 L
+120.44 92.447 L
+121.08 92.447 L
+121.08 93.307 L
+121.72 93.307 L
+121.72 94.178 L
+122.36 94.178 L
+122.36 95.061 L
+123 95.061 L
+123 95.954 L
+123.64 95.954 L
+123.64 96.856 L
+124.28 96.856 L
+124.28 97.767 L
+124.92 97.767 L
+124.92 98.687 L
+125.56 98.687 L
+125.56 99.613 L
+126.2 99.613 L
+126.2 100.547 L
+126.84 100.547 L
+126.84 101.487 L
+127.48 101.487 L
+127.48 102.433 L
+128.12 102.433 L
+128.12 103.384 L
+128.76 103.384 L
+128.76 104.34 L
+129.4 104.34 L
+129.4 105.299 L
+130.04 105.299 L
+130.04 106.262 L
+130.68 106.262 L
+130.68 107.228 L
+131.32 107.228 L
+131.32 108.197 L
+131.96 108.197 L
+131.96 109.168 L
+132.6 109.168 L
+132.6 110.141 L
+133.24 110.141 L
+133.24 111.115 L
+133.88 111.115 L
+133.88 112.09 L
+134.52 112.09 L
+134.52 113.065 L
+135.16 113.065 L
+135.16 114.041 L
+135.8 114.041 L
+135.8 115.016 L
+136.44 115.016 L
+136.44 115.991 L
+137.08 115.991 L
+137.08 116.966 L
+137.72 116.966 L
+137.72 117.939 L
+138.36 117.939 L
+138.36 118.911 L
+139 118.911 L
+139 119.882 L
+139.64 119.882 L
+139.64 120.85 L
+140.28 120.85 L
+140.28 121.817 L
+140.92 121.817 L
+140.92 122.781 L
+141.56 122.781 L
+141.56 123.743 L
+142.2 123.743 L
+142.2 124.703 L
+142.84 124.703 L
+142.84 125.66 L
+143.48 125.66 L
+143.48 126.613 L
+144.12 126.613 L
+144.12 127.564 L
+144.76 127.564 L
+144.76 128.511 L
+145.4 128.511 L
+145.4 129.455 L
+146.04 129.455 L
+146.04 130.395 L
+146.68 130.395 L
+146.68 131.331 L
+147.32 131.331 L
+147.32 132.264 L
+147.96 132.264 L
+147.96 133.192 L
+148.6 133.192 L
+148.6 134.117 L
+149.24 134.117 L
+149.24 135.037 L
+149.88 135.037 L
+149.88 135.953 L
+150.52 135.953 L
+150.52 136.864 L
+151.16 136.864 L
+151.16 137.771 L
+151.8 137.771 L
+151.8 138.673 L
+152.44 138.673 L
+152.44 139.57 L
+153.08 139.57 L
+153.08 140.462 L
+153.72 140.462 L
+153.72 141.349 L
+154.36 141.349 L
+154.36 142.23 L
+155 142.23 L
+155 143.107 L
+155.64 143.107 L
+155.64 143.978 L
+156.28 143.978 L
+156.28 144.843 L
+156.92 144.843 L
+156.92 145.702 L
+157.56 145.702 L
+157.56 146.556 L
+158.2 146.556 L
+158.2 147.403 L
+158.84 147.403 L
+158.84 148.245 L
+159.48 148.245 L
+159.48 149.08 L
+160.12 149.08 L
+160.12 149.908 L
+160.76 149.908 L
+160.76 150.73 L
+161.4 150.73 L
+161.4 151.545 L
+162.04 151.545 L
+162.04 152.353 L
+162.68 152.353 L
+162.68 153.153 L
+163.32 153.153 L
+163.32 153.947 L
+163.96 153.947 L
+163.96 154.732 L
+164.6 154.732 L
+164.6 155.51 L
+165.24 155.51 L
+165.24 156.28 L
+165.88 156.28 L
+165.88 157.041 L
+166.52 157.041 L
+166.52 157.794 L
+167.16 157.794 L
+167.16 158.538 L
+167.8 158.538 L
+167.8 159.274 L
+168.44 159.274 L
+168.44 160 L
+169.08 160 L
+169.08 160.716 L
+169.72 160.716 L
+169.72 161.422 L
+170.36 161.422 L
+170.36 162.118 L
+171 162.118 L
+171 162.804 L
+171.64 162.804 L
+171.64 163.479 L
+172.28 163.479 L
+172.28 164.143 L
+172.92 164.143 L
+172.92 164.795 L
+173.56 164.795 L
+173.56 165.436 L
+174.2 165.436 L
+174.2 166.064 L
+174.84 166.064 L
+174.84 166.679 L
+175.48 166.679 L
+175.48 167.281 L
+176.12 167.281 L
+176.12 167.87 L
+176.76 167.87 L
+176.76 168.444 L
+177.4 168.444 L
+177.4 169.004 L
+178.04 169.004 L
+178.04 169.55 L
+178.68 169.55 L
+178.68 170.079 L
+179.32 170.079 L
+179.32 170.593 L
+179.96 170.593 L
+179.96 171.09 L
+180.6 171.09 L
+180.6 171.571 L
+181.24 171.571 L
+181.24 172.034 L
+181.88 172.034 L
+181.88 172.479 L
+182.52 172.479 L
+182.52 172.905 L
+183.16 172.905 L
+183.16 173.312 L
+183.8 173.312 L
+183.8 173.698 L
+184.44 173.698 L
+184.44 174.064 L
+185.08 174.064 L
+185.08 174.409 L
+185.72 174.409 L
+185.72 174.731 L
+186.36 174.731 L
+186.36 175.028 L
+187 175.028 L
+187 175.302 L
+187.64 175.302 L
+187.64 175.552 L
+188.28 175.552 L
+188.28 175.776 L
+188.92 175.776 L
+188.92 175.973 L
+189.56 175.973 L
+189.56 176.144 L
+190.2 176.144 L
+190.2 176.287 L
+190.84 176.287 L
+190.84 176.401 L
+191.48 176.401 L
+191.48 176.485 L
+192.12 176.485 L
+192.12 176.538 L
+192.76 176.538 L
+192.76 176.559 L
+193.4 176.559 L
+193.4 176.547 L
+194.04 176.547 L
+194.04 176.501 L
+194.68 176.501 L
+194.68 176.42 L
+195.32 176.42 L
+195.32 176.302 L
+195.96 176.302 L
+195.96 176.147 L
+196.6 176.147 L
+196.6 175.953 L
+197.24 175.953 L
+197.24 175.719 L
+197.88 175.719 L
+197.88 175.444 L
+198.52 175.444 L
+198.52 175.125 L
+199.16 175.125 L
+199.16 174.763 L
+199.8 174.763 L
+199.8 174.355 L
+200.44 174.355 L
+200.44 173.9 L
+201.08 173.9 L
+201.08 173.396 L
+201.72 173.396 L
+201.72 172.842 L
+202.36 172.842 L
+202.36 172.236 L
+203 172.236 L
+203 171.579 L
+203.64 171.579 L
+203.64 170.84 L
+204.28 170.84 L
+204.28 170.842 L
+204.92 170.842 L
+204.92 170.843 L
+205.56 170.843 L
+205.56 170.844 L
+206.2 170.844 L
+206.2 170.846 L
+206.84 170.846 L
+206.84 170.847 L
+207.48 170.847 L
+207.48 170.848 L
+208.12 170.848 L
+208.12 170.849 L
+208.76 170.849 L
+208.76 170.85 L
+209.4 170.85 L
+209.4 170.851 L
+210.04 170.851 L
+210.04 170.852 L
+210.68 170.852 L
+210.68 170.853 L
+211.32 170.853 L
+211.32 170.854 L
+211.96 170.854 L
+211.96 170.855 L
+212.6 170.855 L
+212.6 170.856 L
+213.24 170.856 L
+213.24 170.857 L
+213.88 170.857 L
+213.88 170.858 L
+214.52 170.858 L
+214.52 170.858 L
+215.16 170.858 L
+215.16 170.859 L
+215.8 170.859 L
+215.8 170.86 L
+216.44 170.86 L
+216.44 170.86 L
+217.08 170.86 L
+217.08 170.861 L
+217.72 170.861 L
+217.72 170.862 L
+218.36 170.862 L
+218.36 170.862 L
+219 170.862 L
+219 170.863 L
+219.64 170.863 L
+219.64 170.863 L
+220.28 170.863 L
+220.28 170.864 L
+220.92 170.864 L
+220.92 170.864 L
+221.56 170.864 L
+221.56 170.865 L
+222.2 170.865 L
+222.2 170.865 L
+222.84 170.865 L
+222.84 170.866 L
+223.48 170.866 L
+223.48 170.866 L
+224.12 170.866 L
+224.12 170.867 L
+224.76 170.867 L
+224.76 170.867 L
+225.4 170.867 L
+225.4 170.867 L
+226.04 170.867 L
+226.04 170.868 L
+226.68 170.868 L
+226.68 170.868 L
+227.32 170.868 L
+227.32 170.868 L
+227.96 170.868 L
+227.96 170.869 L
+228.6 170.869 L
+228.6 170.869 L
+229.24 170.869 L
+229.24 170.869 L
+229.88 170.869 L
+229.88 170.869 L
+230.52 170.869 L
+230.52 170.87 L
+231.16 170.87 L
+231.16 170.87 L
+231.8 170.87 L
+231.8 170.87 L
+232.44 170.87 L
+232.44 170.87 L
+233.08 170.87 L
+233.08 170.871 L
+233.72 170.871 L
+233.72 170.871 L
+234.36 170.871 L
+234.36 170.871 L
+235 170.871 L
+235 170.871 L
+235.64 170.871 L
+235.64 170.871 L
+236.28 170.871 L
+236.28 170.872 L
+236.92 170.872 L
+236.92 170.872 L
+237.56 170.872 L
+237.56 170.872 L
+238.2 170.872 L
+238.2 170.872 L
+238.84 170.872 L
+238.84 170.872 L
+239.48 170.872 L
+239.48 170.872 L
+240.12 170.872 L
+240.12 170.872 L
+240.76 170.872 L
+240.76 170.873 L
+241.4 170.873 L
+241.4 170.873 L
+242.04 170.873 L
+242.04 170.873 L
+242.68 170.873 L
+242.68 170.873 L
+243.32 170.873 L
+243.32 170.873 L
+243.96 170.873 L
+243.96 170.873 L
+244.6 170.873 L
+244.6 170.873 L
+245.24 170.873 L
+245.24 170.873 L
+245.88 170.873 L
+245.88 170.873 L
+246.52 170.873 L
+246.52 170.873 L
+247.16 170.873 L
+247.16 170.874 L
+247.8 170.874 L
+247.8 170.874 L
+248.44 170.874 L
+248.44 170.874 L
+249.08 170.874 L
+249.08 170.874 L
+249.72 170.874 L
+249.72 170.874 L
+250.36 170.874 L
+250.36 170.874 L
+251 170.874 L
+251 170.874 L
+251.64 170.874 L
+251.64 170.874 L
+252.28 170.874 L
+252.28 170.874 L
+252.92 170.874 L
+252.92 170.874 L
+253.56 170.874 L
+253.56 170.874 L
+254.2 170.874 L
+254.2 170.874 L
+254.84 170.874 L
+254.84 170.874 L
+255.48 170.874 L
+255.48 170.874 L
+256.12 170.874 L
+256.12 170.874 L
+256.76 170.874 L
+256.76 170.874 L
+257.4 170.874 L
+257.4 170.874 L
+258.04 170.874 L
+258.04 170.874 L
+258.68 170.874 L
+258.68 170.874 L
+259.32 170.874 L
+259.32 170.874 L
+259.96 170.874 L
+259.96 170.874 L
+260.6 170.874 L
+260.6 170.874 L
+261.24 170.874 L
+261.24 170.874 L
+261.88 170.874 L
+261.88 170.874 L
+262.52 170.874 L
+262.52 170.874 L
+263.16 170.874 L
+263.16 170.874 L
+263.8 170.874 L
+263.8 170.874 L
+264.44 170.874 L
+264.44 170.874 L
+265.08 170.874 L
+265.08 170.874 L
+265.72 170.874 L
+265.72 170.874 L
+266.36 170.874 L
+266.36 170.874 L
+267 170.874 L
+267 170.874 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 0 0 RC
+[8 8] 0 setdash
+2 LJ
+2.806 LW
+N
+75.64 92.511 M
+76.28 92.511 L
+76.28 92.511 L
+76.92 92.511 L
+76.92 91.73 L
+77.56 91.73 L
+77.56 90.941 L
+78.2 90.941 L
+78.2 90.156 L
+78.84 90.156 L
+78.84 89.376 L
+79.48 89.376 L
+79.48 88.604 L
+80.12 88.604 L
+80.12 87.84 L
+80.76 87.84 L
+80.76 87.087 L
+81.4 87.087 L
+81.4 86.347 L
+82.04 86.347 L
+82.04 85.621 L
+82.68 85.621 L
+82.68 84.91 L
+83.32 84.91 L
+83.32 84.216 L
+83.96 84.216 L
+83.96 83.54 L
+84.6 83.54 L
+84.6 82.885 L
+85.24 82.885 L
+85.24 82.25 L
+85.88 82.25 L
+85.88 81.639 L
+86.52 81.639 L
+86.52 81.05 L
+87.16 81.05 L
+87.16 80.487 L
+87.8 80.487 L
+87.8 79.95 L
+88.44 79.95 L
+88.44 79.44 L
+89.08 79.44 L
+89.08 78.958 L
+89.72 78.958 L
+89.72 78.504 L
+90.36 78.504 L
+90.36 78.081 L
+91 78.081 L
+91 77.687 L
+91.64 77.687 L
+91.64 77.325 L
+92.28 77.325 L
+92.28 76.994 L
+92.92 76.994 L
+92.92 76.695 L
+93.56 76.695 L
+93.56 76.429 L
+94.2 76.429 L
+94.2 76.195 L
+94.84 76.195 L
+94.84 75.995 L
+95.48 75.995 L
+95.48 75.828 L
+96.12 75.828 L
+96.12 75.694 L
+96.76 75.694 L
+96.76 75.594 L
+97.4 75.594 L
+97.4 75.528 L
+98.04 75.528 L
+98.04 75.495 L
+98.68 75.495 L
+98.68 75.496 L
+99.32 75.496 L
+99.32 75.53 L
+99.96 75.53 L
+99.96 75.597 L
+100.6 75.597 L
+100.6 75.698 L
+101.24 75.698 L
+101.24 75.831 L
+101.88 75.831 L
+101.88 75.997 L
+102.52 75.997 L
+102.52 76.195 L
+103.16 76.195 L
+103.16 76.425 L
+103.8 76.425 L
+103.8 76.686 L
+104.44 76.686 L
+104.44 76.977 L
+105.08 76.977 L
+105.08 77.3 L
+105.72 77.3 L
+105.72 77.652 L
+106.36 77.652 L
+106.36 78.033 L
+107 78.033 L
+107 78.443 L
+107.64 78.443 L
+107.64 78.881 L
+108.28 78.881 L
+108.28 79.346 L
+108.92 79.346 L
+108.92 79.838 L
+109.56 79.838 L
+109.56 80.357 L
+110.2 80.357 L
+110.2 80.901 L
+110.84 80.901 L
+110.84 81.469 L
+111.48 81.469 L
+111.48 82.061 L
+112.12 82.061 L
+112.12 82.677 L
+112.76 82.677 L
+112.76 83.315 L
+113.4 83.315 L
+113.4 83.975 L
+114.04 83.975 L
+114.04 84.656 L
+114.68 84.656 L
+114.68 85.357 L
+115.32 85.357 L
+115.32 86.078 L
+115.96 86.078 L
+115.96 86.817 L
+116.6 86.817 L
+116.6 87.574 L
+117.24 87.574 L
+117.24 88.348 L
+117.88 88.348 L
+117.88 89.138 L
+118.52 89.138 L
+118.52 89.944 L
+119.16 89.944 L
+119.16 90.765 L
+119.8 90.765 L
+119.8 91.599 L
+120.44 91.599 L
+120.44 92.447 L
+121.08 92.447 L
+121.08 93.307 L
+121.72 93.307 L
+121.72 94.178 L
+122.36 94.178 L
+122.36 95.061 L
+123 95.061 L
+123 95.954 L
+123.64 95.954 L
+123.64 96.856 L
+124.28 96.856 L
+124.28 97.767 L
+124.92 97.767 L
+124.92 98.687 L
+125.56 98.687 L
+125.56 99.614 L
+126.2 99.614 L
+126.2 100.547 L
+126.84 100.547 L
+126.84 101.488 L
+127.48 101.488 L
+127.48 102.433 L
+128.12 102.433 L
+128.12 103.384 L
+128.76 103.384 L
+128.76 104.34 L
+129.4 104.34 L
+129.4 105.3 L
+130.04 105.3 L
+130.04 106.263 L
+130.68 106.263 L
+130.68 107.229 L
+131.32 107.229 L
+131.32 108.198 L
+131.96 108.198 L
+131.96 109.169 L
+132.6 109.169 L
+132.6 110.142 L
+133.24 110.142 L
+133.24 111.116 L
+133.88 111.116 L
+133.88 112.091 L
+134.52 112.091 L
+134.52 113.066 L
+135.16 113.066 L
+135.16 114.042 L
+135.8 114.042 L
+135.8 115.017 L
+136.44 115.017 L
+136.44 115.993 L
+137.08 115.993 L
+137.08 116.967 L
+137.72 116.967 L
+137.72 117.94 L
+138.36 117.94 L
+138.36 118.913 L
+139 118.913 L
+139 119.883 L
+139.64 119.883 L
+139.64 120.852 L
+140.28 120.852 L
+140.28 121.819 L
+140.92 121.819 L
+140.92 122.783 L
+141.56 122.783 L
+141.56 123.745 L
+142.2 123.745 L
+142.2 124.705 L
+142.84 124.705 L
+142.84 125.662 L
+143.48 125.662 L
+143.48 126.615 L
+144.12 126.615 L
+144.12 127.566 L
+144.76 127.566 L
+144.76 128.513 L
+145.4 128.513 L
+145.4 129.457 L
+146.04 129.457 L
+146.04 130.397 L
+146.68 130.397 L
+146.68 131.334 L
+147.32 131.334 L
+147.32 132.266 L
+147.96 132.266 L
+147.96 133.195 L
+148.6 133.195 L
+148.6 134.12 L
+149.24 134.12 L
+149.24 135.04 L
+149.88 135.04 L
+149.88 135.956 L
+150.52 135.956 L
+150.52 136.867 L
+151.16 136.867 L
+151.16 137.774 L
+151.8 137.774 L
+151.8 138.676 L
+152.44 138.676 L
+152.44 139.573 L
+153.08 139.573 L
+153.08 140.465 L
+153.72 140.465 L
+153.72 141.352 L
+154.36 141.352 L
+154.36 142.234 L
+155 142.234 L
+155 143.11 L
+155.64 143.11 L
+155.64 143.981 L
+156.28 143.981 L
+156.28 144.847 L
+156.92 144.847 L
+156.92 145.706 L
+157.56 145.706 L
+157.56 146.56 L
+158.2 146.56 L
+158.2 147.407 L
+158.84 147.407 L
+158.84 148.249 L
+159.48 148.249 L
+159.48 149.084 L
+160.12 149.084 L
+160.12 149.912 L
+160.76 149.912 L
+160.76 150.734 L
+161.4 150.734 L
+161.4 151.549 L
+162.04 151.549 L
+162.04 152.357 L
+162.68 152.357 L
+162.68 153.158 L
+163.32 153.158 L
+163.32 153.951 L
+163.96 153.951 L
+163.96 154.737 L
+164.6 154.737 L
+164.6 155.515 L
+165.24 155.515 L
+165.24 156.285 L
+165.88 156.285 L
+165.88 157.046 L
+166.52 157.046 L
+166.52 157.799 L
+167.16 157.799 L
+167.16 158.544 L
+167.8 158.544 L
+167.8 159.279 L
+168.44 159.279 L
+168.44 160.005 L
+169.08 160.005 L
+169.08 160.721 L
+169.72 160.721 L
+169.72 161.428 L
+170.36 161.428 L
+170.36 162.124 L
+171 162.124 L
+171 162.81 L
+171.64 162.81 L
+171.64 163.485 L
+172.28 163.485 L
+172.28 164.149 L
+172.92 164.149 L
+172.92 164.801 L
+173.56 164.801 L
+173.56 165.441 L
+174.2 165.441 L
+174.2 166.069 L
+174.84 166.069 L
+174.84 166.684 L
+175.48 166.684 L
+175.48 167.286 L
+176.12 167.286 L
+176.12 167.875 L
+176.76 167.875 L
+176.76 168.449 L
+177.4 168.449 L
+177.4 169.009 L
+178.04 169.009 L
+178.04 169.554 L
+178.68 169.554 L
+178.68 170.084 L
+179.32 170.084 L
+179.32 170.597 L
+179.96 170.597 L
+179.96 171.095 L
+180.6 171.095 L
+180.6 171.575 L
+181.24 171.575 L
+181.24 172.037 L
+181.88 172.037 L
+181.88 172.482 L
+182.52 172.482 L
+182.52 172.907 L
+183.16 172.907 L
+183.16 173.313 L
+183.8 173.313 L
+183.8 173.699 L
+184.44 173.699 L
+184.44 174.064 L
+185.08 174.064 L
+185.08 174.407 L
+185.72 174.407 L
+185.72 174.729 L
+186.36 174.729 L
+186.36 175.026 L
+187 175.026 L
+187 175.3 L
+187.64 175.3 L
+187.64 175.549 L
+188.28 175.549 L
+188.28 175.773 L
+188.92 175.773 L
+188.92 175.971 L
+189.56 175.971 L
+189.56 176.142 L
+190.2 176.142 L
+190.2 176.285 L
+190.84 176.285 L
+190.84 176.398 L
+191.48 176.398 L
+191.48 176.482 L
+192.12 176.482 L
+192.12 176.535 L
+192.76 176.535 L
+192.76 176.556 L
+193.4 176.556 L
+193.4 176.545 L
+194.04 176.545 L
+194.04 176.499 L
+194.68 176.499 L
+194.68 176.418 L
+195.32 176.418 L
+195.32 176.3 L
+195.96 176.3 L
+195.96 176.145 L
+196.6 176.145 L
+196.6 175.951 L
+197.24 175.951 L
+197.24 175.717 L
+197.88 175.717 L
+197.88 175.442 L
+198.52 175.442 L
+198.52 175.124 L
+199.16 175.124 L
+199.16 174.762 L
+199.8 174.762 L
+199.8 174.354 L
+200.44 174.354 L
+200.44 173.899 L
+201.08 173.899 L
+201.08 173.395 L
+201.72 173.395 L
+201.72 172.842 L
+202.36 172.842 L
+202.36 172.236 L
+203 172.236 L
+203 171.579 L
+203.64 171.579 L
+203.64 170.84 L
+204.28 170.84 L
+204.28 170.842 L
+204.92 170.842 L
+204.92 170.843 L
+205.56 170.843 L
+205.56 170.844 L
+206.2 170.844 L
+206.2 170.846 L
+206.84 170.846 L
+206.84 170.847 L
+207.48 170.847 L
+207.48 170.848 L
+208.12 170.848 L
+208.12 170.849 L
+208.76 170.849 L
+208.76 170.85 L
+209.4 170.85 L
+209.4 170.851 L
+210.04 170.851 L
+210.04 170.852 L
+210.68 170.852 L
+210.68 170.853 L
+211.32 170.853 L
+211.32 170.854 L
+211.96 170.854 L
+211.96 170.855 L
+212.6 170.855 L
+212.6 170.856 L
+213.24 170.856 L
+213.24 170.857 L
+213.88 170.857 L
+213.88 170.858 L
+214.52 170.858 L
+214.52 170.858 L
+215.16 170.858 L
+215.16 170.859 L
+215.8 170.859 L
+215.8 170.86 L
+216.44 170.86 L
+216.44 170.86 L
+217.08 170.86 L
+217.08 170.861 L
+217.72 170.861 L
+217.72 170.862 L
+218.36 170.862 L
+218.36 170.862 L
+219 170.862 L
+219 170.863 L
+219.64 170.863 L
+219.64 170.863 L
+220.28 170.863 L
+220.28 170.864 L
+220.92 170.864 L
+220.92 170.864 L
+221.56 170.864 L
+221.56 170.865 L
+222.2 170.865 L
+222.2 170.865 L
+222.84 170.865 L
+222.84 170.866 L
+223.48 170.866 L
+223.48 170.866 L
+224.12 170.866 L
+224.12 170.867 L
+224.76 170.867 L
+224.76 170.867 L
+225.4 170.867 L
+225.4 170.867 L
+226.04 170.867 L
+226.04 170.868 L
+226.68 170.868 L
+226.68 170.868 L
+227.32 170.868 L
+227.32 170.868 L
+227.96 170.868 L
+227.96 170.869 L
+228.6 170.869 L
+228.6 170.869 L
+229.24 170.869 L
+229.24 170.869 L
+229.88 170.869 L
+229.88 170.869 L
+230.52 170.869 L
+230.52 170.87 L
+231.16 170.87 L
+231.16 170.87 L
+231.8 170.87 L
+231.8 170.87 L
+232.44 170.87 L
+232.44 170.87 L
+233.08 170.87 L
+233.08 170.871 L
+233.72 170.871 L
+233.72 170.871 L
+234.36 170.871 L
+234.36 170.871 L
+235 170.871 L
+235 170.871 L
+235.64 170.871 L
+235.64 170.871 L
+236.28 170.871 L
+236.28 170.872 L
+236.92 170.872 L
+236.92 170.872 L
+237.56 170.872 L
+237.56 170.872 L
+238.2 170.872 L
+238.2 170.872 L
+238.84 170.872 L
+238.84 170.872 L
+239.48 170.872 L
+239.48 170.872 L
+240.12 170.872 L
+240.12 170.872 L
+240.76 170.872 L
+240.76 170.873 L
+241.4 170.873 L
+241.4 170.873 L
+242.04 170.873 L
+242.04 170.873 L
+242.68 170.873 L
+242.68 170.873 L
+243.32 170.873 L
+243.32 170.873 L
+243.96 170.873 L
+243.96 170.873 L
+244.6 170.873 L
+244.6 170.873 L
+245.24 170.873 L
+245.24 170.873 L
+245.88 170.873 L
+245.88 170.873 L
+246.52 170.873 L
+246.52 170.873 L
+247.16 170.873 L
+247.16 170.874 L
+247.8 170.874 L
+247.8 170.874 L
+248.44 170.874 L
+248.44 170.874 L
+249.08 170.874 L
+249.08 170.874 L
+249.72 170.874 L
+249.72 170.874 L
+250.36 170.874 L
+250.36 170.874 L
+251 170.874 L
+251 170.874 L
+251.64 170.874 L
+251.64 170.874 L
+252.28 170.874 L
+252.28 170.874 L
+252.92 170.874 L
+252.92 170.874 L
+253.56 170.874 L
+253.56 170.874 L
+254.2 170.874 L
+254.2 170.874 L
+254.84 170.874 L
+254.84 170.874 L
+255.48 170.874 L
+255.48 170.874 L
+256.12 170.874 L
+256.12 170.874 L
+256.76 170.874 L
+256.76 170.874 L
+257.4 170.874 L
+257.4 170.874 L
+258.04 170.874 L
+258.04 170.874 L
+258.68 170.874 L
+258.68 170.874 L
+259.32 170.874 L
+259.32 170.874 L
+259.96 170.874 L
+259.96 170.874 L
+260.6 170.874 L
+260.6 170.874 L
+261.24 170.874 L
+261.24 170.874 L
+261.88 170.874 L
+261.88 170.874 L
+262.52 170.874 L
+262.52 170.874 L
+263.16 170.874 L
+263.16 170.874 L
+263.8 170.874 L
+263.8 170.874 L
+264.44 170.874 L
+264.44 170.874 L
+265.08 170.874 L
+265.08 170.874 L
+265.72 170.874 L
+265.72 170.874 L
+266.36 170.874 L
+266.36 170.874 L
+267 170.874 L
+267 170.874 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0 1 0 RC
+10.0 ML
+2.806 LW
+N
+75.64 276.491 M
+76.28 276.491 L
+76.28 276.491 L
+76.92 276.491 L
+76.92 279.285 L
+77.56 279.285 L
+77.56 282.114 L
+78.2 282.114 L
+78.2 284.935 L
+78.84 284.935 L
+78.84 287.745 L
+79.48 287.745 L
+79.48 290.541 L
+80.12 290.541 L
+80.12 293.318 L
+80.76 293.318 L
+80.76 296.074 L
+81.4 296.074 L
+81.4 298.805 L
+82.04 298.805 L
+82.04 301.507 L
+82.68 301.507 L
+82.68 304.177 L
+83.32 304.177 L
+83.32 306.811 L
+83.96 306.811 L
+83.96 309.408 L
+84.6 309.408 L
+84.6 311.962 L
+85.24 311.962 L
+85.24 314.473 L
+85.88 314.473 L
+85.88 316.936 L
+86.52 316.936 L
+86.52 319.348 L
+87.16 319.348 L
+87.16 321.708 L
+87.8 321.708 L
+87.8 324.013 L
+88.44 324.013 L
+88.44 326.261 L
+89.08 326.261 L
+89.08 328.449 L
+89.72 328.449 L
+89.72 330.575 L
+90.36 330.575 L
+90.36 332.638 L
+91 332.638 L
+91 334.636 L
+91.64 334.636 L
+91.64 336.568 L
+92.28 336.568 L
+92.28 338.431 L
+92.92 338.431 L
+92.92 340.225 L
+93.56 340.225 L
+93.56 341.949 L
+94.2 341.949 L
+94.2 343.601 L
+94.84 343.601 L
+94.84 345.181 L
+95.48 345.181 L
+95.48 346.689 L
+96.12 346.689 L
+96.12 348.122 L
+96.76 348.122 L
+96.76 349.482 L
+97.4 349.482 L
+97.4 350.766 L
+98.04 350.766 L
+98.04 351.976 L
+98.68 351.976 L
+98.68 353.111 L
+99.32 353.111 L
+99.32 354.17 L
+99.96 354.17 L
+99.96 355.154 L
+100.6 355.154 L
+100.6 356.062 L
+101.24 356.062 L
+101.24 356.895 L
+101.88 356.895 L
+101.88 357.652 L
+102.52 357.652 L
+102.52 358.334 L
+103.16 358.334 L
+103.16 358.941 L
+103.8 358.941 L
+103.8 359.474 L
+104.44 359.474 L
+104.44 359.931 L
+105.08 359.931 L
+105.08 360.315 L
+105.72 360.315 L
+105.72 360.624 L
+106.36 360.624 L
+106.36 360.861 L
+107 360.861 L
+107 361.024 L
+107.64 361.024 L
+107.64 361.116 L
+108.28 361.116 L
+108.28 361.135 L
+108.92 361.135 L
+108.92 361.083 L
+109.56 361.083 L
+109.56 360.961 L
+110.2 360.961 L
+110.2 360.768 L
+110.84 360.768 L
+110.84 360.507 L
+111.48 360.507 L
+111.48 360.177 L
+112.12 360.177 L
+112.12 359.779 L
+112.76 359.779 L
+112.76 359.315 L
+113.4 359.315 L
+113.4 358.784 L
+114.04 358.784 L
+114.04 358.189 L
+114.68 358.189 L
+114.68 357.529 L
+115.32 357.529 L
+115.32 356.807 L
+115.96 356.807 L
+115.96 356.022 L
+116.6 356.022 L
+116.6 355.177 L
+117.24 355.177 L
+117.24 354.272 L
+117.88 354.272 L
+117.88 353.307 L
+118.52 353.307 L
+118.52 352.286 L
+119.16 352.286 L
+119.16 351.208 L
+119.8 351.208 L
+119.8 350.075 L
+120.44 350.075 L
+120.44 348.889 L
+121.08 348.889 L
+121.08 347.65 L
+121.72 347.65 L
+121.72 346.36 L
+122.36 346.36 L
+122.36 345.02 L
+123 345.02 L
+123 343.631 L
+123.64 343.631 L
+123.64 342.196 L
+124.28 342.196 L
+124.28 340.715 L
+124.92 340.715 L
+124.92 339.19 L
+125.56 339.19 L
+125.56 337.622 L
+126.2 337.622 L
+126.2 336.012 L
+126.84 336.012 L
+126.84 334.363 L
+127.48 334.363 L
+127.48 332.675 L
+128.12 332.675 L
+128.12 330.95 L
+128.76 330.95 L
+128.76 329.189 L
+129.4 329.189 L
+129.4 327.394 L
+130.04 327.394 L
+130.04 325.565 L
+130.68 325.565 L
+130.68 323.706 L
+131.32 323.706 L
+131.32 321.815 L
+131.96 321.815 L
+131.96 319.896 L
+132.6 319.896 L
+132.6 317.949 L
+133.24 317.949 L
+133.24 315.976 L
+133.88 315.976 L
+133.88 313.978 L
+134.52 313.978 L
+134.52 311.955 L
+135.16 311.955 L
+135.16 309.91 L
+135.8 309.91 L
+135.8 307.844 L
+136.44 307.844 L
+136.44 305.757 L
+137.08 305.757 L
+137.08 303.652 L
+137.72 303.652 L
+137.72 301.528 L
+138.36 301.528 L
+138.36 299.387 L
+139 299.387 L
+139 297.23 L
+139.64 297.23 L
+139.64 295.059 L
+140.28 295.059 L
+140.28 292.873 L
+140.92 292.873 L
+140.92 290.675 L
+141.56 290.675 L
+141.56 288.465 L
+142.2 288.465 L
+142.2 286.244 L
+142.84 286.244 L
+142.84 284.013 L
+143.48 284.013 L
+143.48 281.773 L
+144.12 281.773 L
+144.12 279.524 L
+144.76 279.524 L
+144.76 277.268 L
+145.4 277.268 L
+145.4 275.006 L
+146.04 275.006 L
+146.04 272.737 L
+146.68 272.737 L
+146.68 270.464 L
+147.32 270.464 L
+147.32 268.186 L
+147.96 268.186 L
+147.96 265.905 L
+148.6 265.905 L
+148.6 263.622 L
+149.24 263.622 L
+149.24 261.336 L
+149.88 261.336 L
+149.88 259.049 L
+150.52 259.049 L
+150.52 256.761 L
+151.16 256.761 L
+151.16 254.474 L
+151.8 254.474 L
+151.8 252.187 L
+152.44 252.187 L
+152.44 249.902 L
+153.08 249.902 L
+153.08 247.619 L
+153.72 247.619 L
+153.72 245.339 L
+154.36 245.339 L
+154.36 243.063 L
+155 243.063 L
+155 240.791 L
+155.64 240.791 L
+155.64 238.523 L
+156.28 238.523 L
+156.28 236.261 L
+156.92 236.261 L
+156.92 234.006 L
+157.56 234.006 L
+157.56 231.757 L
+158.2 231.757 L
+158.2 229.516 L
+158.84 229.516 L
+158.84 227.283 L
+159.48 227.283 L
+159.48 225.059 L
+160.12 225.059 L
+160.12 222.844 L
+160.76 222.844 L
+160.76 220.64 L
+161.4 220.64 L
+161.4 218.448 L
+162.04 218.448 L
+162.04 216.267 L
+162.68 216.267 L
+162.68 214.098 L
+163.32 214.098 L
+163.32 211.943 L
+163.96 211.943 L
+163.96 209.803 L
+164.6 209.803 L
+164.6 207.677 L
+165.24 207.677 L
+165.24 205.567 L
+165.88 205.567 L
+165.88 203.474 L
+166.52 203.474 L
+166.52 201.399 L
+167.16 201.399 L
+167.16 199.342 L
+167.8 199.342 L
+167.8 197.305 L
+168.44 197.305 L
+168.44 195.288 L
+169.08 195.288 L
+169.08 193.293 L
+169.72 193.293 L
+169.72 191.32 L
+170.36 191.32 L
+170.36 189.371 L
+171 189.371 L
+171 187.447 L
+171.64 187.447 L
+171.64 185.549 L
+172.28 185.549 L
+172.28 183.678 L
+172.92 183.678 L
+172.92 181.835 L
+173.56 181.835 L
+173.56 180.022 L
+174.2 180.022 L
+174.2 178.24 L
+174.84 178.24 L
+174.84 176.492 L
+175.48 176.492 L
+175.48 174.777 L
+176.12 174.777 L
+176.12 173.098 L
+176.76 173.098 L
+176.76 171.456 L
+177.4 171.456 L
+177.4 169.853 L
+178.04 169.853 L
+178.04 168.29 L
+178.68 168.29 L
+178.68 166.77 L
+179.32 166.77 L
+179.32 165.294 L
+179.96 165.294 L
+179.96 163.865 L
+180.6 163.865 L
+180.6 162.482 L
+181.24 162.482 L
+181.24 161.15 L
+181.88 161.15 L
+181.88 159.869 L
+182.52 159.869 L
+182.52 158.643 L
+183.16 158.643 L
+183.16 157.474 L
+183.8 157.474 L
+183.8 156.364 L
+184.44 156.364 L
+184.44 155.317 L
+185.08 155.317 L
+185.08 154.335 L
+185.72 154.335 L
+185.72 153.42 L
+186.36 153.42 L
+186.36 152.581 L
+187 152.581 L
+187 151.815 L
+187.64 151.815 L
+187.64 151.126 L
+188.28 151.126 L
+188.28 150.516 L
+188.92 150.516 L
+188.92 149.99 L
+189.56 149.99 L
+189.56 149.551 L
+190.2 149.551 L
+190.2 149.201 L
+190.84 149.201 L
+190.84 148.946 L
+191.48 148.946 L
+191.48 148.788 L
+192.12 148.788 L
+192.12 148.732 L
+192.76 148.732 L
+192.76 148.783 L
+193.4 148.783 L
+193.4 148.943 L
+194.04 148.943 L
+194.04 149.219 L
+194.68 149.219 L
+194.68 149.614 L
+195.32 149.614 L
+195.32 150.133 L
+195.96 150.133 L
+195.96 150.782 L
+196.6 150.782 L
+196.6 151.566 L
+197.24 151.566 L
+197.24 152.49 L
+197.88 152.49 L
+197.88 153.559 L
+198.52 153.559 L
+198.52 154.78 L
+199.16 154.78 L
+199.16 156.158 L
+199.8 156.158 L
+199.8 157.7 L
+200.44 157.7 L
+200.44 159.412 L
+201.08 159.412 L
+201.08 161.301 L
+201.72 161.301 L
+201.72 163.374 L
+202.36 163.374 L
+202.36 165.638 L
+203 165.638 L
+203 168.095 L
+203.64 168.095 L
+203.64 170.856 L
+204.28 170.856 L
+204.28 170.856 L
+204.92 170.856 L
+204.92 170.857 L
+205.56 170.857 L
+205.56 170.857 L
+206.2 170.857 L
+206.2 170.857 L
+206.84 170.857 L
+206.84 170.858 L
+207.48 170.858 L
+207.48 170.858 L
+208.12 170.858 L
+208.12 170.859 L
+208.76 170.859 L
+208.76 170.859 L
+209.4 170.859 L
+209.4 170.859 L
+210.04 170.859 L
+210.04 170.86 L
+210.68 170.86 L
+210.68 170.86 L
+211.32 170.86 L
+211.32 170.86 L
+211.96 170.86 L
+211.96 170.861 L
+212.6 170.861 L
+212.6 170.861 L
+213.24 170.861 L
+213.24 170.861 L
+213.88 170.861 L
+213.88 170.862 L
+214.52 170.862 L
+214.52 170.862 L
+215.16 170.862 L
+215.16 170.862 L
+215.8 170.862 L
+215.8 170.862 L
+216.44 170.862 L
+216.44 170.863 L
+217.08 170.863 L
+217.08 170.863 L
+217.72 170.863 L
+217.72 170.863 L
+218.36 170.863 L
+218.36 170.864 L
+219 170.864 L
+219 170.864 L
+219.64 170.864 L
+219.64 170.864 L
+220.28 170.864 L
+220.28 170.864 L
+220.92 170.864 L
+220.92 170.865 L
+221.56 170.865 L
+221.56 170.865 L
+222.2 170.865 L
+222.2 170.865 L
+222.84 170.865 L
+222.84 170.865 L
+223.48 170.865 L
+223.48 170.865 L
+224.12 170.865 L
+224.12 170.866 L
+224.76 170.866 L
+224.76 170.866 L
+225.4 170.866 L
+225.4 170.866 L
+226.04 170.866 L
+226.04 170.866 L
+226.68 170.866 L
+226.68 170.866 L
+227.32 170.866 L
+227.32 170.867 L
+227.96 170.867 L
+227.96 170.867 L
+228.6 170.867 L
+228.6 170.867 L
+229.24 170.867 L
+229.24 170.867 L
+229.88 170.867 L
+229.88 170.867 L
+230.52 170.867 L
+230.52 170.867 L
+231.16 170.867 L
+231.16 170.868 L
+231.8 170.868 L
+231.8 170.868 L
+232.44 170.868 L
+232.44 170.868 L
+233.08 170.868 L
+233.08 170.868 L
+233.72 170.868 L
+233.72 170.868 L
+234.36 170.868 L
+234.36 170.868 L
+235 170.868 L
+235 170.868 L
+235.64 170.868 L
+235.64 170.869 L
+236.28 170.869 L
+236.28 170.869 L
+236.92 170.869 L
+236.92 170.869 L
+237.56 170.869 L
+237.56 170.869 L
+238.2 170.869 L
+238.2 170.869 L
+238.84 170.869 L
+238.84 170.869 L
+239.48 170.869 L
+239.48 170.869 L
+240.12 170.869 L
+240.12 170.869 L
+240.76 170.869 L
+240.76 170.87 L
+241.4 170.87 L
+241.4 170.87 L
+242.04 170.87 L
+242.04 170.87 L
+242.68 170.87 L
+242.68 170.87 L
+243.32 170.87 L
+243.32 170.87 L
+243.96 170.87 L
+243.96 170.87 L
+244.6 170.87 L
+244.6 170.87 L
+245.24 170.87 L
+245.24 170.87 L
+245.88 170.87 L
+245.88 170.87 L
+246.52 170.87 L
+246.52 170.87 L
+247.16 170.87 L
+247.16 170.87 L
+247.8 170.87 L
+247.8 170.87 L
+248.44 170.87 L
+248.44 170.871 L
+249.08 170.871 L
+249.08 170.871 L
+249.72 170.871 L
+249.72 170.871 L
+250.36 170.871 L
+250.36 170.871 L
+251 170.871 L
+251 170.871 L
+251.64 170.871 L
+251.64 170.871 L
+252.28 170.871 L
+252.28 170.871 L
+252.92 170.871 L
+252.92 170.871 L
+253.56 170.871 L
+253.56 170.871 L
+254.2 170.871 L
+254.2 170.871 L
+254.84 170.871 L
+254.84 170.871 L
+255.48 170.871 L
+255.48 170.871 L
+256.12 170.871 L
+256.12 170.871 L
+256.76 170.871 L
+256.76 170.871 L
+257.4 170.871 L
+257.4 170.871 L
+258.04 170.871 L
+258.04 170.871 L
+258.68 170.871 L
+258.68 170.871 L
+259.32 170.871 L
+259.32 170.871 L
+259.96 170.871 L
+259.96 170.871 L
+260.6 170.871 L
+260.6 170.871 L
+261.24 170.871 L
+261.24 170.871 L
+261.88 170.871 L
+261.88 170.871 L
+262.52 170.871 L
+262.52 170.871 L
+263.16 170.871 L
+263.16 170.871 L
+263.8 170.871 L
+263.8 170.871 L
+264.44 170.871 L
+264.44 170.871 L
+265.08 170.871 L
+265.08 170.871 L
+265.72 170.871 L
+265.72 170.871 L
+266.36 170.871 L
+266.36 170.871 L
+267 170.871 L
+267 170.871 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+[8 8] 0 setdash
+2 LJ
+2.806 LW
+N
+75.64 276.491 M
+76.28 276.491 L
+76.28 276.491 L
+76.92 276.491 L
+76.92 279.285 L
+77.56 279.285 L
+77.56 282.113 L
+78.2 282.113 L
+78.2 284.934 L
+78.84 284.934 L
+78.84 287.745 L
+79.48 287.745 L
+79.48 290.54 L
+80.12 290.54 L
+80.12 293.317 L
+80.76 293.317 L
+80.76 296.073 L
+81.4 296.073 L
+81.4 298.803 L
+82.04 298.803 L
+82.04 301.505 L
+82.68 301.505 L
+82.68 304.174 L
+83.32 304.174 L
+83.32 306.81 L
+83.96 306.81 L
+83.96 309.406 L
+84.6 309.406 L
+84.6 311.961 L
+85.24 311.961 L
+85.24 314.471 L
+85.88 314.471 L
+85.88 316.935 L
+86.52 316.935 L
+86.52 319.347 L
+87.16 319.347 L
+87.16 321.708 L
+87.8 321.708 L
+87.8 324.013 L
+88.44 324.013 L
+88.44 326.26 L
+89.08 326.26 L
+89.08 328.449 L
+89.72 328.449 L
+89.72 330.575 L
+90.36 330.575 L
+90.36 332.638 L
+91 332.638 L
+91 334.637 L
+91.64 334.637 L
+91.64 336.568 L
+92.28 336.568 L
+92.28 338.432 L
+92.92 338.432 L
+92.92 340.226 L
+93.56 340.226 L
+93.56 341.95 L
+94.2 341.95 L
+94.2 343.602 L
+94.84 343.602 L
+94.84 345.182 L
+95.48 345.182 L
+95.48 346.69 L
+96.12 346.69 L
+96.12 348.123 L
+96.76 348.123 L
+96.76 349.483 L
+97.4 349.483 L
+97.4 350.767 L
+98.04 350.767 L
+98.04 351.977 L
+98.68 351.977 L
+98.68 353.112 L
+99.32 353.112 L
+99.32 354.171 L
+99.96 354.171 L
+99.96 355.155 L
+100.6 355.155 L
+100.6 356.063 L
+101.24 356.063 L
+101.24 356.896 L
+101.88 356.896 L
+101.88 357.653 L
+102.52 357.653 L
+102.52 358.335 L
+103.16 358.335 L
+103.16 358.942 L
+103.8 358.942 L
+103.8 359.475 L
+104.44 359.475 L
+104.44 359.932 L
+105.08 359.932 L
+105.08 360.316 L
+105.72 360.316 L
+105.72 360.626 L
+106.36 360.626 L
+106.36 360.862 L
+107 360.862 L
+107 361.026 L
+107.64 361.026 L
+107.64 361.117 L
+108.28 361.117 L
+108.28 361.136 L
+108.92 361.136 L
+108.92 361.085 L
+109.56 361.085 L
+109.56 360.962 L
+110.2 360.962 L
+110.2 360.77 L
+110.84 360.77 L
+110.84 360.509 L
+111.48 360.509 L
+111.48 360.179 L
+112.12 360.179 L
+112.12 359.781 L
+112.76 359.781 L
+112.76 359.317 L
+113.4 359.317 L
+113.4 358.786 L
+114.04 358.786 L
+114.04 358.191 L
+114.68 358.191 L
+114.68 357.531 L
+115.32 357.531 L
+115.32 356.809 L
+115.96 356.809 L
+115.96 356.024 L
+116.6 356.024 L
+116.6 355.179 L
+117.24 355.179 L
+117.24 354.273 L
+117.88 354.273 L
+117.88 353.309 L
+118.52 353.309 L
+118.52 352.288 L
+119.16 352.288 L
+119.16 351.21 L
+119.8 351.21 L
+119.8 350.077 L
+120.44 350.077 L
+120.44 348.89 L
+121.08 348.89 L
+121.08 347.651 L
+121.72 347.651 L
+121.72 346.361 L
+122.36 346.361 L
+122.36 345.021 L
+123 345.021 L
+123 343.632 L
+123.64 343.632 L
+123.64 342.197 L
+124.28 342.197 L
+124.28 340.716 L
+124.92 340.716 L
+124.92 339.191 L
+125.56 339.191 L
+125.56 337.622 L
+126.2 337.622 L
+126.2 336.013 L
+126.84 336.013 L
+126.84 334.363 L
+127.48 334.363 L
+127.48 332.675 L
+128.12 332.675 L
+128.12 330.95 L
+128.76 330.95 L
+128.76 329.189 L
+129.4 329.189 L
+129.4 327.393 L
+130.04 327.393 L
+130.04 325.565 L
+130.68 325.565 L
+130.68 323.705 L
+131.32 323.705 L
+131.32 321.814 L
+131.96 321.814 L
+131.96 319.895 L
+132.6 319.895 L
+132.6 317.948 L
+133.24 317.948 L
+133.24 315.974 L
+133.88 315.974 L
+133.88 313.976 L
+134.52 313.976 L
+134.52 311.953 L
+135.16 311.953 L
+135.16 309.908 L
+135.8 309.908 L
+135.8 307.842 L
+136.44 307.842 L
+136.44 305.755 L
+137.08 305.755 L
+137.08 303.649 L
+137.72 303.649 L
+137.72 301.525 L
+138.36 301.525 L
+138.36 299.384 L
+139 299.384 L
+139 297.227 L
+139.64 297.227 L
+139.64 295.055 L
+140.28 295.055 L
+140.28 292.869 L
+140.92 292.869 L
+140.92 290.671 L
+141.56 290.671 L
+141.56 288.461 L
+142.2 288.461 L
+142.2 286.239 L
+142.84 286.239 L
+142.84 284.008 L
+143.48 284.008 L
+143.48 281.767 L
+144.12 281.767 L
+144.12 279.519 L
+144.76 279.519 L
+144.76 277.262 L
+145.4 277.262 L
+145.4 275 L
+146.04 275 L
+146.04 272.731 L
+146.68 272.731 L
+146.68 270.457 L
+147.32 270.457 L
+147.32 268.18 L
+147.96 268.18 L
+147.96 265.898 L
+148.6 265.898 L
+148.6 263.614 L
+149.24 263.614 L
+149.24 261.328 L
+149.88 261.328 L
+149.88 259.041 L
+150.52 259.041 L
+150.52 256.753 L
+151.16 256.753 L
+151.16 254.465 L
+151.8 254.465 L
+151.8 252.179 L
+152.44 252.179 L
+152.44 249.893 L
+153.08 249.893 L
+153.08 247.61 L
+153.72 247.61 L
+153.72 245.33 L
+154.36 245.33 L
+154.36 243.053 L
+155 243.053 L
+155 240.78 L
+155.64 240.78 L
+155.64 238.513 L
+156.28 238.513 L
+156.28 236.25 L
+156.92 236.25 L
+156.92 233.994 L
+157.56 233.994 L
+157.56 231.745 L
+158.2 231.745 L
+158.2 229.504 L
+158.84 229.504 L
+158.84 227.271 L
+159.48 227.271 L
+159.48 225.046 L
+160.12 225.046 L
+160.12 222.832 L
+160.76 222.832 L
+160.76 220.627 L
+161.4 220.627 L
+161.4 218.434 L
+162.04 218.434 L
+162.04 216.253 L
+162.68 216.253 L
+162.68 214.084 L
+163.32 214.084 L
+163.32 211.929 L
+163.96 211.929 L
+163.96 209.788 L
+164.6 209.788 L
+164.6 207.662 L
+165.24 207.662 L
+165.24 205.552 L
+165.88 205.552 L
+165.88 203.459 L
+166.52 203.459 L
+166.52 201.383 L
+167.16 201.383 L
+167.16 199.326 L
+167.8 199.326 L
+167.8 197.288 L
+168.44 197.288 L
+168.44 195.271 L
+169.08 195.271 L
+169.08 193.276 L
+169.72 193.276 L
+169.72 191.303 L
+170.36 191.303 L
+170.36 189.353 L
+171 189.353 L
+171 187.429 L
+171.64 187.429 L
+171.64 185.53 L
+172.28 185.53 L
+172.28 183.659 L
+172.92 183.659 L
+172.92 181.816 L
+173.56 181.816 L
+173.56 180.003 L
+174.2 180.003 L
+174.2 178.222 L
+174.84 178.222 L
+174.84 176.473 L
+175.48 176.473 L
+175.48 174.759 L
+176.12 174.759 L
+176.12 173.081 L
+176.76 173.081 L
+176.76 171.439 L
+177.4 171.439 L
+177.4 169.837 L
+178.04 169.837 L
+178.04 168.275 L
+178.68 168.275 L
+178.68 166.755 L
+179.32 166.755 L
+179.32 165.28 L
+179.96 165.28 L
+179.96 163.851 L
+180.6 163.851 L
+180.6 162.47 L
+181.24 162.47 L
+181.24 161.138 L
+181.88 161.138 L
+181.88 159.86 L
+182.52 159.86 L
+182.52 158.637 L
+183.16 158.637 L
+183.16 157.471 L
+183.8 157.471 L
+183.8 156.365 L
+184.44 156.365 L
+184.44 155.32 L
+185.08 155.32 L
+185.08 154.341 L
+185.72 154.341 L
+185.72 153.429 L
+186.36 153.429 L
+186.36 152.59 L
+187 152.59 L
+187 151.824 L
+187.64 151.824 L
+187.64 151.135 L
+188.28 151.135 L
+188.28 150.525 L
+188.92 150.525 L
+188.92 149.999 L
+189.56 149.999 L
+189.56 149.56 L
+190.2 149.56 L
+190.2 149.21 L
+190.84 149.21 L
+190.84 148.955 L
+191.48 148.955 L
+191.48 148.797 L
+192.12 148.797 L
+192.12 148.741 L
+192.76 148.741 L
+192.76 148.791 L
+193.4 148.791 L
+193.4 148.951 L
+194.04 148.951 L
+194.04 149.227 L
+194.68 149.227 L
+194.68 149.621 L
+195.32 149.621 L
+195.32 150.141 L
+195.96 150.141 L
+195.96 150.789 L
+196.6 150.789 L
+196.6 151.572 L
+197.24 151.572 L
+197.24 152.495 L
+197.88 152.495 L
+197.88 153.564 L
+198.52 153.564 L
+198.52 154.785 L
+199.16 154.785 L
+199.16 156.162 L
+199.8 156.162 L
+199.8 157.704 L
+200.44 157.704 L
+200.44 159.415 L
+201.08 159.415 L
+201.08 161.304 L
+201.72 161.304 L
+201.72 163.376 L
+202.36 163.376 L
+202.36 165.639 L
+203 165.639 L
+203 168.096 L
+203.64 168.096 L
+203.64 170.856 L
+204.28 170.856 L
+204.28 170.856 L
+204.92 170.856 L
+204.92 170.857 L
+205.56 170.857 L
+205.56 170.857 L
+206.2 170.857 L
+206.2 170.857 L
+206.84 170.857 L
+206.84 170.858 L
+207.48 170.858 L
+207.48 170.858 L
+208.12 170.858 L
+208.12 170.859 L
+208.76 170.859 L
+208.76 170.859 L
+209.4 170.859 L
+209.4 170.859 L
+210.04 170.859 L
+210.04 170.86 L
+210.68 170.86 L
+210.68 170.86 L
+211.32 170.86 L
+211.32 170.86 L
+211.96 170.86 L
+211.96 170.861 L
+212.6 170.861 L
+212.6 170.861 L
+213.24 170.861 L
+213.24 170.861 L
+213.88 170.861 L
+213.88 170.862 L
+214.52 170.862 L
+214.52 170.862 L
+215.16 170.862 L
+215.16 170.862 L
+215.8 170.862 L
+215.8 170.862 L
+216.44 170.862 L
+216.44 170.863 L
+217.08 170.863 L
+217.08 170.863 L
+217.72 170.863 L
+217.72 170.863 L
+218.36 170.863 L
+218.36 170.864 L
+219 170.864 L
+219 170.864 L
+219.64 170.864 L
+219.64 170.864 L
+220.28 170.864 L
+220.28 170.864 L
+220.92 170.864 L
+220.92 170.865 L
+221.56 170.865 L
+221.56 170.865 L
+222.2 170.865 L
+222.2 170.865 L
+222.84 170.865 L
+222.84 170.865 L
+223.48 170.865 L
+223.48 170.865 L
+224.12 170.865 L
+224.12 170.866 L
+224.76 170.866 L
+224.76 170.866 L
+225.4 170.866 L
+225.4 170.866 L
+226.04 170.866 L
+226.04 170.866 L
+226.68 170.866 L
+226.68 170.866 L
+227.32 170.866 L
+227.32 170.867 L
+227.96 170.867 L
+227.96 170.867 L
+228.6 170.867 L
+228.6 170.867 L
+229.24 170.867 L
+229.24 170.867 L
+229.88 170.867 L
+229.88 170.867 L
+230.52 170.867 L
+230.52 170.867 L
+231.16 170.867 L
+231.16 170.868 L
+231.8 170.868 L
+231.8 170.868 L
+232.44 170.868 L
+232.44 170.868 L
+233.08 170.868 L
+233.08 170.868 L
+233.72 170.868 L
+233.72 170.868 L
+234.36 170.868 L
+234.36 170.868 L
+235 170.868 L
+235 170.868 L
+235.64 170.868 L
+235.64 170.869 L
+236.28 170.869 L
+236.28 170.869 L
+236.92 170.869 L
+236.92 170.869 L
+237.56 170.869 L
+237.56 170.869 L
+238.2 170.869 L
+238.2 170.869 L
+238.84 170.869 L
+238.84 170.869 L
+239.48 170.869 L
+239.48 170.869 L
+240.12 170.869 L
+240.12 170.869 L
+240.76 170.869 L
+240.76 170.87 L
+241.4 170.87 L
+241.4 170.87 L
+242.04 170.87 L
+242.04 170.87 L
+242.68 170.87 L
+242.68 170.87 L
+243.32 170.87 L
+243.32 170.87 L
+243.96 170.87 L
+243.96 170.87 L
+244.6 170.87 L
+244.6 170.87 L
+245.24 170.87 L
+245.24 170.87 L
+245.88 170.87 L
+245.88 170.87 L
+246.52 170.87 L
+246.52 170.87 L
+247.16 170.87 L
+247.16 170.87 L
+247.8 170.87 L
+247.8 170.87 L
+248.44 170.87 L
+248.44 170.871 L
+249.08 170.871 L
+249.08 170.871 L
+249.72 170.871 L
+249.72 170.871 L
+250.36 170.871 L
+250.36 170.871 L
+251 170.871 L
+251 170.871 L
+251.64 170.871 L
+251.64 170.871 L
+252.28 170.871 L
+252.28 170.871 L
+252.92 170.871 L
+252.92 170.871 L
+253.56 170.871 L
+253.56 170.871 L
+254.2 170.871 L
+254.2 170.871 L
+254.84 170.871 L
+254.84 170.871 L
+255.48 170.871 L
+255.48 170.871 L
+256.12 170.871 L
+256.12 170.871 L
+256.76 170.871 L
+256.76 170.871 L
+257.4 170.871 L
+257.4 170.871 L
+258.04 170.871 L
+258.04 170.871 L
+258.68 170.871 L
+258.68 170.871 L
+259.32 170.871 L
+259.32 170.871 L
+259.96 170.871 L
+259.96 170.871 L
+260.6 170.871 L
+260.6 170.871 L
+261.24 170.871 L
+261.24 170.871 L
+261.88 170.871 L
+261.88 170.871 L
+262.52 170.871 L
+262.52 170.871 L
+263.16 170.871 L
+263.16 170.871 L
+263.8 170.871 L
+263.8 170.871 L
+264.44 170.871 L
+264.44 170.871 L
+265.08 170.871 L
+265.08 170.871 L
+265.72 170.871 L
+265.72 170.871 L
+266.36 170.871 L
+266.36 170.871 L
+267 170.871 L
+267 170.871 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 GC
+N
+258 105 M
+258 45 L
+181 45 L
+181 105 L
+cp
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 37.99443] CT
+N
+/f-1723494057{1.609 4.727 M
+1.656 4.477 1.766 4.477 QT
+2.156 4.477 2.383 4.414 QT
+2.609 4.352 2.688 4.102 QT
+3.156 2.227 L
+2.531 2.852 1.906 2.852 QT
+1.203 2.852 0.813 2.329 QT
+0.422 1.805 0.422 1.086 QT
+0.422 0.383 0.781 -0.375 QT
+1.141 -1.132 1.766 -1.632 QT
+2.391 -2.132 3.109 -2.132 QT
+3.438 -2.132 3.703 -1.937 QT
+3.969 -1.742 4.109 -1.414 QT
+4.172 -1.539 4.469 -1.836 QT
+4.766 -2.132 4.875 -2.132 QT
+5 -2.132 5 -1.992 QT
+3.469 4.149 L
+3.438 4.305 3.438 4.336 QT
+3.438 4.477 4.156 4.477 QT
+4.219 4.477 4.242 4.524 QT
+4.266 4.571 4.266 4.618 QT
+4.234 4.758 4.211 4.805 QT
+4.188 4.852 4.078 4.852 QT
+1.734 4.852 L
+1.609 4.852 1.609 4.727 QT
+cp
+1.922 2.555 M
+2.313 2.555 2.68 2.266 QT
+3.047 1.977 3.313 1.571 QT
+3.938 -0.898 L
+3.875 -1.289 3.656 -1.57 QT
+3.438 -1.851 3.078 -1.851 QT
+2.703 -1.851 2.383 -1.546 QT
+2.063 -1.242 1.844 -0.836 QT
+1.641 -0.382 1.438 0.383 QT
+1.234 1.149 1.234 1.571 QT
+1.234 1.946 1.398 2.25 QT
+1.563 2.555 1.922 2.555 QT
+cp}def
+f-1723494057
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 37.99443] CT
+N
+/f-79273412{5.822 4.431 M
+5.822 4.15 L
+6.822 4.15 6.822 3.9 QT
+6.822 -0.303 L
+6.4 -0.1 5.775 -0.1 QT
+5.775 -0.381 L
+6.744 -0.381 7.244 -0.897 QT
+7.369 -0.897 L
+7.385 -0.897 7.416 -0.873 QT
+7.447 -0.85 7.447 -0.834 QT
+7.447 3.9 L
+7.447 4.15 8.447 4.15 QT
+8.447 4.431 L
+5.822 4.431 L
+cp}def
+f-79273412
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0 0 1 RC
+1 LJ
+2.806 LW
+N
+185.014 53.812 M
+227.245 53.812 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 48.06415] CT
+N
+f-1723494057
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 48.06415] CT
+N
+/f-558311037{5.697 4.291 M
+5.697 4.244 5.697 4.228 QT
+6.291 1.838 L
+6.354 1.619 6.354 1.447 QT
+6.354 1.103 6.119 1.103 QT
+5.869 1.103 5.752 1.4 QT
+5.635 1.697 5.51 2.15 QT
+5.51 2.181 5.486 2.197 QT
+5.463 2.213 5.447 2.213 QT
+5.354 2.213 L
+5.322 2.213 5.307 2.181 QT
+5.291 2.15 5.291 2.119 QT
+5.369 1.775 5.455 1.533 QT
+5.541 1.291 5.705 1.095 QT
+5.869 0.9 6.135 0.9 QT
+6.4 0.9 6.611 1.056 QT
+6.822 1.213 6.869 1.478 QT
+7.072 1.213 7.338 1.056 QT
+7.604 0.9 7.9 0.9 QT
+8.166 0.9 8.354 1.049 QT
+8.541 1.197 8.541 1.447 QT
+8.541 1.65 8.416 1.799 QT
+8.291 1.947 8.088 1.947 QT
+7.947 1.947 7.861 1.869 QT
+7.775 1.791 7.775 1.666 QT
+7.775 1.478 7.908 1.345 QT
+8.041 1.213 8.197 1.213 QT
+8.072 1.103 7.885 1.103 QT
+7.541 1.103 7.291 1.345 QT
+7.041 1.588 6.838 1.963 QT
+6.26 4.259 L
+6.244 4.369 6.143 4.447 QT
+6.041 4.525 5.932 4.525 QT
+5.838 4.525 5.768 4.463 QT
+5.697 4.4 5.697 4.291 QT
+cp}def
+f-558311037
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 48.06415] CT
+N
+/f-993906222{10.491 4.525 M
+10.116 4.525 9.827 4.322 QT
+9.538 4.119 9.39 3.783 QT
+9.241 3.447 9.241 3.072 QT
+9.241 2.494 9.522 1.994 QT
+9.804 1.494 10.296 1.197 QT
+10.788 0.9 11.35 0.9 QT
+11.694 0.9 11.952 1.072 QT
+12.21 1.244 12.21 1.588 QT
+12.21 2.041 11.843 2.267 QT
+11.475 2.494 11.015 2.549 QT
+10.554 2.603 9.991 2.603 QT
+9.975 2.603 L
+9.85 3.072 9.85 3.416 QT
+9.85 3.775 10.015 4.041 QT
+10.179 4.306 10.507 4.306 QT
+10.991 4.306 11.429 4.088 QT
+11.866 3.869 12.147 3.478 QT
+12.163 3.463 12.21 3.463 QT
+12.241 3.463 12.28 3.509 QT
+12.319 3.556 12.319 3.588 QT
+12.319 3.619 12.304 3.634 QT
+12.022 4.041 11.522 4.283 QT
+11.022 4.525 10.491 4.525 QT
+cp
+10.022 2.384 M
+10.491 2.384 10.882 2.345 QT
+11.272 2.306 11.593 2.134 QT
+11.913 1.963 11.913 1.588 QT
+11.913 1.447 11.835 1.33 QT
+11.757 1.213 11.624 1.158 QT
+11.491 1.103 11.35 1.103 QT
+11.007 1.103 10.733 1.283 QT
+10.46 1.463 10.288 1.759 QT
+10.116 2.056 10.022 2.384 QT
+cp}def
+f-993906222
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 48.06415] CT
+N
+/f1269305463{13.366 5.759 M
+13.507 5.869 13.726 5.869 QT
+14.007 5.869 14.195 5.228 QT
+14.257 4.931 14.601 3.228 QT
+14.96 1.259 L
+14.273 1.259 L
+14.195 1.259 14.195 1.15 QT
+14.226 0.978 14.304 0.978 QT
+15.007 0.978 L
+15.101 0.463 L
+15.148 0.213 15.187 0.041 QT
+15.226 -0.131 15.273 -0.28 QT
+15.32 -0.428 15.413 -0.616 QT
+15.554 -0.866 15.78 -1.037 QT
+16.007 -1.209 16.288 -1.209 QT
+16.46 -1.209 16.624 -1.147 QT
+16.788 -1.084 16.898 -0.951 QT
+17.007 -0.819 17.007 -0.647 QT
+17.007 -0.444 16.866 -0.295 QT
+16.726 -0.147 16.538 -0.147 QT
+16.413 -0.147 16.32 -0.225 QT
+16.226 -0.303 16.226 -0.428 QT
+16.226 -0.616 16.343 -0.741 QT
+16.46 -0.866 16.648 -0.897 QT
+16.491 -1.006 16.273 -1.006 QT
+16.148 -1.006 16.046 -0.889 QT
+15.945 -0.772 15.913 -0.647 QT
+15.851 -0.444 15.679 0.447 QT
+15.585 0.978 L
+16.413 0.978 L
+16.491 0.978 16.491 1.088 QT
+16.491 1.103 16.476 1.15 QT
+16.46 1.197 16.437 1.228 QT
+16.413 1.259 16.382 1.259 QT
+15.538 1.259 L
+15.163 3.213 L
+15.085 3.634 14.999 4.08 QT
+14.913 4.525 14.741 4.986 QT
+14.57 5.447 14.312 5.759 QT
+14.054 6.072 13.71 6.072 QT
+13.445 6.072 13.226 5.916 QT
+13.007 5.759 13.007 5.509 QT
+13.007 5.306 13.14 5.158 QT
+13.273 5.009 13.476 5.009 QT
+13.601 5.009 13.695 5.088 QT
+13.788 5.166 13.788 5.291 QT
+13.788 5.463 13.663 5.611 QT
+13.538 5.759 13.366 5.759 QT
+cp}def
+f1269305463
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 48.06415] CT
+N
+/f-126953054{17.69 5.869 M
+17.69 5.838 17.722 5.806 QT
+18.003 5.525 18.167 5.166 QT
+18.331 4.806 18.331 4.4 QT
+18.331 4.306 L
+18.206 4.431 18.003 4.431 QT
+17.831 4.431 17.698 4.299 QT
+17.565 4.166 17.565 3.994 QT
+17.565 3.806 17.698 3.681 QT
+17.831 3.556 18.003 3.556 QT
+18.3 3.556 18.417 3.814 QT
+18.534 4.072 18.534 4.4 QT
+18.534 4.853 18.354 5.252 QT
+18.175 5.65 17.862 5.963 QT
+17.831 5.978 17.8 5.978 QT
+17.768 5.978 17.729 5.947 QT
+17.69 5.916 17.69 5.869 QT
+cp}def
+f-126953054
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 48.06415] CT
+N
+/f-1587152833{19.853 4.431 M
+19.853 4.15 L
+20.853 4.15 20.853 3.9 QT
+20.853 -0.303 L
+20.431 -0.1 19.806 -0.1 QT
+19.806 -0.381 L
+20.775 -0.381 21.275 -0.897 QT
+21.4 -0.897 L
+21.415 -0.897 21.447 -0.873 QT
+21.478 -0.85 21.478 -0.834 QT
+21.478 3.9 L
+21.478 4.15 22.478 4.15 QT
+22.478 4.431 L
+19.853 4.431 L
+cp}def
+f-1587152833
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+1 0 0 RC
+[8 8] 0 setdash
+2 LJ
+2.806 LW
+N
+185.014 67.937 M
+227.245 67.937 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 58.13387] CT
+N
+f-1723494057
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 58.13387] CT
+N
+/f-1138874657{5.479 4.431 M
+5.479 4.213 L
+5.479 4.197 5.494 4.166 QT
+6.729 2.791 L
+7.01 2.494 7.19 2.283 QT
+7.369 2.072 7.541 1.806 QT
+7.713 1.541 7.807 1.259 QT
+7.9 0.978 7.9 0.666 QT
+7.9 0.338 7.783 0.041 QT
+7.666 -0.256 7.424 -0.436 QT
+7.182 -0.616 6.838 -0.616 QT
+6.494 -0.616 6.221 -0.405 QT
+5.947 -0.194 5.822 0.134 QT
+5.854 0.119 5.916 0.119 QT
+6.088 0.119 6.221 0.244 QT
+6.354 0.369 6.354 0.556 QT
+6.354 0.744 6.221 0.869 QT
+6.088 0.994 5.916 0.994 QT
+5.729 0.994 5.604 0.861 QT
+5.479 0.728 5.479 0.556 QT
+5.479 0.259 5.588 -0.006 QT
+5.697 -0.272 5.908 -0.475 QT
+6.119 -0.678 6.393 -0.787 QT
+6.666 -0.897 6.963 -0.897 QT
+7.416 -0.897 7.815 -0.701 QT
+8.213 -0.506 8.44 -0.155 QT
+8.666 0.197 8.666 0.666 QT
+8.666 1.009 8.518 1.322 QT
+8.369 1.634 8.127 1.892 QT
+7.885 2.15 7.518 2.478 QT
+7.15 2.806 7.025 2.916 QT
+6.119 3.775 L
+6.885 3.775 L
+7.463 3.775 7.838 3.767 QT
+8.213 3.759 8.244 3.744 QT
+8.338 3.634 8.432 3.009 QT
+8.666 3.009 L
+8.447 4.431 L
+5.479 4.431 L
+cp}def
+f-1138874657
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0 1 0 RC
+1 LJ
+2.806 LW
+N
+185.014 82.063 M
+227.245 82.063 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 68.2036] CT
+N
+f-1723494057
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 68.2036] CT
+N
+f-558311037
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 68.2036] CT
+N
+f-993906222
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 68.2036] CT
+N
+f1269305463
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 68.2036] CT
+N
+f-126953054
+f
+GR
+GS
+[0.71287 0 0 0.71287 164.14239 68.2036] CT
+N
+/f-1707079755{19.509 4.431 M
+19.509 4.213 L
+19.509 4.197 19.525 4.166 QT
+20.759 2.791 L
+21.04 2.494 21.22 2.283 QT
+21.4 2.072 21.572 1.806 QT
+21.743 1.541 21.837 1.259 QT
+21.931 0.978 21.931 0.666 QT
+21.931 0.338 21.814 0.041 QT
+21.697 -0.256 21.454 -0.436 QT
+21.212 -0.616 20.868 -0.616 QT
+20.525 -0.616 20.251 -0.405 QT
+19.978 -0.194 19.853 0.134 QT
+19.884 0.119 19.947 0.119 QT
+20.118 0.119 20.251 0.244 QT
+20.384 0.369 20.384 0.556 QT
+20.384 0.744 20.251 0.869 QT
+20.118 0.994 19.947 0.994 QT
+19.759 0.994 19.634 0.861 QT
+19.509 0.728 19.509 0.556 QT
+19.509 0.259 19.618 -0.006 QT
+19.728 -0.272 19.939 -0.475 QT
+20.15 -0.678 20.423 -0.787 QT
+20.697 -0.897 20.993 -0.897 QT
+21.447 -0.897 21.845 -0.701 QT
+22.243 -0.506 22.47 -0.155 QT
+22.697 0.197 22.697 0.666 QT
+22.697 1.009 22.548 1.322 QT
+22.4 1.634 22.158 1.892 QT
+21.915 2.15 21.548 2.478 QT
+21.181 2.806 21.056 2.916 QT
+20.15 3.775 L
+20.915 3.775 L
+21.493 3.775 21.868 3.767 QT
+22.243 3.759 22.275 3.744 QT
+22.368 3.634 22.462 3.009 QT
+22.697 3.009 L
+22.478 4.431 L
+19.509 4.431 L
+cp}def
+f-1707079755
+f
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+[8 8] 0 setdash
+2 LJ
+2.806 LW
+N
+185.014 96.188 M
+227.245 96.188 L
+S
+GR
+GS
+[0.71287 0 0 0.71287 0 -0.36633] CT
+0.149 GC
+10.0 ML
+0.701 LW
+N
+181 105 M
+181 45 L
+258 45 L
+258 105 L
+cp
+S
+GR
+%%Trailer
+%%Pages: 1
+%%EOF

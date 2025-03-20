@@ -8,9 +8,11 @@ writerObj = VideoWriter(prop.video_filename);
 writerObj.FrameRate = 30;
 open(writerObj);
 % times = prop.dt:N*prop.dt;
-% times = times + prop.dt;
-for i= 1:size(x,1)
-    % i = round(times(j)*100)
+% times = times + prop.dt;;
+step = round(0.01/prop.dt);
+times = [0.01; 1.01;2.01;3.01]
+for j= 1:6
+    i = round(times(j)*100)
     % Compute points using forward kinematics for the current state
     [points,X_patch,Y_patch,Z_patch,g] = FK(x(i, 1:prop.ndof)', prop);
     
@@ -52,11 +54,11 @@ for i= 1:size(x,1)
     quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
     
     % Labels
-    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+(i/100 -0.01)+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
+    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+(i-1)*prop.dt+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
-    hold off;
+    hold on;
     grid on;
     % legend(["Rollout","Reference"])
     % view(0,0)

@@ -1,4 +1,4 @@
-function x_dot = dynamics(x, u ,prop)
+function x_dot = dynamicsSIP(x, u ,prop)
 % dynamics: Computes the state derivative of a soft robot
 %
 % Inputs:
@@ -59,7 +59,7 @@ function x_dot = dynamics(x, u ,prop)
         
         g = g * g_h;
         eta = Adj(ginv(g_h)) * (eta + T_h * omegad);
-
+        
         % Accumulate dynamics terms
         M = M + Ws(i) * J' * prop.M_bar * J; % Generalized mass
         C = C + Ws(i) * J' * (adjCo(eta) * prop.M_bar * J + prop.M_bar * Jd); % Coriolis
@@ -70,13 +70,18 @@ function x_dot = dynamics(x, u ,prop)
     
     g(1:3,4) = zeros(3,1);
     F = J' * CoAdj(ginv(g)) *  [0; u ; 0 ; 0 ; 0 ; 0];  % Gravity
-    
+   
     % Solve for accelerations
-    if rank(M)==ndof
-        q_ddot =M \ (-C * q_dot - prop.K * q - prop.D * q_dot + G + F);
+    if sum(isnan(M))==0
+        if rank(M)==ndof
+            q_ddot =M \ (-C * q_dot - prop.K * q - prop.D * q_dot + G + F );
+        else
+            q_ddot =pinv(M) *(-C * q_dot - prop.K * q - prop.D * q_dot + G + F);
+        end
     else
-        q_ddot =pinv(M) *(-C * q_dot - prop.K * q - prop.D * q_dot + G + F);
+        disp("NaN in Mass Matrix");
     end
+
     % Output state derivative
     x_dot = [q_dot; q_ddot];
 end

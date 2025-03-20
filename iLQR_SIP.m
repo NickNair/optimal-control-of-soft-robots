@@ -80,7 +80,8 @@ prop.qinit =  prop.qeq;
 
 prop.dt = 0.01;
 
-
+% fd(1e185*ones(4,1),1e8,prop)
+%%
 % trajectory parameters 
 
 if Example==1

@@ -69,12 +69,18 @@ function x_dot = dynamics3DSIP(x, u ,prop)
     end
     
     g(1:3,4) = zeros(3,1);
-    F = J' * CoAdj(ginv(g)) *  [ 0 ; u(1) ; u(2); 0 ; 0 ; 0];  % Gravity
+    F = J' * CoAdj(ginv(g)) *  [ 0 ; u(1) ; u(2); 0 ; 0 ; 0];  
     
     % Solve for accelerations
-    
-    q_ddot =M \ (-C * q_dot - prop.K * q - prop.D * q_dot + G + F);
-    
+    if sum(isnan(M))==0
+        if rank(M)==ndof
+            q_ddot =M \ (-C * q_dot - prop.K * q - prop.D * q_dot + G + F);
+        else
+            q_ddot =pinv(M) *(-C * q_dot - prop.K * q - prop.D * q_dot + G + F);
+        end
+    else
+        disp("NaN in Mass Matrix");
+    end
    
     % Output state derivative
     x_dot = [q_dot; q_ddot];
