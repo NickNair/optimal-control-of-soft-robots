@@ -25,7 +25,7 @@ for itr=1:ddp.max_iters
     % Backward Pass
     fprintf('[iLQR_V2]: Starting Backward Pass \n');
 
-    Vx = ddp.W{N+1}*(X(N+1,:)' - ddp.x_goal);
+    Vx = ddp.W{N+1}*(X(N+1,:)' - ddp.x_goal(N+1,:)');
     Vxx = ddp.W{N+1};
     dV  = [0 0];
     % Qus = zeros(N,Nu);
@@ -36,7 +36,7 @@ for itr=1:ddp.max_iters
         W = ddp.W{i};
         R = ddp.R{i};
 
-        gx = W*(X(i,:)' - ddp.x_goal);
+        gx = W*(X(i,:)' - ddp.x_goal(i,:)');
         gu = R*U(i,:)';
         gxx = W;
         gux = 0;
@@ -81,7 +81,7 @@ for itr=1:ddp.max_iters
     % TODO : Can be optimized with vectrized implementation
     for alpha = ddp.alphas
         diverge = false;
-        
+
         for i=1:N
             error = X_star(i,:)' - X(i,:)' ;
             U_star(i,:) = U(i,:)' - K{i}* error - alpha * l{i};
@@ -110,6 +110,8 @@ for itr=1:ddp.max_iters
 
     end
     
+   
+    
     fprintf('[iLQR_V2]: x(N) :');
     disp(X_star(end,:));
     
@@ -121,7 +123,7 @@ for itr=1:ddp.max_iters
         X = X_star;
         U = U_star;
     end
-    abs(prev_cost - total_cost) ;
+    abs(prev_cost - total_cost) 
     if abs(prev_cost - total_cost) < ddp.tolerence
 
         break;

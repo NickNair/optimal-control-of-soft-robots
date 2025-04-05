@@ -20,7 +20,7 @@ addpath("utils/gvs");
 addpath("controllers/");
 addpath("models/");
 
-Example = 3; % choose example number (1/2) ref. Thesis Journal
+Example = 1; % choose example number (1/2) ref. Thesis Journal
 subcase = 3;
 %% Properties for 2D GVS Model
 
@@ -41,7 +41,7 @@ q_eq_0 = [8;-6];
 if Example == 1
     prop.E = 4e6;
 elseif Example==2
-    prop.E = 4e6;
+    prop.E = 1e6;
 elseif Example==3
     prop.E = 1e6;
     if subcase==1
@@ -309,14 +309,15 @@ for i=1:dim_x
     fx(i,:) = fx_i';
 end
 fx = eye(dim_x) + fx;
-for i=1:dim_u
-    dir = zeros(dim_u,1);
-    dir(i) = 1; 
-    fu_i = (1/h)*(x + dt*dynamicsSIP(x,u+h*dir,prop) - f);
-    fu(i,:) = fu_i';
-end
+% for i=1:dim_u
+%     dir = zeros(dim_u,1);
+%     dir(i) = 1; 
+%     fu_i = (1/h)*(x + dt*dynamicsSIP(x,u+h*dir,prop) - f);
+%     fu(i,:) = fu_i';
+% end
+% fu = fu'
 
-fu = fu';
+fu = [zeros(prop.ndof,1); dt*dFD_du_SIP(x,u,prop)];
 fx = fx';
 
 end

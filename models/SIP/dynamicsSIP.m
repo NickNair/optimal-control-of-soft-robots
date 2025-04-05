@@ -24,7 +24,7 @@ function x_dot = dynamicsSIP(x, u ,prop)
     q_dot = x(ndof+1:end);   % Extract generalized velocities
 
     % Perform Gauss Quadrature to compute integration points and weights
-    [Xs, Ws, np] = GaussQuadrature(10);
+    [Xs, Ws, np] = GaussQuadrature(prop.np);
 
     % Initialize components of the dynamics equation
     M = zeros(ndof, ndof);   % Generalized mass matrix
@@ -55,8 +55,11 @@ function x_dot = dynamicsSIP(x, u ,prop)
         B_Z1 = prop.B(X + h * (1/2 - sqrt(3) / 6));
         B_Z2 = prop.B(X + h * (1/2 + sqrt(3) / 6));
         
-        Jd = Adj(ginv(g_h)) * (Jd + (adj_xi(eta) * T_h + Tdot_h) * Z_h+ T_h * ((sqrt(3) * h^2 / 6) * adj_xi(B_Z1 * q_dot) * B_Z2));
-        
+        % Jd = Adj(ginv(g_h)) * (Jd + (adj_xi(eta) * T_h + Tdot_h) * Z_h+ T_h * ((sqrt(3) * h^2 / 6) * adj_xi(B_Z1 * q_dot) * B_Z2));
+        % Jd = Adj(ginv(g_h)) * (Jd + Tdot_h*Z_h + adj_xi(eta) * (T_h * Z_h) );
+        Jd = Adj(ginv(g_h)) * (Jd + (adj_xi(eta) * T_h + Tdot_h) * Z_h+ T_h * ( (sqrt(3) * h^2 / 6) * ( adj_xi(B_Z1 * q_dot) * B_Z2 - adj_xi(B_Z2 * q_dot) * B_Z1) ));
+
+
         g = g * g_h;
         eta = Adj(ginv(g_h)) * (eta + T_h * omegad);
         
@@ -69,8 +72,8 @@ function x_dot = dynamicsSIP(x, u ,prop)
     end
     
     g(1:3,4) = zeros(3,1);
-    F = J' * CoAdj(ginv(g)) *  [0; u ; 0 ; 0 ; 0 ; 0];  % Gravity
-   
+    F = J' * CoAdj(ginv(g)) *  [0; u ; 0 ; 0 ; 0 ; 0];  % Gravity    
+    
     % Solve for accelerations
     if sum(isnan(M))==0
         if rank(M)==ndof
@@ -81,7 +84,8 @@ function x_dot = dynamicsSIP(x, u ,prop)
     else
         disp("NaN in Mass Matrix");
     end
-
+    
     % Output state derivative
+    
     x_dot = [q_dot; q_ddot];
 end

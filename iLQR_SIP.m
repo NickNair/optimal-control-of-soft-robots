@@ -28,6 +28,7 @@ Example = 1 ; % choose example number (1/2) ref. Thesis Journal
 prop.L = 1;  % Total length of the soft robot
 prop.B = @(X) [0 0 ; 1 X ; zeros(4, 2)];  % Basis function for curvature modeling
 prop.ndof = 2;
+prop.np = 10;
 prop.h = 0.01;  % Spatial discretization step size
 prop.xi_star = [0; 0; 0; 1; 0; 0];  % Reference strain (desired strain)
 prop.g_X_init = eye(4);  % Initial transformation matrix (identity matrix)
