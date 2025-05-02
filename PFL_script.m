@@ -18,7 +18,7 @@ addpath("utils/gvs");
 addpath("controllers/");
 addpath("models/SIP");
 
-Example = 2; % choose example number (1/2) ref. Thesis Journal
+Example = 1; % choose example number (1/2) ref. Thesis Journal
 subcase = 2;
 %% Properties for 2D GVS Model
 
@@ -39,8 +39,9 @@ prop.dist = 0;
 % Material properties
 % Young's modulus (elasticity)
 q_eq_0 = [8;-6];
+
 if Example == 1
-    prop.E = 4e6;
+    prop.E = 1e6;
 elseif Example==2
     prop.E = 1e6;
 elseif Example==3
@@ -80,7 +81,7 @@ q_eq = fsolve(@(q) equilibrium(q, prop), q_eq_0);  % Solve for equilibrium
 q_eq2 = fsolve(@(q) equilibrium_nonzero_tau(q, -13, prop), 10*rand(2,1));  % Solve for equilibrium
 q_eq3 = fsolve(@(q) equilibrium_nonzero_tau(q, 19, prop), 1*rand(2,1));  % Solve for equilibrium
 
-[points,~,~,~,~] = FK(q_eq3, prop);
+[points,~,~,~,~] = FK(q_eq ,prop);
 % Plot the robot's configuration in 3D space
 plot(points(1, :),points(3, :), 'LineWidth', 4);
 axis equal;
@@ -94,184 +95,153 @@ prop.qeq =  q_eq;
 
 %%
 
+H    = [1 1/2 ; 1/2 1/3];
+Hinv  = [4 -6; -6 12];
 
-prop.xinit = [ prop.qeq  ;zeros(prop.ndof,1)];
+
+prop.xinit =  [ H zeros(2,2); zeros(2,2) H ] * [ prop.qeq ;zeros(prop.ndof,1)];
 
 prop.qinit =  prop.qeq;
 
 prop.dt = 0.01;
-ddp.Nx = prop.ndof * 2;
-ddp.Nu = 1;
+prop.Nx = prop.ndof * 2;
+prop.Nu = 1;
 
 % trajectory parameters 
 
 if Example==1
-    ddp.N  = 500;
+    N  = 500;
 elseif Example==2
-    ddp.N  = 1000;
+    N  = 100;
 elseif Example==3
-    ddp.N   =  1000;
+    N   =  1000;
     prop.dt = 0.005;
 end
 
+ndof = prop.ndof;
+f   = noncollocatedPFL([0;0;0;0] ,0,prop);
+FD  = f(ndof+1:end);
+eps = 1e-4;
 
-Nx = ddp.Nx;
-Nu = ddp.Nu;
-N  = ddp.N;
+dFD_dq  = zeros(ndof,ndof);
+dFD_dqd = zeros(ndof,ndof);
 
-if Example==1
-    %  works for 4e6 stiffness N = 500
-    for i=1:ddp.N+1
-        if(i <= 500)
-           ddp.W{i}= 0.1*eye(4);
-        else 
-           ddp.W{i}= 1e-7*diag([1e7, 1e7 ,1e6 ,1e6]);
-        end
-        ddp.R{i} = 1;
-    end
-  
-elseif Example==2
+for i=1:ndof
+    dir = zeros(2*ndof,1);
+    dir(i) = 1 ;
+    f = noncollocatedPFL([0;0;0;0] + eps*dir,0,prop) ;
+    FD_eps  = f(ndof+1:end);
+    dFD_dq(:,i) = (FD_eps- FD)/eps;
+    dir = zeros(2*ndof,1);
+    dir(ndof+ i) = 1 ;
+    f = noncollocatedPFL([0;0;0;0] + eps*dir,0,prop) ;
+    FD_eps  = f(ndof+1:end);
+    dFD_dqd(:,i) = (FD_eps- FD)/eps;
 
-    
-    for i=1:ddp.N+1
-        if(i <= 500)
-           ddp.W{i}= 0.0001*blkdiag(.01,.01,10000,10000);
-        else
-             % ddp.W{i}= 1e-2*blkdiag(15,5,1,1);
-             ddp.W{i}= 10000*blkdiag(15,5,1,1);
-        end
-        ddp.R{i} = .01;
-    end
-
-    % for i=1:ddp.N+1
-    %     if(i <= 100)
-    %        ddp.W{i}= 1e-3*blkdiag(1,1,1,1);
-    %     else
-    %          % ddp.W{i}= 1e-2*blkdiag(15,5,1,1);
-    %          ddp.W{i}= 1e5*blkdiag(1e2,1,1,1);
-    %     end
-    %     ddp.R{i} = 20;
-    % end
-
-    
-   
-elseif Example==3
-    
-     for i=1:ddp.N+1
-        if(i <= 900)
-           ddp.W{i}= 0.0001*blkdiag(.1,.1,.01,10000,10000,10000);
-        else
-             ddp.W{i}= 10000*blkdiag(15,5,1,1,1,1);
-        end
-        ddp.R{i} = 1e2;
-    end
-
- end
-
-
-
-
-ddp.x0     =  prop.xinit;
-ddp.x_goal = zeros(N+1,Nx);
-
-
-ddp.tolerence = 1e-3;
-ddp.max_iters = 1000;
-ddp.alpha = 0.5;
-ddp.mu = 0.1;
-ddp.alphas  = 10.^linspace(0,-3,11);
-
-ddp.zMin =  0;
-
-load("U_init.mat");
-ddp.U0 = U;
-% ddp.U0 = zeros(N,Nu); 
-tic 
-[X,U,ddp]=iLQRSolveImproved(@fd,@derivatives,@J,ddp,prop);
-toc
-%%
-clc
-close all
-X_sim = zeros(N+1,Nx);
-U_sim = zeros(N,Nu);
-
-X_sim(1,:) = X(1,:) ; 
-for i=1:N
-    
-    error = X_sim(i,:)' - X(i,:)';
-    U_sim(i) = U(i) - ddp.K{i}*error - ddp.l{i} ;  
-
-    % prop.dist = 0;
-    % if i>=600 && i <=651 
-    %     prop.dist = 200;
-    % end
-
-    X_sim(i+1,:) = (fd(X_sim(i,:)',U_sim(i),prop))' ;
-
+    f = noncollocatedPFL([0;0;0;0],eps,prop) ;
+    FD_eps  = f(ndof+1:end);
+    dFD_du = (FD_eps- FD)/eps;
 end
 
-k = prop.dt*(1:ddp.N);
+A_lin = [ 0 0 1 0; 
+          0 0 0 1; 
+          dFD_dq dFD_dqd];
+B_lin  = [0;0;dFD_du];
+
+[K_gain,~,~] = lqr(A_lin,B_lin,1e-4*eye(4),1e-3);
+%%
+
+tspan =0:0.01:5;%;  % Time span for simulation
+[t, y] = ode45(@(t, x) noncollocatedPFL(x,-K_gain*x,prop), [0 10] , prop.xinit);
+
+y_ = zeros(size(y,1),4);
+
+for i=1:size(y,1)
+    y_(i,:) = ([ Hinv zeros(2,2); zeros(2,2) Hinv ]  * y(i,:)')';
+end
+
 
 figure;
-
-% Right subplot: U_sim plot
-subplot(1,2,2);
-
-stairs(k, U_sim, 'LineWidth', 4); % Thicker line
+stairs(t, y_(1:end,1), 'b', 'LineWidth', 4); % Blue line, thicker
 hold on;
-stairs(k, U, 'k--','LineWidth', 2); % Thicker line
+stairs(t, y_(1:end,2), 'g', 'LineWidth', 4); % Green line, thicker
+hold on;
+
+
+%%
+% clc
+% close all
+% 
+% X_sim = zeros(N+1,Nx);
+% U_sim = zeros(N,Nu);
+% 
+% X_sim(1,:) = prop.xinit ; 
+% for i=1:N
+% 
+%     X_sim(i+1,:) = X_sim(i+1,:) +  (collocated(X_sim(i,:)',prop))' ;
+%     ddp.U0 = [ ddp.U0(2:end); 0 ];
+% 
+% end
+%%
+% k = prop.dt*(1:5*ddp.N);
+% 
+% figure;
+% 
+% % Right subplot: U_sim plot
+% subplot(1,2,2);
+% 
+% stairs(k, U_sim, 'LineWidth', 4); % Thicker line
 % hold on;
-
-patch(x,y,'red','FaceAlpha',.3);
-hold off;
-
-xlabel('$t \ (s)$',Interpreter='latex');
-ylabel('$u(t)$',Interpreter='latex');
-title('Control Input Over Time');
-grid on;
-leg1 = legend('$u$', '$u_{ref}$');
-set(leg1,'Interpreter','latex');
-set(gca,'fontsize',25)
-x = [6   6.5  6.5 6];
-y = [-20 -20 10 10];
-
-
-% Left subplot: X_sim and X plots
-subplot(1,2,1);
-stairs(k, X_sim(1:end-1,1), 'b', 'LineWidth', 4); % Blue line, thicker
-hold on;
-stairs(k, X(1:end-1,1), 'k--', 'LineWidth', 2); % Red dashed line
-hold on;
-stairs(k, X_sim(1:end-1,2), 'g', 'LineWidth', 4); % Green line, thicker
-hold on;
-stairs(k, X(1:end-1,2), 'k--', 'LineWidth', 2); % Black dashed line
-hold on;
-x = [6   6.5  6.5 6];
-y = [-20 -20 10 10];
-patch(x,y,'red','FaceAlpha',.3);
-hold off;
-
-set(gca,'fontsize',25)
-
-
-xlabel('$t \ (s)$',Interpreter='latex');
-ylabel('$q_0(t),q_1(t)$',Interpreter='latex');
-title('State Evolution');
-leg1 = legend('$q_{1}$', '$q_{ref,1}$', '$q_{2}$', '$q_{ref,2}$');
-grid on;
-set(leg1,'Interpreter','latex');
-figure;
-plot(ddp.total_costs,'b','LineWidth',2);
-grid on;
-xlabel('iteration(k)');
-ylabel('Total Cost');
+% % stairs(k, U, 'k--','LineWidth', 2); % Thicker line
+% % hold on;
+% 
+% hold off;
+% 
+% xlabel('$t \ (s)$',Interpreter='latex');
+% ylabel('$u(t)$',Interpreter='latex');
+% title('Control Input Over Time');
+% grid on;
+% leg1 = legend('$u$', '$u_{ref}$');
+% set(leg1,'Interpreter','latex');
+% set(gca,'fontsize',25)
+% 
+% 
+% % Left subplot: X_sim and X plots
+% subplot(1,2,1);
+% stairs(k, X_sim(1:end-1,1), 'b', 'LineWidth', 4); % Blue line, thicker
+% hold on;
+% % stairs(k, X(1:end-1,1), 'k--', 'LineWidth', 2); % Red dashed line
+% hold on;
+% stairs(k, X_sim(1:end-1,2), 'g', 'LineWidth', 4); % Green line, thicker
+% hold on;
+% % stairs(k, X(1:end-1,2), 'k--', 'LineWidth', 2); % Black dashed line
+% hold on;
+% % x = [6   6.5  6.5 6];
+% % y = [-20 -20 10 10];
+% % patch(x,y,'red','FaceAlpha',.3);
+% hold off;
+% 
+% set(gca,'fontsize',25)
+% 
+% 
+% xlabel('$t \ (s)$',Interpreter='latex');
+% ylabel('$q_0(t),q_1(t)$',Interpreter='latex');
+% title('State Evolution');
+% leg1 = legend('$q_{1}$', '$q_{ref,1}$', '$q_{2}$', '$q_{ref,2}$');
+% grid on;
+% set(leg1,'Interpreter','latex');
+% figure;
+% plot(ddp.total_costs,'b','LineWidth',2);
+% grid on;
+% xlabel('iteration(k)');
+% ylabel('Total Cost');
 % title('State Evolution');
 
 
 %%
 prop.title = "SIP iLQR E="+ prop.E+"Pa";
 prop.video_filename = "iLQR_"+ prop.E+"Pa";
-plot_robot(X_sim,prop);
+plot_robot(y_,prop);
 
 
 

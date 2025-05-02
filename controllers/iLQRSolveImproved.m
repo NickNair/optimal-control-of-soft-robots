@@ -24,7 +24,9 @@ for itr=1:ddp.max_iters
 
     % Backward Pass
     fprintf('[iLQR_V2]: Starting Backward Pass \n');
-
+    mu = ddp.mu;
+bp=0;
+while bp==0
     Vx = ddp.W{N+1}*(X(N+1,:)' - ddp.x_goal(N+1,:)');
     Vxx = ddp.W{N+1};
     dV  = [0 0];
@@ -49,15 +51,22 @@ for itr=1:ddp.max_iters
         Qx = gx + fx' * Vx;
         Qu = gu + fu' * Vx;
         Qxx = gxx + fx' * Vxx * fx;
+        
+        
 
         Quu = guu + fu' * Vxx  * fu;
-        Quu_reg = guu + fu' * (Vxx + ddp.mu * eye(Nx))  * fu;
+        Quu_reg = guu + fu' * (Vxx + mu * eye(Nx))  * fu ;
 
         Qux = gux + fu' * Vxx * fx;
-        Qux_reg = gux + fu' * (Vxx + ddp.mu * eye(Nx))  * fx;
+        Qux_reg = gux + fu' * (Vxx + mu * eye(Nx))  * fx;
 
         % inv_Quu_reg = inv(Quu_reg);
+        [~,d] = chol(Quu_reg);
+        if d ~=0
+            break
+        end
 
+        
         l_k = Quu_reg\Qu;
         K_k = Quu_reg\Qux_reg;
 
@@ -68,6 +77,17 @@ for itr=1:ddp.max_iters
         l{i} = l_k;
         K{i} = K_k;
     end
+    if d ~=0
+       bp = 0;
+       mu = 10*mu
+    else
+      bp =1 ;
+    end
+
+end
+
+    
+  
     
     % forward pass
     fprintf('[iLQR_V2]: End of Backward Pass \n');
@@ -86,7 +106,7 @@ for itr=1:ddp.max_iters
             error = X_star(i,:)' - X(i,:)' ;
             U_star(i,:) = U(i,:)' - K{i}* error - alpha * l{i};
             X_star(i+1,:) = (fd(X_star(i,:)',U_star(i,:)',prop))';
-            if  all( abs(X_star(i+1,:)) > 1e8 )
+            if  any( abs(X_star(i+1,:)) > 1e8 )
                 diverge = true;
                 break;
             end
