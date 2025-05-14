@@ -194,6 +194,7 @@ for i=np-1:-1:1
     
 end
 
+
 dFD_dq  = M\(-prop.K-dID_dq);
 dFD_dqd = M\(-prop.D-dID_dqd);
 dFD_du = M \ J_tip' * F_local * [0; 1 ; 0 ; 0 ; 0 ; 0];

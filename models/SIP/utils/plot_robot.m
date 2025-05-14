@@ -23,8 +23,29 @@ for i= 1:size(x)
     grid on;
     
     plot3(0,0,0);
-    hold on;
-    patch(X_patch,Y_patch,Z_patch,'g','EdgeColor','none');
+    hold on;    
+
+
+    faces = [];
+
+    for i = 1:size(X_patch,2)-1
+        for j = 1:10
+            jp1 = mod(j, 10) + 1;  % wrap around for circular shape
+    
+            % indices of the 4 corners of a quad
+            v1 = (i-1)*10 + j;
+            v2 = (i-1)*10 + jp1;
+            v3 = i*10 + jp1;
+            v4 = i*10 + j;
+    
+            % add as a face (quad or 2 triangles)
+            faces(end+1, :) = [v1 v2 v3 v4];  % quad face
+        end
+    end
+
+    patch(X_patch,Y_patch,Z_patch,'g','EdgeColor','none','FaceAlpha', 0.5, 'BackFaceLighting', 'unlit','Faces', faces,'FaceColor', [0 0 0.8]);
+
+   
     hold on;
     % xlim([-1.25 1.25]);
     % ylim([-0.25 0.25]);

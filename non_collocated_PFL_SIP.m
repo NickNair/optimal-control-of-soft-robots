@@ -1,17 +1,25 @@
 %% Clean Start
 clear; clc; close all;
-addpath("utils/gvs");
-addpath("controllers/");
 addpath("models/SIP");
-addpath("models/SIP/utils");
+addpath("models/SIP/gvs/");
+addpath("models/SIP/utils/");
+addpath("controllers/");
+
 
 %% === SIP Model Setup ===
+
 
 % Model configuration
 prop.analytical = 1;           % Use analytical derivatives
 
 % Model properties
 prop.L = 1;                    % Length
+
+prop.k = 2;  % prop.E * Jy 
+
+prop.m = 10 ; % prop.E * Jy 
+
+
 prop.B = @(X) [0 0; 1 X; zeros(4, 2)]; % Curvature basis function
 prop.ndof = 2;                 % Degrees of freedom
 prop.np = 10;                  % Number of discretization points
@@ -24,24 +32,31 @@ prop.g_X_init(:,1) = [0; 0; 1; 0];
 prop.g_X_init(:,3) = [-1; 0; 0; 0];
 
 % Material properties
-prop.E = 4e6;                  % Young's modulus
-prop.v = 0.5;                  % Poisson’s ratio
-prop.G = prop.E / (2*(1 + prop.v));  % Shear modulus
+prop.E = 1e6;                  % Young's modulus
+prop.damping_coef = 1e4 ;  % material damping coefﬁcient of 10^4 Pa.s
 
 % Geometry and mass/inertia
-prop.r = 0.03;
+prop.r = 0.05;
 Jy = (pi/4)*prop.r^4;
 Jz = Jy; Jx = Jy + Jz;
 A = pi*prop.r^2;
-prop.M_bar = 1e3 * diag([Jx, Jy, Jz, A, A, A]);
-prop.Sigma = diag([prop.G*Jx, prop.E*Jy, prop.E*Jz, A*prop.E, A*prop.G, A*prop.G]);
-prop.Upsilon = 1e4 * diag([Jx, 3*Jy, 3*Jz, 3*A, A, A]);
+
+prop.mass_density = prop.m / (pi * prop.r^2 * prop.L) ;
+prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
+
+% prop.Sigma = diag([prop.G*Jx, prop.E*Jy, prop.E*Jz, A*prop.E, A*prop.G, A*prop.G]);
+% prop.Upsilon = 1e4 * diag([Jx, 3*Jy, 3*Jz, 3*A, A, A]);
 
 % System matrices
-prop.K = computeK(prop);
-prop.D = computeD(prop);
-prop.G_bar = [0; 0; 0; 0; 0; -9.81];  % Gravity vector
+% prop.K = computeK(prop);
+% prop.D = computeD(prop);
 
+prop.K = prop.k * [ prop.L     prop.L^2/2;
+                    prop.L^2/2 prop.L^3/3 ];
+prop.D = 3 * prop.damping_coef * Jy * [ prop.L     prop.L^2/2;
+                                        prop.L^2/2 prop.L^3/3 ];
+% prop.D = 
+prop.G_bar = [0; 0; 0; 0; 0; -9.81];  % Gravity vector
 %% === Equilibrium Calculation & Visualization ===
 
 q_eq_0 = [8; -6];  % Initial guess
@@ -107,7 +122,7 @@ A_lin = [ 0 0 1 0;
           dFD_dq dFD_dqd];
 B_lin  = [0;0;dFD_du];
 
-[prop.K_gain,~,~] = lqr(A_lin,B_lin,1e3*eye(4),1e2);
+[prop.K_gain,~,~] = lqr(A_lin,B_lin,1*eye(4),1);
 
 %% === Closed-Loop Simulation ===
 

@@ -1,9 +1,10 @@
 %% Clean Start
 clear; clc; close all;
-addpath("utils/gvs");
-addpath("controllers/");
 addpath("models/SIP");
-addpath("models/SIP/utils");
+addpath("models/SIP/gvs/");
+addpath("models/SIP/utils/");
+addpath("controllers/");
+
 
 %% === SIP Model Setup ===
 
@@ -12,6 +13,12 @@ prop.analytical = 1;           % Use analytical derivatives
 
 % Model properties
 prop.L = 1;                    % Length
+
+prop.k = 0.7; % prop.E * Jy 
+
+prop.m =  10 ; % prop.E * Jy 
+
+
 prop.B = @(X) [0 0; 1 X; zeros(4, 2)]; % Curvature basis function
 prop.ndof = 2;                 % Degrees of freedom
 prop.np = 10;                  % Number of discretization points
@@ -24,22 +31,30 @@ prop.g_X_init(:,1) = [0; 0; 1; 0];
 prop.g_X_init(:,3) = [-1; 0; 0; 0];
 
 % Material properties
-prop.E = 4e6;                  % Young's modulus
-prop.v = 0.5;                  % Poisson’s ratio
-prop.G = prop.E / (2*(1 + prop.v));  % Shear modulus
+prop.E = 1e6;                  % Young's modulus
+prop.damping_coef = 1e4 ;  % material damping coefﬁcient of 10^4 Pa.s
 
 % Geometry and mass/inertia
-prop.r = 0.03;
+prop.r = 0.05;
 Jy = (pi/4)*prop.r^4;
 Jz = Jy; Jx = Jy + Jz;
 A = pi*prop.r^2;
-prop.M_bar = 1e3 * diag([Jx, Jy, Jz, A, A, A]);
-prop.Sigma = diag([prop.G*Jx, prop.E*Jy, prop.E*Jz, A*prop.E, A*prop.G, A*prop.G]);
-prop.Upsilon = 1e4 * diag([Jx, 3*Jy, 3*Jz, 3*A, A, A]);
+
+prop.mass_density = prop.m / (pi * prop.r^2 * prop.L) ;
+prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
+
+% prop.Sigma = diag([prop.G*Jx, prop.E*Jy, prop.E*Jz, A*prop.E, A*prop.G, A*prop.G]);
+% prop.Upsilon = 1e4 * diag([Jx, 3*Jy, 3*Jz, 3*A, A, A]);
 
 % System matrices
-prop.K = computeK(prop);
-prop.D = computeD(prop);
+% prop.K = computeK(prop);
+% prop.D = computeD(prop);
+
+prop.K = prop.k * [ prop.L     prop.L^2/2;
+                    prop.L^2/2 prop.L^3/3 ];
+prop.D = 3 * prop.damping_coef * Jy * [ prop.L     prop.L^2/2;
+                                        prop.L^2/2 prop.L^3/3 ];
+% prop.D = 
 prop.G_bar = [0; 0; 0; 0; 0; -9.81];  % Gravity vector
 
 %% === Equilibrium Calculation & Visualization ===
@@ -62,6 +77,7 @@ prop.qeq = q_eq;
 %% === DDP Setup ===
 
 prop.dt = 0.01;
+ddp.dt = prop.dt;
 ddp.Nx = prop.ndof * 2;
 ddp.Nu = 1;
 ddp.N = round(3 / prop.dt);
@@ -73,13 +89,13 @@ ddp.x0 = ddp.xinit;
 ddp.x_goal = zeros(N+1, Nx);
 
 
-% cost = QuadraticCost( ...
-%     0.1 * blkdiag(1, 1, 1, 1), ...
-%     1, ...
-%     1e5 * blkdiag(15, 5, 1, 1), ...
-%     ddp.x_goal, ...
-%     zeros(N, Nu), ...
-%     0);
+cost = QuadraticCost( ...
+    0.1 * blkdiag(1, 1, 1, 1), ...
+    1, ...
+    1e5 * blkdiag(20, 10, 1, 1), ...
+    ddp.x_goal, ...
+    zeros(N, Nu), ...
+    100);
 
 % Cost Function
 % cost = QuadraticCost( ...
@@ -90,14 +106,14 @@ ddp.x_goal = zeros(N+1, Nx);
 %     zeros(N, Nu), ...
 %     100);
 % 
-cost = QuadraticCost( ...
-    0.0001 * blkdiag(5, 5, 10000, 10000), ...
-    1, ...
-    1e4 * blkdiag(20, 10, 1, 1), ...
-    ddp.x_goal, ...
-    zeros(N, Nu), ...
-    0);
-
+% cost = QuadraticCost( ...
+%     0.0001 * blkdiag(5, 5, 10000, 10000), ...
+%     1, ...
+%     1e4 * blkdiag(20, 10, 1, 1), ...
+%     ddp.x_goal, ...
+%     zeros(N, Nu), ...
+%     0);
+% 
 Hx = [ H zeros(2,2); zeros(2,2) H ] ;
 
 % cost = QuadraticCost( ...
@@ -117,7 +133,7 @@ Hx = [ H zeros(2,2); zeros(2,2) H ] ;
 %     zeros(N, Nu), ...
 %     1);
 % 
-% 1e4
+% % 1e4
 % cost = QuadraticCost( ...
 %     0.0001 * Hx' *  blkdiag(5, 5, 10000, 10000) * Hx, ...
 %     1e3, ...
@@ -135,22 +151,28 @@ Hx = [ H zeros(2,2); zeros(2,2) H ] ;
 %     100);
 
 % DDP options
-ddp.tolerence = 1e-5;
+ddp.tolerence = 1e-8;
 ddp.max_iters = 1000;
 ddp.alpha = 0.5;
 ddp.mu = 1e-6;
 ddp.alphas = 10.^linspace(0, -3, 11);
 ddp.zMin = 0;
 ddp.U0 = zeros(N, Nu);
-% load("1e4_U_cost.mat");
+load("U_prev.mat");
+ddp.U0(1:200,Nu) = U;
 % ddp.U0 = U;
+
 % load("U_init.mat");
 % ddp.U0 = U;
-% ddp.U0(1:200,Nu) = U;
 
 fd = @(x, u) x + prop.dt * dynamicsSIP(x, u, prop);
 derivatives = @(x, u) compute_derivatives(x, u, prop);
 
+ddp.umax = 5;
+ddp.umin = -5;
+ddp.mu_merit = 10;       % initial merit weight
+ddp.mu0 = 10;            % merit base increment
+ddp.kappa_d = 1e-3;      % defect norm threshold for updating mu
 % Solve DDP
 ddp.use_ddp = 0;
 tic;

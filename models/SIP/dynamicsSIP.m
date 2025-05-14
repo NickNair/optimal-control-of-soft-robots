@@ -47,7 +47,7 @@ function x_dot = dynamicsSIP(x, u ,prop)
         
         % Compute exponential map and tangent map
         [g_h, T_h, Tdot_h] = exp_map_T_map_d(omega, omegad);
-        
+   
         % Update strain Jacobians
         J = Adj(ginv(g_h)) * (J + T_h * Z_h);
         
@@ -64,6 +64,7 @@ function x_dot = dynamicsSIP(x, u ,prop)
         eta = Adj(ginv(g_h)) * (eta + T_h * omegad);
         
         % Accumulate dynamics terms
+        
         M = M + Ws(i) * J' * prop.M_bar * J; % Generalized mass
         C = C + Ws(i) * J' * (adjCo(eta) * prop.M_bar * J + prop.M_bar * Jd); % Coriolis
         G = G + Ws(i) * J' * prop.M_bar * Adj(ginv(g)) * prop.G_bar; % Gravity
