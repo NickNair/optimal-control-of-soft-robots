@@ -1,0 +1,269 @@
+% Define parameter grid
+clear; clc; close all;
+addpath("models/SIP");
+addpath("models/SIP/gvs/");
+addpath("models/SIP/utils/");
+addpath("controllers/");
+
+
+% Model configuration
+prop.analytical = 1;           % Use analytical derivatives
+
+% Model properties
+prop.L = 1;                    % Length
+
+prop.B = @(X) [0 0; 1 X; zeros(4, 2)]; % Curvature basis function
+prop.ndof = 2;                 % Degrees of freedom
+prop.np = 10;                  % Number of discretization points
+prop.h = 0.01;                 % Spatial step
+prop.xi_star = [0;0;0;1;0;0];  % Desired strain
+
+% Initial transformation matrix
+prop.g_X_init = eye(4);
+prop.g_X_init(:,1) = [0; 0; 1; 0];
+prop.g_X_init(:,3) = [-1; 0; 0; 0];
+
+% Geometry and mass/inertia
+prop.r = 0.05;
+
+
+
+
+m_vals = linspace(1, 9, 9);
+inv_k_vals = logspace(log10(0.1), log10(100), 20);  % 1/k from 0.1 to 100
+k_vals = 1 ./ inv_k_vals;
+load("success_PFL.mat");
+load("success_DDP.mat");
+success_combined = ...
+    (success_collocated) + ...
+    (success_noncollocated) + ...
+    (success_DDP);
+[M, N] = size(success_combined);
+Z_combined = zeros(M,N);
+m_step=1;
+n_step=1;
+for i = 1:M
+    for j = 1:N
+        if success_combined(i,j) <0
+            val = 1;
+        elseif success_combined(i,j) ==3
+            val = 2;
+        elseif success_combined(i,j) ==2
+            val = 3;
+        elseif success_combined(i,j) ==1
+            val = 4;
+        elseif success_combined(i,j) == 0
+            val = 5;
+        end
+        % Do something with val
+        Z_combined(i,j) = val;
+    end
+end
+
+Z_combined= Z_combined';
+% === Plot ===
+figure;
+imagesc(m_vals, log10(inv_k_vals), Z_combined);
+set(gca, 'YDir', 'normal');
+yticks(log10(inv_k_vals));
+yticklabels(arrayfun(@(x) sprintf('%.2f', x), inv_k_vals, 'UniformOutput', false));
+xlabel('Mass (m)');
+ylabel('(1 / Stiffness)');
+axis tight;
+
+
+% === Define color map (8 unique combinations) ===
+map = [
+    1   1   0.4;   % 1: Open-loop stable (Yellow)
+    0.7 1   0.7;   % 2: Collocated PFL (Light green)
+    0.4 0.9 0.4;   % 3: Non-Collocated PFL (Medium green)
+    0.1 0.7 0.1    % 4: DDP only (Dark green)
+    1   0.3 0.3;   % 0: Fail (Red)
+
+];
+
+colormap(map);
+colorbar('Ticks', 1:5, 'TickLabels', {
+    'Open-Loop Stable', ...
+    'PFL Collocated', ...
+    'PFL Non-Collocated', ...
+    'DDP',...
+    'Fail'
+
+});
+
+hold on;
+
+% compute_k_min = @(H, A) max(0, -min(eig(A, H))) + 1e-6;
+% H = [1, 0.5; 0.5, 1/3];
+% 
+% 
+% % Sweep mass values
+% m_vals_new = linspace(1, 9, 100);
+% k_min_vals = zeros(size(m_vals_new));
+% k22_min_vals = zeros(size(m_vals_new));
+% 
+% 
+% for i = 1:length(m_vals_new)
+%     m = m_vals_new(i);
+%     prop.mass_density = m / (pi * prop.r^2 * prop.L) ;
+%     prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
+%     dGdq = dG_dq(zeros(2,1),prop);
+%     k22_min_vals(i)= -3*dGdq(2,2);
+%     k_min_vals(i) = compute_k_min(H, dGdq);
+% end
+% 
+% inv_k_min_vals = 1 ./ k_min_vals;
+% inv_k22_min_vals = 1 ./ k22_min_vals;
+% 
+% 
+% m_vals = linspace(1, 9, 9);
+% inv_k_vals = logspace(log10(0.1), log10(100), 20);
+% k_vals = 1 ./ inv_k_vals;
+
+% Folders for each controller
+controllers = {'DDP', 'PFL', 'NPFL'};
+base_path = '';  % Adjust if needed
+
+% Preallocate result table
+results = [];
+
+% Loop through all combinations
+for c = 1:length(controllers)
+    controller = controllers{c};
+    for i = 1:m_step:length(m_vals)
+        m = m_vals(i);
+        for j = 1:n_step:length(k_vals)
+            k = k_vals(j);
+
+            % Construct filename
+            if controller == "DDP"
+                filename = "DDP/sim_m_" + m + "_k_" + k + ".mat";
+            elseif controller == "NPFL"
+                filename = "NPFL/sim_npfl_m_" + m + "_k_" + k + ".mat";
+            elseif controller == "PFL"
+                filename = "PFL/sim_pfl_m_" + m + "_k_" + k + ".mat";
+            end
+
+            % Load file and compute metrics
+            if isfile(filename)
+                data = load(filename);
+                X_sim = data.X_sim;
+                U_sim = data.U_sim;
+
+                if all(X_sim(end,:) == 0) && all(U_sim(end,:) == 0)
+                    success = false;
+                    settling_time = NaN;
+                    steady_state_error = NaN;
+                    control_effort = NaN;
+                else
+                    err = vecnorm(X_sim, 2, 2);
+                    threshold = 1e-2;
+                    below_thresh = find(err < threshold, 1);
+
+                    if isempty(below_thresh)
+                        success = false;
+                        settling_time = NaN;
+                    else
+                        success = true;
+                        settling_time = below_thresh;
+                        % prop.title = "(m,k):"+"("+m+","+k+")";
+                        % prop.dt = 0.01;
+                        % % prop.video_filename = "iLQR_" + prop.E + "Pa";
+                        % 
+                        % timestamps = round(linspace(1,settling_time,5));
+                        % if controller=="DDP"
+                        %     plot_robot(X_sim, prop, timestamps);
+                        % end
+                    end
+
+                    steady_state_error = norm(X_sim(end, :));
+                    control_effort = sum(sum(U_sim.^2));  % L2 control effort
+                end
+
+                % Store results
+                results(end+1).controller = controller;
+                results(end).m = m;
+                results(end).k = k;
+                results(end).success = success;
+                results(end).settling_time = settling_time;
+                results(end).steady_state_error = steady_state_error;
+                results(end).control_effort = control_effort;
+            end
+        end
+    end
+end
+
+% Convert to table
+results_table = struct2table(results);
+% 
+% % Filter only successful runs for plotting
+valid = results_table.success;
+% === DDP vs NPFL Boxplots ===
+% Filter matched successful results
+ddp_tbl  = results_table(strcmp(results_table.controller, 'DDP')  & results_table.success, :);
+npfl_tbl = results_table(strcmp(results_table.controller, 'NPFL') & results_table.success, :);
+[~, ia, ib] = intersect([ddp_tbl.m, ddp_tbl.k], [npfl_tbl.m, npfl_tbl.k], 'rows');
+ddp_common  = ddp_tbl(ia, :); ddp_common.controller = repmat("DDP", height(ddp_common), 1);
+npfl_common = npfl_tbl(ib, :); npfl_common.controller = repmat("NPFL", height(npfl_common), 1);
+combined_tbl = [ddp_common; npfl_common];
+
+figure('Color','w'); tiledlayout(1,3, 'Padding', 'compact', 'TileSpacing', 'compact');
+
+nexttile;
+boxplot(combined_tbl.settling_time, combined_tbl.controller, 'Symbol', '');
+ylabel('Settling Time (steps)', 'Interpreter', 'latex', 'FontSize', 13);
+title('Settling Time', 'Interpreter', 'latex');
+% ylim([0 300]);
+grid on; set(gca, 'FontSize', 13); box on;
+
+nexttile;
+boxplot(combined_tbl.steady_state_error, combined_tbl.controller, 'Symbol', '');
+ylabel('Steady-State Error $\|x_N\|$', 'Interpreter', 'latex', 'FontSize', 13);
+title('Steady-State Error', 'Interpreter', 'latex');
+ylim([0 8e-5]);
+grid on; set(gca, 'FontSize', 13); box on;
+
+nexttile;
+boxplot(combined_tbl.control_effort, combined_tbl.controller, 'Symbol', '');
+ylabel('Control Effort $\sum u^2$', 'Interpreter', 'latex', 'FontSize', 13);
+title('Control Effort', 'Interpreter', 'latex');
+ylim([0 0.55e5]);
+grid on; set(gca, 'FontSize', 13); box on;
+
+sgtitle('DDP vs NPFL --- Matched Success Cases', 'Interpreter', 'latex', 'FontSize', 15, 'FontWeight', 'bold');
+
+
+
+% === DDP vs PFL Boxplots ===
+ddp_tbl  = results_table(strcmp(results_table.controller, 'DDP')  & results_table.success, :);
+pfl_tbl  = results_table(strcmp(results_table.controller, 'PFL')  & results_table.success, :);
+[~, ia, ib] = intersect([ddp_tbl.m, ddp_tbl.k], [pfl_tbl.m, pfl_tbl.k], 'rows');
+ddp_common  = ddp_tbl(ia, :); ddp_common.controller = repmat("DDP", height(ddp_common), 1);
+pfl_common  = pfl_tbl(ib, :); pfl_common.controller = repmat("PFL", height(pfl_common), 1);
+combined_tbl = [ddp_common; pfl_common];
+
+figure('Color','w'); tiledlayout(1,3, 'Padding', 'compact', 'TileSpacing', 'compact');
+
+nexttile;
+boxplot(combined_tbl.settling_time, combined_tbl.controller, 'Symbol', '');
+ylabel('Settling Time (steps)', 'Interpreter', 'latex', 'FontSize', 13);
+title('Settling Time', 'Interpreter', 'latex');
+% ylim([0 300]);
+grid on; set(gca, 'FontSize', 13); box on;
+
+nexttile;
+boxplot(combined_tbl.steady_state_error, combined_tbl.controller, 'Symbol', '');
+ylabel('Steady-State Error $\|x_N\|$', 'Interpreter', 'latex', 'FontSize', 13);
+title('Steady-State Error', 'Interpreter', 'latex');
+% ylim([0 8e-5]);
+grid on; set(gca, 'FontSize', 13); box on;
+
+nexttile;
+boxplot(combined_tbl.control_effort, combined_tbl.controller, 'Symbol', '');
+ylabel('Control Effort $\sum u^2$', 'Interpreter', 'latex', 'FontSize', 13);
+title('Control Effort', 'Interpreter', 'latex');
+% ylim([0 0.55e5]);
+grid on; set(gca, 'FontSize', 13); box on;
+
+sgtitle('DDP vs PFL --- Matched Success Cases', 'Interpreter', 'latex', 'FontSize', 15, 'FontWeight', 'bold');

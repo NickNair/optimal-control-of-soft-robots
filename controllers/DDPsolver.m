@@ -4,13 +4,16 @@ Nx = ddp.Nx;
 Nu = ddp.Nu;
 N  = ddp.N;
 U  = ddp.U0;
-
 X = zeros(N+1,Nx);
 X(1,:) = ddp.x0';
 
 fprintf('[DDP]: Computing state trajectory from initial U0 \n');
 for i = 1:N
     X(i+1,:) = fd(X(i,:)', U(i,:)');
+    if any(abs(X(i+1,:)) > 1e8)
+        ddp.success=0;
+        return
+    end
 end
 
 prev_cost = 0;
@@ -21,7 +24,7 @@ prev_cost = prev_cost + cost.terminalCost(X(end,:)');
 
 ddp.deriv_time = 0;
 fprintf('[DDP]: Start iLQR algorithm \n');
-start_time = tic;
+% start_time = tic;
 
 for itr = 1:ddp.max_iters
     fprintf('[DDP]: iter = %d \n', itr);
@@ -38,9 +41,9 @@ for itr = 1:ddp.max_iters
         for i = N:-1:1
             [lx, lu, lxx, luu, lux] = cost.runningDerivatives(X(i,:)', U(i,:)', i);
 
-            tic;
+            % tic;
             [fx, fu] = derivatives(X(i,:)', U(i,:)' );
-            ddp.deriv_time = ddp.deriv_time + toc;
+            % ddp.deriv_time = ddp.deriv_time + toc;
 
             Qx = lx + fx' * Vx;
             Qu = lu + fu' * Vx;
@@ -203,13 +206,18 @@ for itr = 1:ddp.max_iters
     if abs(prev_cost - total_cost) < ddp.tolerence
         break;
     end
+
+    if norm(X_star(end,1:2)') < 1e-3
+        break;
+    end
     prev_cost = total_cost;
 end
 
-ddp.endtime = toc(start_time);
+% ddp.endtime = toc(start_time);
 fprintf('[DDP]: End of Algorithm\n');
-fprintf('[DDP]: Total Run Time: %f\n', ddp.endtime);
-fprintf('[DDP]: Time computing gradients: %f\n', ddp.deriv_time);
+ddp.success =1;
+% fprintf('[DDP]: Total Run Time: %f\n', ddp.endtime);
+% fprintf('[DDP]: Time computing gradients: %f\n', ddp.deriv_time);
 
 ddp.X_ref = X;
 ddp.U_ref = U;

@@ -84,6 +84,8 @@ function x_dot = dynamicsSIP(x, u ,prop)
         end
     else
         disp("NaN in Mass Matrix");
+        q_ddot =[Inf;Inf];
+
     end
     
     % Output state derivative

@@ -1,21 +1,21 @@
-function [] = plot_robot(x,prop)
+function [] = plot_robot(x,prop,timestamps)
 
 
 
 figure;
 % Visualize the dynamic evolution of the robot
-writerObj = VideoWriter(prop.video_filename);
-writerObj.FrameRate = 100;
-open(writerObj);
+% writerObj = VideoWriter(prop.video_filename);
+% writerObj.FrameRate = 100;
+% open(writerObj);
 % times = prop.dt:N*prop.dt;
 % times = times + prop.dt;;
 step = round(0.01/prop.dt);
 % times = 1:100:600;
 % times = times*0.01
-for i= 1:size(x)
+for k= timestamps
     % i = round(times(j)*100)
     % Compute points using forward kinematics for the current state
-    [points,X_patch,Y_patch,Z_patch,g] = FK(x(i, 1:prop.ndof)', prop);
+    [points,X_patch,Y_patch,Z_patch,g] = FK(x(k, 1:prop.ndof)', prop);
     
     title(prop.title)
     % axis equal;
@@ -76,25 +76,26 @@ for i= 1:size(x)
     quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
     
     % Labels
-    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+(i-1)*prop.dt+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
+    timestamp=(k-1)*prop.dt;
+    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
-    hold off;
+    hold on;
     set(gca,'fontsize',20)
 
     grid on;
     % legend(["Rollout","Reference"])
     % view(0,0)
-    M(i) = getframe(gcf);  % Capture the frame for animation
-    writeVideo(writerObj, M(i));
+    % M(i) = getframe(gcf);  % Capture the frame for animation
+    % writeVideo(writerObj, M(i));
 end
 % points = FK(X_sim(1, 1:prop.ndof)', prop);
 % plot(points(1, :), points(3, :), 'LineWidth', 150*prop.r,'Color','g'); 
 % points = FK(X_sim(1, 1:prop.ndof)', prop);
 % plot(points(1, :), points(3, :), 'LineWidth', 150*prop.r,"Color",'g'); 
 %     hold on;
-close(writerObj);
+% close(writerObj);
 
 
 end
