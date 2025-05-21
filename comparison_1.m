@@ -25,9 +25,10 @@ prop.g_X_init(:,3) = [-1; 0; 0; 0];
 
 % Geometry and mass/inertia
 prop.r = 0.05;
-
-
-
+Jy = (pi/4)*prop.r^4;
+Jz = Jy; Jx = Jy + Jz;
+A = pi*prop.r^2;
+prop.G_bar = [0; 0; 0; 0; 0; -9.81];
 
 m_vals = linspace(1, 9, 9);
 inv_k_vals = logspace(log10(0.1), log10(100), 20);  % 1/k from 0.1 to 100
@@ -40,8 +41,8 @@ success_combined = ...
     (success_DDP);
 [M, N] = size(success_combined);
 Z_combined = zeros(M,N);
-m_step=1;
-n_step=1;
+m_step=3;
+n_step=4;
 for i = 1:M
     for j = 1:N
         if success_combined(i,j) <0
@@ -93,33 +94,57 @@ colorbar('Ticks', 1:5, 'TickLabels', {
 });
 
 hold on;
+% Compute k_min and k22_min over mass sweep
+compute_k_min = @(H, A) max(0, -min(eig(A, H))) + 1e-6;
+H = [1, 0.5; 0.5, 1/3];
+Hinv = inv(H);
 
-% compute_k_min = @(H, A) max(0, -min(eig(A, H))) + 1e-6;
-% H = [1, 0.5; 0.5, 1/3];
-% 
-% 
-% % Sweep mass values
-% m_vals_new = linspace(1, 9, 100);
-% k_min_vals = zeros(size(m_vals_new));
-% k22_min_vals = zeros(size(m_vals_new));
-% 
-% 
-% for i = 1:length(m_vals_new)
-%     m = m_vals_new(i);
-%     prop.mass_density = m / (pi * prop.r^2 * prop.L) ;
-%     prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
-%     dGdq = dG_dq(zeros(2,1),prop);
-%     k22_min_vals(i)= -3*dGdq(2,2);
-%     k_min_vals(i) = compute_k_min(H, dGdq);
-% end
-% 
-% inv_k_min_vals = 1 ./ k_min_vals;
-% inv_k22_min_vals = 1 ./ k22_min_vals;
-% 
-% 
-% m_vals = linspace(1, 9, 9);
-% inv_k_vals = logspace(log10(0.1), log10(100), 20);
-% k_vals = 1 ./ inv_k_vals;
+% Sweep mass values
+m_vals_new = linspace(1, 9, 1000);
+k_min_vals = zeros(size(m_vals_new));      % For open-loop instability
+k22_min_vals = zeros(size(m_vals_new));    % For zero dynamics stability
+
+for i = 1:length(m_vals_new)
+    m = m_vals_new(i);
+    prop.mass_density = m / (pi * prop.r^2 * prop.L);
+    prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
+    dGdq = dG_dq(zeros(2,1), prop);
+    dGdz = Hinv * dGdq * Hinv;
+
+    % Max stiffness such that zero dynamics remain stable
+    k22_min_vals(i) = -dGdz(2,2) / 12;
+
+    % Min stiffness to ensure open-loop is unstable
+    k_min_vals(i) = compute_k_min(H, dGdq);
+end
+
+% Convert to inverse and log-scale
+inv_k_min_vals = 1 ./ k_min_vals;
+inv_k22_min_vals = 1 ./ k22_min_vals;
+
+% Plot
+plot(m_vals_new, log10(inv_k_min_vals), 'b-', 'LineWidth', 2)
+hold on;
+plot(m_vals_new, log10(inv_k22_min_vals), 'r', 'LineWidth', 2)
+
+% Overlay LaTeX-style conditions near each curve
+text(2.5, 0.01, '$$\tilde{K}_{22} + \frac{\partial \tilde{G}_2}{\partial z_2} > 0$$', ...
+     'Interpreter', 'latex', 'Color', 'r', 'FontSize', 12)
+
+text(2.5, -0.4, '$$k H + \frac{\partial G}{\partial q} \succ 0$$', ...
+     'Interpreter', 'latex', 'Color', 'b', 'FontSize', 12)
+
+xlabel('Mass (kg)')
+ylabel('log_{10}(1/k)')
+title('Control Feasibility Regions for the SIP Under Varying Mass and Stiffness')
+legend(...
+    'Minimum stiffness for open-loop instability', ...
+    'Maximum stiffness for zero dynamics stability', ...
+    'Location', 'SouthWest' ...
+)
+grid on;
+
+
 
 % Folders for each controller
 controllers = {'DDP', 'PFL', 'NPFL'};
@@ -167,14 +192,14 @@ for c = 1:length(controllers)
                     else
                         success = true;
                         settling_time = below_thresh;
-                        % prop.title = "(m,k):"+"("+m+","+k+")";
-                        % prop.dt = 0.01;
-                        % % prop.video_filename = "iLQR_" + prop.E + "Pa";
-                        % 
-                        % timestamps = round(linspace(1,settling_time,5));
-                        % if controller=="DDP"
-                        %     plot_robot(X_sim, prop, timestamps);
-                        % end
+                        prop.title = "(m,k):"+"("+m+","+k+")";
+                        prop.dt = 0.01;
+                        % prop.video_filename = "iLQR_" + prop.E + "Pa";
+
+                        timestamps = round(linspace(1,settling_time,5));
+                        if controller=="DDP"
+                            plot_robot(X_sim, prop, timestamps);
+                        end
                     end
 
                     steady_state_error = norm(X_sim(end, :));
@@ -267,3 +292,5 @@ title('Control Effort', 'Interpreter', 'latex');
 grid on; set(gca, 'FontSize', 13); box on;
 
 sgtitle('DDP vs PFL --- Matched Success Cases', 'Interpreter', 'latex', 'FontSize', 15, 'FontWeight', 'bold');
+
+
