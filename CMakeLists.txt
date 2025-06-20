@@ -4,6 +4,29 @@ project(soft-crocoddyl)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find Crocoddyl from your conda install
 find_package(crocoddyl REQUIRED)
+
+# Ensure pybind11 is available (use system or FetchContent)
+find_package(pybind11 REQUIRED)
+
+
+# Include headers
+include_directories(include)
+
+# Core dynamics library
+add_library(softrobot
+    src/action_model_inverted_pendulum.cpp
+)
+
+target_link_libraries(softrobot PUBLIC crocoddyl::crocoddyl)
+
+target_include_directories(softrobot PUBLIC
+  ${PROJECT_SOURCE_DIR}/include
+)
+
+set_target_properties(softrobot PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# Benchmark executable
+add_executable(inverted_pendulum examples/inverted_pendulum_fddp.cpp)
+target_link_libraries(inverted_pendulum softrobot ${CROCODDYL_LIBRARIES})
 
