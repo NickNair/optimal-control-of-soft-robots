@@ -16,6 +16,7 @@ include_directories(include)
 # Core dynamics library
 add_library(softrobot
     src/action_model_inverted_pendulum.cpp
+    src/action_model_soft_link.cpp
 )
 
 target_link_libraries(softrobot PUBLIC crocoddyl::crocoddyl)
@@ -30,3 +31,5 @@ set_target_properties(softrobot PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_executable(inverted_pendulum examples/inverted_pendulum_fddp.cpp)
 target_link_libraries(inverted_pendulum softrobot ${CROCODDYL_LIBRARIES})
 
+add_executable(soft_link examples/soft_link_fddp.cpp)
+target_link_libraries(soft_link softrobot ${CROCODDYL_LIBRARIES})

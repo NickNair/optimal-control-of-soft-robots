@@ -2,6 +2,7 @@
 #include "crocoddyl/core/solvers/fddp.hpp"
 #include "crocoddyl/core/utils/callbacks.hpp"
 #include "crocoddyl/core/utils/timer.hpp"
+#include "crocoddyl/core/numdiff/action.hpp"
 #include <fstream>
 
 using namespace crocoddyl;
@@ -9,7 +10,7 @@ using namespace crocoddyl;
 int main(int argc, char** argv) {
   bool CALLBACKS = true;
   unsigned int N = 100;     // Horizon length
-  unsigned int MAXITER = 10;
+  unsigned int MAXITER = 100;
 
   if (argc > 1) {
     N = atoi(argv[1]);
@@ -29,6 +30,13 @@ int main(int argc, char** argv) {
 
   // Create action models
   auto running_model = std::make_shared<ActionModelInvertedPendulumTpl<double>>();
+  
+  std::shared_ptr<crocoddyl::ActionModelAbstract> my_model =
+    std::make_shared<ActionModelInvertedPendulumTpl<double>>();
+
+std::shared_ptr<crocoddyl::ActionModelAbstract> model_nd =
+    std::make_shared<crocoddyl::ActionModelNumDiff>(my_model);
+
   running_model->set_cost_weights(running_weights);
 
   auto terminal_model = std::make_shared<ActionModelInvertedPendulumTpl<double>>();
