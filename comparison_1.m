@@ -41,8 +41,8 @@ success_combined = ...
     (success_DDP);
 [M, N] = size(success_combined);
 Z_combined = zeros(M,N);
-m_step=3;
-n_step=4;
+m_step=1;
+n_step=1;
 for i = 1:M
     for j = 1:N
         if success_combined(i,j) <0
@@ -63,14 +63,17 @@ end
 
 Z_combined= Z_combined';
 % === Plot ===
-figure;
-imagesc(m_vals, log10(inv_k_vals), Z_combined);
+figure('Position', [100, 100, 1600, 1200]);
+
+pcolor(m_vals, log10(inv_k_vals), Z_combined);
+
 set(gca, 'YDir', 'normal');
 yticks(log10(inv_k_vals));
 yticklabels(arrayfun(@(x) sprintf('%.2f', x), inv_k_vals, 'UniformOutput', false));
 xlabel('Mass (m)');
 ylabel('(1 / Stiffness)');
 axis tight;
+grid off;
 
 
 % === Define color map (8 unique combinations) ===
@@ -91,7 +94,7 @@ colorbar('Ticks', 1:5, 'TickLabels', {
     'DDP',...
     'Fail'
 
-});
+},'FontSize',10);
 
 hold on;
 % Compute k_min and k22_min over mass sweep
@@ -101,6 +104,8 @@ Hinv = inv(H);
 
 % Sweep mass values
 m_vals_new = linspace(1, 9, 1000);
+% m_vals_new = m_vals;
+
 k_min_vals = zeros(size(m_vals_new));      % For open-loop instability
 k22_min_vals = zeros(size(m_vals_new));    % For zero dynamics stability
 
@@ -123,29 +128,30 @@ inv_k_min_vals = 1 ./ k_min_vals;
 inv_k22_min_vals = 1 ./ k22_min_vals;
 
 % Plot
-plot(m_vals_new, log10(inv_k_min_vals), 'b-', 'LineWidth', 2)
+p1 = plot(m_vals_new, log10(inv_k_min_vals), 'b-', 'LineWidth', 2);
 hold on;
-plot(m_vals_new, log10(inv_k22_min_vals), 'r', 'LineWidth', 2)
-
+p2 = plot(m_vals_new, log10(inv_k22_min_vals), 'r', 'LineWidth', 2);
+hold on;
 % Overlay LaTeX-style conditions near each curve
 text(2.5, 0.01, '$$\tilde{K}_{22} + \frac{\partial \tilde{G}_2}{\partial z_2} > 0$$', ...
-     'Interpreter', 'latex', 'Color', 'r', 'FontSize', 12)
+     'Interpreter', 'latex', 'Color', 'r', 'FontSize', 20)
 
 text(2.5, -0.4, '$$k H + \frac{\partial G}{\partial q} \succ 0$$', ...
-     'Interpreter', 'latex', 'Color', 'b', 'FontSize', 12)
+     'Interpreter', 'latex', 'Color', 'b', 'FontSize', 20)
 
 xlabel('Mass (kg)')
 ylabel('log_{10}(1/k)')
+set(gca,'FontSize',20);
 title('Control Feasibility Regions for the SIP Under Varying Mass and Stiffness')
-legend(...
-    'Minimum stiffness for open-loop instability', ...
-    'Maximum stiffness for zero dynamics stability', ...
-    'Location', 'SouthWest' ...
+legend([p1 p2], ...
+    {'Minimum stiffness for open-loop instability', ...
+    'Maximum stiffness for zero dynamics stability'}, ...
+    'Location', 'SouthWest', 'FontSize',10 ...
 )
 grid on;
 
 
-
+ylim([log10(0.1) log10(100)])
 % Folders for each controller
 controllers = {'DDP', 'PFL', 'NPFL'};
 base_path = '';  % Adjust if needed
@@ -182,7 +188,7 @@ for c = 1:length(controllers)
                     steady_state_error = NaN;
                     control_effort = NaN;
                 else
-                    err = vecnorm(X_sim, 2, 2);
+                    err = vecnorm(X_sim(:,1:2), 2, 2);
                     threshold = 1e-2;
                     below_thresh = find(err < threshold, 1);
 
@@ -197,13 +203,14 @@ for c = 1:length(controllers)
                         % prop.video_filename = "iLQR_" + prop.E + "Pa";
 
                         timestamps = round(linspace(1,settling_time,5));
-                        if controller=="DDP"
-                            plot_robot(X_sim, prop, timestamps);
-                        end
+                        % if controller=="DDP"
+                        %     plot_robot(X_sim, prop, timestamps);
+                        % end
                     end
 
                     steady_state_error = norm(X_sim(end, :));
                     control_effort = sum(sum(U_sim.^2));  % L2 control effort
+
                 end
 
                 % Store results

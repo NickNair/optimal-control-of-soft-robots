@@ -63,5 +63,5 @@ for i = 2:ns
     positions(:, i) = g * positions(:, 1);
 
 end
-
+positions = [positions(:, 1) positions(:, 6) positions(:, end)];
 end

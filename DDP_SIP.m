@@ -5,7 +5,6 @@ addpath("models/SIP/gvs/");
 addpath("models/SIP/utils/");
 addpath("controllers/");
 
-
 %% === SIP Model Setup ===
 
 % Model configuration
@@ -14,9 +13,9 @@ prop.analytical = 1;           % Use analytical derivatives
 % Model properties
 prop.L = 1;                    % Length
 
-prop.k = 0.26367; % prop.E * Jy 
+prop.k = 1; % prop.E * Jy 
 
-prop.m =  7; % prop.E * Jy 
+prop.m =  1; % prop.E * Jy 
 
 
 prop.B = @(X) [0 0; 1 X; zeros(4, 2)]; % Curvature basis function
@@ -34,7 +33,7 @@ prop.g_X_init(:,3) = [-1; 0; 0; 0];
 prop.damping_coef = 1e4 ;  % material damping coefﬁcient of 10^4 Pa.s
 
 % Geometry and mass/inertia
-prop.r = 0.05;
+prop.r = 0.03;
 Jy = (pi/4)*prop.r^4;
 Jz = Jy; Jx = Jy + Jz;
 A = pi*prop.r^2;
@@ -123,13 +122,13 @@ cost_mpc = QuadraticCost( ...
     0.1 * blkdiag(1, 1, 1, 1), ...
     1, ...
     1e5 * blkdiag(20, 10, 1, 1), ...
-    zeros(51, Nx), ...
-    zeros(50, Nu), ...
+     [ones(101, 2) zeros(101, 2)], ...
+    zeros(100, Nu), ...
     0);
 
-ddp.x_goal = zeros(51, Nx);ddp.N = 50;
+ddp.x_goal = [ones(101, 2) zeros(101, 2)];ddp.N = 100;
 
-ddp.U0 = zeros(50,1);
+ddp.U0 = zeros(100,1);
 ddp.max_iters = 1;
 clc; close all;
 X_sim = zeros(N+1, Nx);
@@ -148,10 +147,10 @@ for i = 1:N
     U(1)
     ddp.x0 = X_sim(i+1,:);
     ddp.U0 = [U(2:end);0];
-    if norm(X_sim(i,1:2)') < 1e-2
-          break
-          disp("whaa")
-    end
+    % if norm(X_sim(i,1:2)') < 1e-2
+    %       break
+    %       disp("whaa")
+    % end
 end
 toc
 %%
@@ -190,7 +189,7 @@ grid on;
 % Robot visualization
 prop.title = "SIP iLQR E=" + prop.E + "Pa";
 prop.video_filename = "iLQR_" + prop.E + "Pa";
-timestamps = 1:100:500;
+timestamps = 1:1:1900;
 plot_robot(X_sim, prop, timestamps);
 
 %% === Helper Function: Derivatives ===

@@ -106,8 +106,8 @@ for itr = 1:ddp.max_iters
             f = Qu;
 
             u_i = U(i,:)';
-            lb = ddp.umin(:) - u_i;
-            ub = ddp.umax(:) - u_i;
+            lb = ddp.umin - u_i;
+            ub = ddp.umax - u_i;
 
             opts = optimoptions('quadprog',"Display","off");
             [delta_u,~,qp_exitflag] = quadprog(H, f, [], [], [], [], lb, ub, [], opts);

@@ -65,7 +65,7 @@ prop.qeq = q_eq;
 prop.dt = 0.01;
 ddp.Nx = prop.ndof * 2;
 ddp.Nu = 1;
-ddp.N = round(3 / prop.dt);
+ddp.N = round(5 / prop.dt);
 Nx = ddp.Nx; Nu = ddp.Nu; N = ddp.N;
 
 % Initial states
@@ -94,7 +94,7 @@ ddp.x_goal = zeros(N+1, Nx);
 cost = QuadraticCost( ...
     0.0001 * blkdiag(5, 5, 10000, 10000), ...
     1, ...
-    1e4 * blkdiag(20, 10, 1, 1), ...
+    1e6 * blkdiag(20, 10, 1, 1), ...
     ddp.x_goal, ...
     zeros(N, Nu), ...
     0);
@@ -153,7 +153,7 @@ fd = @(x, u) x + prop.dt * dynamicsSIP(x, u, prop);
 derivatives = @(x, u) compute_derivatives(x, u, prop);
 
 % Solve DDP
-ddp.use_ddp = 0;
+ddp.use_ddp = 1;
 tic;
 [X, U, ddp] = DDPsolver(fd, derivatives, cost, ddp);
 toc;
@@ -204,9 +204,10 @@ grid on;
 
 %% 
 % Robot visualization
+prop.E = 1
 prop.title = "SIP iLQR E=" + prop.E + "Pa";
-prop.video_filename = "iLQR_" + prop.E + "Pa";
-plot_robot(X_sim, prop);
+prop.video_filename = "iLQR_SIP_" + prop.E + "Pa";
+plot_robot(X_sim, prop,1:300);
 
 %% === Helper Function: Derivatives ===
 

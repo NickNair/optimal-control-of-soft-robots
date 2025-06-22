@@ -4,9 +4,9 @@ function [] = plot_robot(x,prop,timestamps)
 
 figure;
 % Visualize the dynamic evolution of the robot
-% writerObj = VideoWriter(prop.video_filename);
-% writerObj.FrameRate = 100;
-% open(writerObj);
+writerObj = VideoWriter(prop.video_filename);
+writerObj.FrameRate = 100;
+open(writerObj);
 % times = prop.dt:N*prop.dt;
 % times = times + prop.dt;;
 step = round(0.01/prop.dt);
@@ -81,21 +81,21 @@ for k= timestamps
     text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
     text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
-    hold on;
+    hold off;
     set(gca,'fontsize',20)
 
     grid on;
     % legend(["Rollout","Reference"])
     % view(0,0)
-    % M(i) = getframe(gcf);  % Capture the frame for animation
-    % writeVideo(writerObj, M(i));
+    M(i) = getframe(gcf);  % Capture the frame for animation
+    writeVideo(writerObj, M(i));
 end
 % points = FK(X_sim(1, 1:prop.ndof)', prop);
 % plot(points(1, :), points(3, :), 'LineWidth', 150*prop.r,'Color','g'); 
 % points = FK(X_sim(1, 1:prop.ndof)', prop);
 % plot(points(1, :), points(3, :), 'LineWidth', 150*prop.r,"Color",'g'); 
 %     hold on;
-% close(writerObj);
+close(writerObj);
 
 
 end

@@ -64,7 +64,7 @@ function [tau]=collocatedPFLController(x,prop)
     M21 = M_tilde(2,1);
 
     % Your feedback control
-    u = -1* q(1) - 1 * q_dot(1);
+    u = -5.44* q(1) - 3.27 * q_dot(1);
     % u    = -prop.K_gain * [q;q_dot];
     
     % Output only the control torque

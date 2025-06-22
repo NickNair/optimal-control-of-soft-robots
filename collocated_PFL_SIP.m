@@ -15,9 +15,9 @@ prop.analytical = 1;           % Use analytical derivatives
 % Model properties
 prop.L = 1;                    % Length
 
-prop.k = 2; % prop.E * Jy 
+prop.k = 3.3598; % prop.E * Jy 
 
-prop.m = 9; % prop.E * Jy 
+prop.m = 6; % prop.E * Jy 
 
 
 prop.B = @(X) [0 0; 1 X; zeros(4, 2)]; % Curvature basis function

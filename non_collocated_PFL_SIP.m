@@ -15,9 +15,9 @@ prop.analytical = 1;           % Use analytical derivatives
 % Model properties
 prop.L = 1;                    % Length
 
-prop.k = 10;  % prop.E * Jy 
+prop.k = 1;  % prop.E * Jy 
 
-prop.m = 9 ; % prop.E * Jy 
+prop.m = 1 ; % prop.E * Jy 
 
 
 prop.B = @(X) [0 0; 1 X; zeros(4, 2)]; % Curvature basis function
@@ -122,7 +122,7 @@ A_lin = [ 0 0 1 0;
           dFD_dq dFD_dqd];
 B_lin  = [0;0;dFD_du];
 
-[prop.K_gain,~,~] = lqr(A_lin,B_lin,1*eye(4),1);
+[prop.K_gain,~,~] = lqr(A_lin,B_lin,1e3*eye(4),1);
 
 %% === Closed-Loop Simulation ===
 

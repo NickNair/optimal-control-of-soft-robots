@@ -87,7 +87,7 @@ for i = 1:length(m_vals)
 
         A_lin = [zeros(ndof), eye(ndof); dFD_dq, dFD_dqd];
         B_lin = [zeros(ndof,1); dFD_du];
-        [prop.K_gain,~,~] = lqr(A_lin, B_lin, eye(4), 1);
+        [prop.K_gain,~,~] = lqr(A_lin, B_lin, 1*eye(4), 1);
 
         %% Sim Collocated
         N = 2000; Nx = 4;
@@ -98,10 +98,20 @@ for i = 1:length(m_vals)
             X_sim(t+1,:) = fd(X_sim(t,:)', u)';
             U_sim(t) = u;
         end
-        if norm(X_sim(end,1:2)') < threshold
+
+        err = vecnorm(X_sim(:,1:2), 2, 2);
+        threshold = 1e-2;
+        below_thresh = find(err < threshold, 1);
+
+        if isempty(below_thresh)
+            ssuccess_collocated(i,j) = 0;
+        else
             success_collocated(i,j) = 1;
         end
-        file = "sim_pfl_m_"+m+"_k_"+k+".mat";
+        % if norm(X_sim(end,1:2)') < threshold
+        %     success_collocated(i,j) = 1;
+        % end
+        file = "PFL/sim_pfl_m_"+m+"_k_"+k+".mat";
         save(file,"X_sim","U_sim")
 
         %% Sim Non-Collocated
@@ -114,10 +124,21 @@ for i = 1:length(m_vals)
             U_sim(t) = u;
         end
         X_sim(end,1:2)
-        if norm(X_sim(end,1:2)') < threshold
+
+        err = vecnorm(X_sim(:,1:2), 2, 2);
+        threshold = 1e-2;
+        below_thresh = find(err < threshold, 1);
+
+        if isempty(below_thresh)
+            success_noncollocated(i,j) = 0;
+        else
             success_noncollocated(i,j) = 1;
         end
-        file = "sim_npfl_m_"+m+"_k_"+k+".mat";
+
+        % if norm(X_sim(end,1:2)') < threshold
+        %     success_noncollocated(i,j) = 1;
+        % end
+        file = "NPFL/sim_npfl_m_"+m+"_k_"+k+".mat";
         save(file,"X_sim","U_sim")
 
 
@@ -165,90 +186,90 @@ end
 %   1 = collocated PFL success
 %   2 = non-collocated PFL success
 %   4 = DDP success
-m_vals = linspace(1, 9, 9);
-inv_k_vals = logspace(log10(0.1), log10(100), 20);  % 1/k from 0.1 to 100
-k_vals = 1 ./ inv_k_vals;
-load("success_PFL.mat");
-load("success_DDP.mat");
-success_combined = ...
-    (success_collocated) + ...
-    (success_noncollocated) + ...
-    (success_DDP);
-[M, N] = size(success_combined);
-Z_combined = zeros(M,N);
-for i = 1:M
-    for j = 1:N
-        if success_combined(i,j) <0
-            val = 1;
-        elseif success_combined(i,j) ==3
-            val = 2;
-        elseif success_combined(i,j) ==2
-            val = 3;
-        elseif success_combined(i,j) ==1
-            val = 4;
-        elseif success_combined(i,j) == 0
-            val = 5;
-        end
-        % Do something with val
-        Z_combined(i,j) = val;
-    end
-end
-
-Z_combined= Z_combined';
-% === Plot ===
-figure;
-imagesc(m_vals, log10(inv_k_vals), Z_combined);
-set(gca, 'YDir', 'normal');
-yticks(log10(inv_k_vals));
-yticklabels(arrayfun(@(x) sprintf('%.2f', x), inv_k_vals, 'UniformOutput', false));
-xlabel('Mass (m)');
-ylabel('(1 / Stiffness)');
-axis tight;
-
-
-% === Define color map (8 unique combinations) ===
-map = [
-    1   1   0.4;   % 1: Open-loop stable (Yellow)
-    0.7 1   0.7;   % 2: Collocated PFL (Light green)
-    0.4 0.9 0.4;   % 3: Non-Collocated PFL (Medium green)
-    0.1 0.7 0.1    % 4: DDP only (Dark green)
-    1   0.3 0.3;   % 0: Fail (Red)
-
-];
-
-colormap(map);
-colorbar('Ticks', 1:5, 'TickLabels', {
-    'Open-Loop Stable', ...
-    'PFL Collocated', ...
-    'PFL Non-Collocated', ...
-    'DDP',...
-    'Fail'
-
-});
-
-hold on;
-
-compute_k_min = @(H, A) max(0, -min(eig(A, H))) + 1e-6;
-H = [1, 0.5; 0.5, 1/3];
-
-
-% Sweep mass values
-m_vals_new = linspace(1, 9, 100);
-k_min_vals = zeros(size(m_vals_new));
-k22_min_vals = zeros(size(m_vals_new));
-
-
-for i = 1:length(m_vals_new)
-    m = m_vals_new(i);
-    prop.mass_density = m / (pi * prop.r^2 * prop.L) ;
-    prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
-    dGdq = dG_dq(zeros(2,1),prop);
-    k22_min_vals(i)= -3*dGdq(2,2);
-    k_min_vals(i) = compute_k_min(H, dGdq);
-end
-
-inv_k_min_vals = 1 ./ k_min_vals;
-inv_k22_min_vals = 1 ./ k22_min_vals;
+% m_vals = linspace(1, 9, 9);
+% inv_k_vals = logspace(log10(0.1), log10(100), 20);  % 1/k from 0.1 to 100
+% k_vals = 1 ./ inv_k_vals;
+% load("success_PFL.mat");
+% load("success_DDP.mat");
+% success_combined = ...
+%     (success_collocated) + ...
+%     (success_noncollocated) + ...
+%     (success_DDP);
+% [M, N] = size(success_combined);
+% Z_combined = zeros(M,N);
+% for i = 1:M
+%     for j = 1:N
+%         if success_combined(i,j) <0
+%             val = 1;
+%         elseif success_combined(i,j) ==3
+%             val = 2;
+%         elseif success_combined(i,j) ==2
+%             val = 3;
+%         elseif success_combined(i,j) ==1
+%             val = 4;
+%         elseif success_combined(i,j) == 0
+%             val = 5;
+%         end
+%         % Do something with val
+%         Z_combined(i,j) = val;
+%     end
+% end
+% 
+% Z_combined= Z_combined';
+% % === Plot ===
+% figure;
+% imagesc(m_vals, log10(inv_k_vals), Z_combined);
+% set(gca, 'YDir', 'normal');
+% yticks(log10(inv_k_vals));
+% yticklabels(arrayfun(@(x) sprintf('%.2f', x), inv_k_vals, 'UniformOutput', false));
+% xlabel('Mass (m)');
+% ylabel('(1 / Stiffness)');
+% axis tight;
+% 
+% 
+% % === Define color map (8 unique combinations) ===
+% map = [
+%     1   1   0.4;   % 1: Open-loop stable (Yellow)
+%     0.7 1   0.7;   % 2: Collocated PFL (Light green)
+%     0.4 0.9 0.4;   % 3: Non-Collocated PFL (Medium green)
+%     0.1 0.7 0.1    % 4: DDP only (Dark green)
+%     1   0.3 0.3;   % 0: Fail (Red)
+% 
+% ];
+% 
+% colormap(map);
+% colorbar('Ticks', 1:5, 'TickLabels', {
+%     'Open-Loop Stable', ...
+%     'PFL Collocated', ...
+%     'PFL Non-Collocated', ...
+%     'DDP',...
+%     'Fail'
+% 
+% });
+% 
+% hold on;
+% 
+% compute_k_min = @(H, A) max(0, -min(eig(A, H))) + 1e-6;
+% H = [1, 0.5; 0.5, 1/3];
+% 
+% 
+% % Sweep mass values
+% m_vals_new = linspace(1, 9, 100);
+% k_min_vals = zeros(size(m_vals_new));
+% k22_min_vals = zeros(size(m_vals_new));
+% 
+% 
+% for i = 1:length(m_vals_new)
+%     m = m_vals_new(i);
+%     prop.mass_density = m / (pi * prop.r^2 * prop.L) ;
+%     prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
+%     dGdq = dG_dq(zeros(2,1),prop);
+%     k22_min_vals(i)= -3*dGdq(2,2);
+%     k_min_vals(i) = compute_k_min(H, dGdq);
+% end
+% 
+% inv_k_min_vals = 1 ./ k_min_vals;
+% inv_k22_min_vals = 1 ./ k22_min_vals;
 
 
 % Plot
