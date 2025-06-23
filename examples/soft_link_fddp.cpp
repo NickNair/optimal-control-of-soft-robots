@@ -1,6 +1,6 @@
 #include "softrobot/action_model_soft_link.hpp"
 #include "crocoddyl/core/utils/timer.hpp"
-#include "crocoddyl/core/solvers/fddp.hpp"
+#include "crocoddyl/core/solvers/box-fddp.hpp"
 #include "crocoddyl/core/utils/callbacks.hpp"
 #include "crocoddyl/core/utils/timer.hpp"
 #include "crocoddyl/core/numdiff/action.hpp"
@@ -10,7 +10,11 @@
 using namespace crocoddyl;
 
 int main(int argc, char** argv) {
-  const std::size_t T = 2;     // Number of simulation steps
+    bool CALLBACKS = true;
+
+  const std::size_t N = 100;     // Number of simulation steps
+   unsigned int MAXITER = 1000;
+
   const double dt = 0.01;        // Integration step
   const double u_val = 1.0;      // Constant control input
   const int ndof = 2;
@@ -26,7 +30,6 @@ int main(int argc, char** argv) {
   params.damping = 1e4;
   Eigen::Matrix4d g_init = Eigen::Matrix4d::Identity();
 
-  // Set column 0 (MATLAB is 1-indexed, C++ is 0-indexed)
   g_init.col(0) << 0.0, 0.0, 1.0, 0.0;
 
   // Set column 2
@@ -50,30 +53,43 @@ int main(int argc, char** argv) {
   model->set_dt(dt);  // Set the timestep
   // Initial state
   Eigen::VectorXd x0(4);
-  x0 << 0., 0.,  0., 0.;  // [theta, theta_dot]
+  x0 <<   8.5879, -11.5744,  0., 0.;  // [theta, theta_dot]
 
   // Running cost weights: [theta, theta_dot, torque]
   Eigen::VectorXd running_weights(5);
-  running_weights << 1.0, 1.0, 1.0, 0.1, 0.1;
+  running_weights << 5e-4,5e-4,1.0,1.0,1.0;
 
   // Terminal cost weights: stronger emphasis on theta, no control penalty
   Eigen::VectorXd terminal_weights(5);
-  terminal_weights << 100.0, 100.0, 100.0, 100.0, 0.0;
+  terminal_weights << 2e7,2e7,1e6,1e6, 1.0;
 
   
-  std::shared_ptr<crocoddyl::ActionModelAbstract> my_model =
+  auto my_model_1 =
     std::make_shared<ActionModelSoftLinkTpl<double>>(params);
 
-std::shared_ptr<crocoddyl::ActionModelAbstract> running_model =
-    std::make_shared<crocoddyl::ActionModelNumDiff>(my_model);
+  my_model_1->set_cost_weights(running_weights);
 
-  running_model->set_cost_weights(running_weights);
+  Eigen::VectorXd umin(1), umax(1);
+  umin << -5;
+  umax <<  5;
+  my_model_1->set_u_lb(umin);
+  my_model_1->set_u_ub(umax);
+
+std::shared_ptr<crocoddyl::ActionModelAbstract> running_model =
+    std::make_shared<crocoddyl::ActionModelNumDiff>(my_model_1,false);
+
+   auto my_model_2 =
+    std::make_shared<ActionModelSoftLinkTpl<double>>(params);
+
+  my_model_2->set_cost_weights(terminal_weights);
+
+  my_model_2->set_u_lb(umin);
+  my_model_2->set_u_ub(umax);
 
 std::shared_ptr<crocoddyl::ActionModelAbstract> terminal_model =
-    std::make_shared<crocoddyl::ActionModelNumDiff>(my_model);
+    std::make_shared<crocoddyl::ActionModelNumDiff>(my_model_2,false);
 
-  terminal_model->set_cost_weights(terminal_weights);
-
+    
   // Initial guess
   std::vector<Eigen::VectorXd> xs(N + 1, x0);
   std::vector<Eigen::VectorXd> us(N, Eigen::VectorXd::Zero(1));
@@ -82,7 +98,8 @@ std::shared_ptr<crocoddyl::ActionModelAbstract> terminal_model =
   std::vector<std::shared_ptr<ActionModelAbstract>> running_models(N, running_model);
   auto problem = std::make_shared<ShootingProblem>(x0, running_models, terminal_model);
 
-  SolverFDDP solver(problem);
+  SolverBoxFDDP solver(problem);
+
   if (CALLBACKS) {
     std::vector<std::shared_ptr<CallbackAbstract>> cbs;
     cbs.push_back(std::make_shared<CallbackVerbose>());
@@ -105,12 +122,11 @@ std::shared_ptr<crocoddyl::ActionModelAbstract> terminal_model =
   const std::vector<Eigen::VectorXd>& us_ = solver.get_us();
 
   std::ofstream fout("../python_scripts/trajectory.csv");
-  fout << "t,theta,theta_dot,u\n";
-  double dt = 0.01;
+  fout << "t,q1,q2,q1d,q2d,u\n";
   for (std::size_t i = 0; i < N; ++i) {
-    fout << i * dt << "," << xs_[i][0] << "," << xs_[i][1] << "," << us_[i][0] << "\n";
+    fout << i * dt << "," << xs_[i][0] << "," << xs_[i][1] << "," << xs_[i][2] << "," << xs_[i][3] << ","<< us_[i][0] << "\n";
   }
-  fout << N * dt << "," << xs_[N][0] << "," << xs_[N][1] << ",\n";
+  fout << N * dt << "," << xs_[N][0] << "," << xs_[N][1] << "," << xs_[N][2] << "," << xs_[N][3] << ","<< 0 << "\n";
   fout.close();
 
   std::cout << "Trajectory written to trajectory.csv\n";

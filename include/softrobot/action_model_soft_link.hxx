@@ -40,7 +40,6 @@ ActionModelSoftLinkTpl<Scalar>::ActionModelSoftLinkTpl(const SoftLinkParams<Scal
       {
   // Additional setup if needed
 
- 
   softrobot::gaussQuadrature<Scalar>(nc_, Xs_, Ws_, np_);
   xi_star_ = params.xi_star.template cast<Scalar>();
   g_init_ = params.g_init.template cast<Scalar>();
@@ -201,6 +200,13 @@ x_dot.tail(ndof_) = q_ddot;
   // VectorXs x_dot = VectorXs::Ones(2 * ndof_);
   VectorXs xnext = x + dt_ * x_dot;  // simple Euler integration
   d->xnext = xnext;
+  VectorXs r(5);
+  r[0] = cost_weights_[0] * (x[0]);
+  r[1] = cost_weights_[1] * x[1];
+  r[2] = cost_weights_[2] * (x[2]);
+  r[3] = cost_weights_[3] * x[3];
+  r[4] = cost_weights_[4] * u[0];
+  d->cost = Scalar(0.5) * r.dot(r);
 
 
 
