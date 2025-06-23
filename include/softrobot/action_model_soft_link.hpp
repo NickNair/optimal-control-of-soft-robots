@@ -12,9 +12,10 @@ struct SoftLinkParams {
   int ndof = 2;
   int np = 10;
   Scalar dt = 0.01;
-  Scalar mass = 1.0;
-  Scalar stiffness = 1.0;
-  Scalar damping = 0.1;
+  Scalar mass_density = 1e3;
+  Scalar radius = 0.03;
+  Scalar stiffness = 1e6;
+  Scalar damping = 1e4;
   Eigen::Matrix4d g_init = Eigen::Matrix4d::Identity();
   Eigen::VectorXd xi_star = Eigen::VectorXd::Zero(6);
   std::function<Eigen::Matrix<Scalar, 6, Eigen::Dynamic>(Scalar)> compute_B;
@@ -72,12 +73,16 @@ class ActionModelSoftLinkTpl : public ActionModelAbstractTpl<_Scalar> {
   Scalar dt_;
   VectorXs cost_weights_;
   int ndof_, nc_;
-  Scalar m_, k_, d_;
+  Scalar mass_density_, radius_, stiffness_, damping_;
   Eigen::VectorXd Xs_, Ws_;
   Eigen::Matrix<Scalar, 6, 1> xi_star_;
+  Eigen::Matrix<Scalar, 6, 6> M_bar_;
+  Eigen::Matrix<Scalar, 6, 1> G_bar_;
   int np_;
-  Eigen::Matrix4d g_init_;
+  Eigen::Matrix<Scalar, 4, 4> g_init_;
   std::vector<Eigen::Matrix<Scalar, 6, Eigen::Dynamic>> B_matrices_;
+  Eigen::Matrix<Scalar, Eigen::Dynamic, Eigen::Dynamic> K_;
+  Eigen::Matrix<Scalar, Eigen::Dynamic, Eigen::Dynamic> D_;
 
 };
 
