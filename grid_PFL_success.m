@@ -111,7 +111,7 @@ for i = 1:length(m_vals)
         % if norm(X_sim(end,1:2)') < threshold
         %     success_collocated(i,j) = 1;
         % end
-        file = "PFL/sim_pfl_m_"+m+"_k_"+k+".mat";
+        file = "comparison_data/PFL/sim_pfl_m_"+m+"_k_"+k+".mat";
         save(file,"X_sim","U_sim")
 
         %% Sim Non-Collocated
@@ -138,7 +138,7 @@ for i = 1:length(m_vals)
         % if norm(X_sim(end,1:2)') < threshold
         %     success_noncollocated(i,j) = 1;
         % end
-        file = "NPFL/sim_npfl_m_"+m+"_k_"+k+".mat";
+        file = "comparison_data/NPFL/sim_npfl_m_"+m+"_k_"+k+".mat";
         save(file,"X_sim","U_sim")
 
 

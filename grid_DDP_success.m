@@ -146,7 +146,7 @@ for i = 1:length(m_vals)
         %         break
         %     end
         % end
-        file = "sim_m_"+m+"_k_"+k+".mat";
+        file = "comparison_data/DDP/sim_m_"+m+"_k_"+k+".mat";
         load(file);
 
 

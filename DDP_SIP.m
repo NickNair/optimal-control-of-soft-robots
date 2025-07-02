@@ -7,6 +7,7 @@ addpath("controllers/");
 
 %% === SIP Model Setup ===
 
+run_mpc = 1;
 % Model configuration
 prop.analytical = 1;           % Use analytical derivatives
 
@@ -115,6 +116,7 @@ ddp.kappa_d = 1e-3;
 fd = @(x, u) x + prop.dt * dynamicsSIP(x, u, prop);
 derivatives = @(x, u) compute_derivatives(x, u, prop);
 
+[X, U, ddp] = DDPsolver(fd, derivatives, cost, ddp);
 
 %% === Closed-Loop Simulation ===
 tic
