@@ -54,14 +54,16 @@ prop.qinit = zeros(prop.ndof, 1);
 prop.dt = 0.01;
 ddp.Nx = prop.ndof * 2;
 ddp.Nu = 1;
-ddp.N = round(3 / prop.dt);
+ddp.N = round(4 / prop.dt);
 Nx = ddp.Nx; Nu = ddp.Nu; N = ddp.N;
 
 % Initial states
 ddp.xinit = [pi;zeros(2*prop.ndof-1,1)];
 ddp.x0 = ddp.xinit;
 ddp.x_goal = zeros(N+1, Nx);
-
+for i=1:N+1
+   ddp.x_goal(i,:) =[pi/4;-3;0;zeros(prop.ndof,1)]';
+end
 
 % cost = QuadraticCost( ...
 %     0.1 * blkdiag(1, 1, 1, 1), ...
@@ -86,7 +88,7 @@ cost = QuadraticCost( ...
     1e5* blkdiag(10, 10, 10,1, 1, 1), ...
     ddp.x_goal, ...
     zeros(N, Nu), ...
-    0);
+    100);
 
 % Hx = [ H zeros(2,2); zeros(2,2) H ] ;
 
@@ -193,6 +195,7 @@ grid on;
 
 %% 
 % Robot visualization
+prop.dt = 0.01;
 prop.title = "RSIP iLQR E=" + prop.E + "Pa";
 prop.video_filename = "RSIP" + prop.E + "Pa";
 timestep = [1 100 150 300];

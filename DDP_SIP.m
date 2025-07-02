@@ -13,7 +13,7 @@ prop.analytical = 1;           % Use analytical derivatives
 % Model properties
 prop.L = 1;                    % Length
 
-prop.k = 1; % prop.E * Jy 
+prop.k = 0.061585; % prop.E * Jy 
 
 prop.m =  1; % prop.E * Jy 
 
@@ -33,7 +33,7 @@ prop.g_X_init(:,3) = [-1; 0; 0; 0];
 prop.damping_coef = 1e4 ;  % material damping coefﬁcient of 10^4 Pa.s
 
 % Geometry and mass/inertia
-prop.r = 0.03;
+prop.r = 0.05;
 Jy = (pi/4)*prop.r^4;
 Jz = Jy; Jx = Jy + Jz;
 A = pi*prop.r^2;
@@ -122,11 +122,11 @@ cost_mpc = QuadraticCost( ...
     0.1 * blkdiag(1, 1, 1, 1), ...
     1, ...
     1e5 * blkdiag(20, 10, 1, 1), ...
-     [ones(101, 2) zeros(101, 2)], ...
+     [zeros(101, 2) zeros(101, 2)], ...
     zeros(100, Nu), ...
     0);
 
-ddp.x_goal = [ones(101, 2) zeros(101, 2)];ddp.N = 100;
+ddp.x_goal = [zeros(101, 2) zeros(101, 2)];ddp.N = 100;
 
 ddp.U0 = zeros(100,1);
 ddp.max_iters = 1;
@@ -173,9 +173,9 @@ stairs(k, X_sim(1:end-1,1), 'b', 'LineWidth', 4); hold on;
 stairs(k, X_sim(1:end-1,2), 'g', 'LineWidth', 4);
 % stairs(k, X(1:end-1,2), 'k--', 'LineWidth', 2);
 xlabel('$t \ (s)$','Interpreter','latex');
-ylabel('$q_0(t),q_1(t)$','Interpreter','latex');
+ylabel('$q_1(t),q_2(t)$','Interpreter','latex');
 title('State Evolution');
-legend({'$q_1$', '$q_{ref,1}$', '$q_2$', '$q_{ref,2}$'}, 'Interpreter','latex');
+legend({'$q_1$', '$q_2$'}, 'Interpreter','latex');
 grid on; set(gca,'FontSize',25);
 
 % Cost plot
@@ -187,9 +187,10 @@ grid on;
 
 %% 
 % Robot visualization
+prop.dt = 0.01;
 prop.title = "SIP iLQR E=" + prop.E + "Pa";
-prop.video_filename = "iLQR_" + prop.E + "Pa";
-timestamps = 1:1:1900;
+prop.video_filename = "SIP Swing Up 3D view";
+timestamps = 1:1:500;
 plot_robot(X_sim, prop, timestamps);
 
 %% === Helper Function: Derivatives ===

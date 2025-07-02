@@ -28,7 +28,7 @@ function D = computeD(prop)
 
     [Xs, Ws, np] = GaussQuadrature(10);
 
-    D = zeros(2,2);
+    D = zeros(prop.ndof-1,prop.ndof-1);
     for i=1:np
         D = D + Ws(i)*integrand(Xs(i));
     end

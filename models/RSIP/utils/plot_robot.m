@@ -2,7 +2,7 @@ function [] = plot_robot(x,prop,timestamps)
 
 
 
-figure;
+figure('Position', [100, 100, 1200, 800])  % Large figure window
 % Visualize the dynamic evolution of the robot
 if prop.video==1
 writerObj = VideoWriter(prop.video_filename);
@@ -17,15 +17,20 @@ step = round(0.01/prop.dt);
 for k= timestamps
     % i = round(times(j)*100)
     % Compute points using forward kinematics for the current state
-    [points,X_patch,Y_patch,Z_patch,g] = FK(x(k, 1:prop.ndof)', prop);
-    
+    [points,X_patch,Y_patch,Z_patch,g,V_world,F_local] = FK(x(k, 1:prop.ndof)', prop);
     title(prop.title)
+    
     % axis equal;
     
     grid on;
     
     plot3(0,0,0);
     hold on;    
+    hGrip = patch('Vertices',V_world, 'Faces',F_local, ...
+                  'FaceColor',[0.8 0.3 0.3], 'FaceAlpha',0.7, ...
+                  'EdgeColor','k');
+
+
 
 
     faces = [];
@@ -53,7 +58,9 @@ for k= timestamps
     % ylim([-0.25 0.25]);
     % zlim([-0.25 1.25]);
     axis equal;
-
+    xlim([-1 1]);
+    ylim([-0.2 0.2]);
+    zlim([-1.1 1.3]);
     % xlim([0 1]);
     % ylim([-0.2 0.2]);
     % zlim([0 1.3]);
@@ -67,28 +74,29 @@ for k= timestamps
     X = 0.25*R(:,1); % X-axis (red)
     Y = 0.25*R(:,2); % Y-axis (green)
     Z = 0.25*R(:,3); % Z-axis (blue)
-
-    quiver3(0, 0, 0, 0.25, 0, 0, 'k', 'LineWidth', 1); % Global X (black)
-    quiver3(0, 0, 0, 0, 0.25, 0, 'k', 'LineWidth', 1); % Global Y (black)
-    quiver3(0, 0, 0, 0, 0, 0.25, 'k', 'LineWidth', 1); % Global Z (black)
-    
-    % Plot the transformed frame
-    quiver3(t(1), t(2), t(3), X(1), X(2), X(3), 'r', 'LineWidth', 2, 'MaxHeadSize', 0.5); % X-axis
-    quiver3(t(1), t(2), t(3), Y(1), Y(2), Y(3), 'g', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Y-axis
-    quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
+    % 
+    % quiver3(0, 0, 0, 0.25, 0, 0, 'k', 'LineWidth', 1); % Global X (black)
+    % quiver3(0, 0, 0, 0, 0.25, 0, 'k', 'LineWidth', 1); % Global Y (black)
+    % quiver3(0, 0, 0, 0, 0, 0.25, 'k', 'LineWidth', 1); % Global Z (black)
+    % 
+    % % Plot the transformed frame
+    % quiver3(t(1), t(2), t(3), X(1), X(2), X(3), 'r', 'LineWidth', 2, 'MaxHeadSize', 0.5); % X-axis
+    % quiver3(t(1), t(2), t(3), Y(1), Y(2), Y(3), 'g', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Y-axis
+    % quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
     
     % Labels
-    timestamp=(k-1)*prop.dt;
-    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
+    timestamp=(k)*prop.dt;
+    % text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
     if prop.video==1
         hold off
     else 
         hold on;
     end
-    set(gca,'fontsize',20)
+    set(gca,'fontsize',20);
+    title("t="+timestamp+"s", 'FontSize', 24)
 
     grid on;
     % legend(["Rollout","Reference"])

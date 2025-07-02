@@ -2,10 +2,10 @@ function [] = plot_robot(x,prop,timestamps)
 
 
 
-figure;
+figure('Position', [100, 100, 1200, 800])  % Large figure window
 % Visualize the dynamic evolution of the robot
 writerObj = VideoWriter(prop.video_filename);
-writerObj.FrameRate = 100;
+writerObj.FrameRate = 100/5;
 open(writerObj);
 % times = prop.dt:N*prop.dt;
 % times = times + prop.dt;;
@@ -52,9 +52,9 @@ for k= timestamps
     % zlim([-0.25 1.25]);
     axis equal;
 
-    % xlim([0 1]);
-    % ylim([-0.2 0.2]);
-    % zlim([0 1.3]);
+    xlim([-0.7 0.7]);
+    ylim([-0.2 0.2]);
+    zlim([-0.7 1.3]);
     xlabel("X-axis");
     ylabel("Y-axis");
     zlabel("Z-axis");
@@ -66,23 +66,47 @@ for k= timestamps
     Y = 0.25*R(:,2); % Y-axis (green)
     Z = 0.25*R(:,3); % Z-axis (blue)
 
-    quiver3(0, 0, 0, 0.25, 0, 0, 'k', 'LineWidth', 1); % Global X (black)
-    quiver3(0, 0, 0, 0, 0.25, 0, 'k', 'LineWidth', 1); % Global Y (black)
-    quiver3(0, 0, 0, 0, 0, 0.25, 'k', 'LineWidth', 1); % Global Z (black)
+    % quiver3(0, 0, 0, 0.25, 0, 0, 'k', 'LineWidth', 1); % Global X (black)
+    % quiver3(0, 0, 0, 0, 0.25, 0, 'k', 'LineWidth', 1); % Global Y (black)
+    % quiver3(0, 0, 0, 0, 0, 0.25, 'k', 'LineWidth', 1); % Global Z (black)
     
     % Plot the transformed frame
-    quiver3(t(1), t(2), t(3), X(1), X(2), X(3), 'r', 'LineWidth', 2, 'MaxHeadSize', 0.5); % X-axis
-    quiver3(t(1), t(2), t(3), Y(1), Y(2), Y(3), 'g', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Y-axis
-    quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
+    % quiver3(t(1), t(2), t(3), X(1), X(2), X(3), 'r', 'LineWidth', 2, 'MaxHeadSize', 0.5); % X-axis
+    % quiver3(t(1), t(2), t(3), Y(1), Y(2), Y(3), 'g', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Y-axis
+    % quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
     
     % Labels
-    timestamp=(k-1)*prop.dt;
-    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
+    timestamp=(k)*prop.dt ;
+    % text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
+    hold on;
+    % plot3([-.1, .1], [0, 0], [0, 0], 'k', 'LineWidth', 2);  % Ground line
+    % hold on;
+    % Slanted hatch marks
+    % x_ticks = -1:0.3:1;
+    % for i = 1:length(x_ticks)
+    %     % Slanted line in X-Z plane (Y = 0)
+    %     plot3([0.1*x_ticks(i), 0.1*x_ticks(i) + 0.02], [0, 0], [0, -0.05], 'k'); hold on;
+    % end
+
+    x_ground = [-.1, .1, .1, -.1];
+    y_ground = [-.1, -.1, .1, .1];
+    z_ground = [0, 0, 0, 0];  % Flat ground at z = 0
+
+    % Plot ground plane
+    patch(x_ground, y_ground, z_ground, [0.8 0.8 0.8], 'FaceAlpha', 0.8, 'EdgeColor', 'none');
+
     hold off;
+    
     set(gca,'fontsize',20)
+    % view([0, -1, 0]);
+    title("t="+timestamp+"s", 'FontSize', 24)
+    
+        % Ground line at z = 0 (along X-axis)
+    
+    
 
     grid on;
     % legend(["Rollout","Reference"])

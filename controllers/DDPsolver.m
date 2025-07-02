@@ -12,6 +12,7 @@ for i = 1:N
     X(i+1,:) = fd(X(i,:)', U(i,:)');
     if any(abs(X(i+1,:)) > 1e8)
         ddp.success=0;
+        
         return
     end
 end

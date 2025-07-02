@@ -39,10 +39,10 @@ function x_dot = dynamicsRSIP(x,u, prop)
     g = prop.g_X_init;       % Initial configuration
  
     q_joint = q(1);
-    q_soft  = q(2:3);
+    q_soft  = q(2:end);
 
     q_dot_joint = q_dot(1);
-    q_dot_soft  = q_dot(2:3);
+    q_dot_soft  = q_dot(2:end);
     
     xi_joint = prop.B_joint*q_joint + prop.xistar_joint;
     xid_joint = prop.B_joint*q_dot_joint;
@@ -50,8 +50,8 @@ function x_dot = dynamicsRSIP(x,u, prop)
     [g_h, T_h, Tdot_h] = exp_map_T_map_d(xi_joint,xid_joint);
     g = g * g_h;
 
-    J = Adj(ginv(g_h)) * (J + [ T_h * prop.B_joint zeros(6,2)]);
-    Jd = Adj(ginv(g_h)) * (Jd + [ (adj_xi(eta) * T_h + Tdot_h) * prop.B_joint zeros(6,2) ] ) ;
+    J = Adj(ginv(g_h)) * (J + [ T_h * prop.B_joint zeros(6,prop.ndof-1)]);
+    Jd = Adj(ginv(g_h)) * (Jd + [ (adj_xi(eta) * T_h + Tdot_h) * prop.B_joint zeros(6,prop.ndof-1) ] ) ;
     
     eta = Adj(ginv(g_h)) * (eta + T_h * prop.B_joint * q_dot_joint);
 
