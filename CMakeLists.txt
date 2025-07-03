@@ -33,3 +33,6 @@ target_link_libraries(inverted_pendulum softrobot ${CROCODDYL_LIBRARIES})
 
 add_executable(soft_link examples/soft_link_fddp.cpp)
 target_link_libraries(soft_link softrobot ${CROCODDYL_LIBRARIES})
+
+add_executable(cdm_fddp examples/cdm_fddp.cpp)
+target_link_libraries(cdm_fddp softrobot ${CROCODDYL_LIBRARIES})

@@ -10,6 +10,7 @@ namespace crocoddyl {
 template <typename Scalar>
 struct SoftLinkParams {
   int ndof = 2;
+  int nu = 1;
   int np = 10;
   Scalar dt = 0.01;
   Scalar mass_density = 1e3;
@@ -72,7 +73,7 @@ class ActionModelSoftLinkTpl : public ActionModelAbstractTpl<_Scalar> {
  private:
   Scalar dt_;
   VectorXs cost_weights_;
-  int ndof_, nc_;
+  int ndof_, nc_, nu_dim_;
   Scalar mass_density_, radius_, stiffness_, damping_;
   Eigen::VectorXd Xs_, Ws_;
   Eigen::Matrix<Scalar, 6, 1> xi_star_;

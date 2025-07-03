@@ -128,5 +128,22 @@ Eigen::Matrix<Scalar, 6, 6> coAdj(const Eigen::Matrix<Scalar, 4, 4>& g) {
   return CoAdj;
 }
 
+template <typename Scalar>
+Eigen::Matrix<Scalar, 6, 6> coadjbar(const Eigen::Matrix<Scalar, 6, 1>& screw) {
+  Eigen::Matrix<Scalar, 6, 6> coadjbar;
+  coadjbar.setZero();
+
+  coadjbar <<  0,        -screw(2),  screw(1),   0,        -screw(5),  screw(4),
+               screw(2),  0,        -screw(0),   screw(5),  0,        -screw(3),
+              -screw(1),  screw(0),  0,         -screw(4),  screw(3),  0,
+               0,        -screw(5),  screw(4),   0,         0,         0,
+               screw(5),  0,        -screw(3),   0,         0,         0,
+              -screw(4),  screw(3),  0,          0,         0,         0;
+
+  coadjbar *= static_cast<Scalar>(-1);
+  return coadjbar;
+}
+
+
 
 }  // namespace softrobot
