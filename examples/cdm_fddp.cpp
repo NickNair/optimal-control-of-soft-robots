@@ -26,7 +26,7 @@ int main(int argc, char** argv) {
   params.dt = dt;
   params.mass_density = 1e3;
   params.radius = 0.045;
-  params.stiffness = 1e6;
+  params.stiffness = 1e6  ;
   params.damping = 1e4;
 
   Eigen::Matrix4d g_init = Eigen::Matrix4d::Identity();

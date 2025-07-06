@@ -338,8 +338,8 @@ Eigen::Matrix<Scalar, 6, 1> eta_p = eta_here_mat + S_here * qd;
 Eigen::Matrix<Scalar, 6, 1> etad_p = etad_here_mat + S_here * qdd +
     softrobot::adj_xi(eta_here_mat) * S_here * qd + Sd_here * qd;
 
-Eigen::Matrix<Scalar, 6, 2> R_here = softrobot::adj_xi(eta_p) * S_here + dSdq_qd;
-Eigen::Matrix<Scalar, 6, 2> L_here = softrobot::adj_xi(etad_p) * S_here +
+auto R_here = softrobot::adj_xi(eta_p) * S_here + dSdq_qd;
+auto L_here = softrobot::adj_xi(etad_p) * S_here +
     softrobot::adj_xi(eta_p) * R_here +
     softrobot::adj_xi(eta_here_mat) * dSdq_qd +
     dSddq_qd + dSdq_qdd;
@@ -347,7 +347,7 @@ Eigen::Matrix<Scalar, 6, 2> L_here = softrobot::adj_xi(etad_p) * S_here +
 Eigen::Matrix<Scalar, 6, 1> temp_vec = softrobot::Adj(softrobot::ginv(g_here_mat)) * G_bar_;
 auto Q_here = L_here - softrobot::adj_xi(temp_vec) * S_here;
 
-Eigen::Matrix<Scalar, 6, 2> Y_here = R_here + Sd_here + softrobot::adj_xi(eta_here_mat) * S_here;
+auto Y_here = R_here + Sd_here + softrobot::adj_xi(eta_here_mat) * S_here;
 
 // Update for segment i+1
 g.block(4 * (i + 1), 0, 4, 4) = g_here * g_h;

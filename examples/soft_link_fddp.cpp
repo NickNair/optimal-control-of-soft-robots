@@ -11,11 +11,12 @@ using namespace crocoddyl;
 
 int main(int argc, char** argv) {
   constexpr bool CALLBACKS = true;
-  constexpr std::size_t N = 50;        // Horizon length
-  constexpr std::size_t T = 2000;        // Horizon length
   constexpr unsigned int MAXITER = 1000;   // DDP iterations
-  constexpr double dt = 0.01;
-  constexpr int ndof = 2;
+  constexpr double dt = 0.001;
+  constexpr int ndof = 5;
+
+  constexpr std::size_t N = (int)(1/dt);        // Horizon length
+  constexpr std::size_t T = (int)(5/dt);        // Horizon length
 
   // Define soft link parameters
   SoftLinkParams<double> params;
@@ -33,32 +34,50 @@ int main(int argc, char** argv) {
   g_init.col(2) << -1.0, 0.0, 0.0, 0.0;
   params.g_init = g_init;
 
-  params.compute_B = [](double x) {
-    Eigen::Matrix<double, 6, Eigen::Dynamic> B(6, 2);
+  // params.compute_B = [](double x) {
+  //   Eigen::Matrix<double, 6, Eigen::Dynamic> B(6, 5);
+  //   B.setZero();
+  //   B(1, 0) = 1;
+  //   B(1, 1) = x;
+  //   B(1, 2) = x*x;
+  //   B(1,3) = x*x*x;
+  //   B(1,4) = x*x*x*x;
+    
+  //   return B;
+  // };
+   params.compute_B = [](double x) {
+    Eigen::Matrix<double, 6, Eigen::Dynamic> B(6, 5);
     B.setZero();
     B(1, 0) = 1;
-    B(1, 1) = x;
+    B(1, 1) = 2*x - 1;
+    B(1, 2) = 6*x*x - 6*x + 1;
+    B(1,3) = 20*x*x*x - 30*x*x + 12*x - 1;
+    B(1,4) = 70*x*x*x*x -140*x*x*x + 90*x*x - 20*x + 1;
+    
     return B;
   };
   
   params.xi_star << 0.0, 0.0, 0.0, 1.0, 0.0, 0.0;
 
   // Initial state
-  Eigen::VectorXd x0(4);
+  Eigen::VectorXd x0(2*ndof);
+  x0<<  2.9930  , -5.6655 ,   3.7205 ,  -1.0830 ,  -0.3112, 0.0, 0.0, 0.0, 0.0, 0.0;
+//  x0 <<  13.1507,-40.4258,26.8041,21.9103,-21.7856,0.0,0.0,0.0,0.0,0.0;
+  // x0<< 13.5073,-46.9510,55.2637,-21.8474,0.0,0.0,0.0,0.0;
   
-  
+  // x0<<12.2706,-33.3922,22.2155,0.0,0.0,0.0;
 
-  x0 <<  8.5879,-11.5744, 0.0, 0.0;
+  // x0 <<  8.5879,-11.5744, 0.0, 0.0, 0.0, 0.0;
 
-  Eigen::VectorXd running_weights(5);
-  running_weights << 0.1,0.1,0.1,0.1,1.0;
+  Eigen::VectorXd running_weights(2*ndof+1);
+  running_weights << 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,1.0;
 
-  Eigen::VectorXd terminal_weights(5);
-  terminal_weights << 2e6, 1e6,1e5, 1e5,  1.0;
+  Eigen::VectorXd terminal_weights(2*ndof+1);
+  terminal_weights << 1e3, 1e3, 1e3, 1e3,1e3,1e2,1e2, 1e2,1e2, 1e2,  1.0;
 
   Eigen::VectorXd umin(1), umax(1);
-  umin << -25.0;
-  umax << 25.0;
+  umin << -1.0;
+  umax << 1.0;
 
   // Create models
   auto model_run = std::make_shared<ActionModelSoftLinkTpl<double>>(params);
@@ -111,7 +130,7 @@ int main(int argc, char** argv) {
   //   solver.setCallbacks({std::make_shared<CallbackVerbose>()});
   // }
   //    Timer timer;
-  //   solver.solve(xs, us, 1);
+  //   solver.solve(xs, us, 1000);
   //   double duration = timer.get_duration();  
   //   std::cout << "  ShootingProblem.calcDiff [ms]: " << duration<< std::endl;
   //   std::cout<<"Reached Here"<<"\n";
@@ -126,18 +145,16 @@ int main(int argc, char** argv) {
     
 
   // }
- 
+   Timer timer;
   for (std::size_t k = 0; k < T; ++k) {
     // --- solve receding-horizon OCP (1 iteration) ------------
     SolverFDDP solver(problem);
     if (CALLBACKS) {
     solver.setCallbacks({std::make_shared<CallbackVerbose>()});
   }
-     Timer timer;
+    
     solver.solve(xs, us, 1);
-    double duration = timer.get_duration();  
-     std::cout << "  ShootingProblem.calcDiff [ms]: " << duration<< std::endl;
-  
+   
     // std::cout<<x0<<"\n";
     xs = solver.get_xs();
     us = solver.get_us();
@@ -148,7 +165,7 @@ int main(int argc, char** argv) {
     Eigen::VectorXd x_next = data->xnext;
 
     // --- log current step -----------------------------------
-    csv << k*dt << ',' << x0[0] << ',' << x0[1] << ',' << x0[2]  << ','<<x0[3] << ',' << us[0]  << '\n';
+    csv << k*dt << ',' << x0[0] << ',' << x0[1] << ',' << x0[2]  << ','<<x0[3] << ',' << x0[4]  << ','<<x0[5] << "," << x0[6]  << ','<<x0[7] <<","<< x0[8]  << ','<<x0[9] << ", "<< us[0]  << '\n';
 
     // --- shift trajectories for warm-start ------------------
     std::rotate(xs.begin(), xs.begin()+1, xs.end());
@@ -161,6 +178,9 @@ int main(int argc, char** argv) {
     problem->set_x0(x_next);
 
   }
+   double duration = timer.get_duration();  
+     std::cout << "  ShootingProblem.calcDiff [ms]: " << duration<< std::endl;
+  
    
   
   csv.close();
