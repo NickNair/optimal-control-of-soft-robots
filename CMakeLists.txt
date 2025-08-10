@@ -17,6 +17,7 @@ include_directories(include)
 add_library(softrobot
     src/action_model_inverted_pendulum.cpp
     src/action_model_soft_link.cpp
+    src/action_model_r_soft_link.cpp
 )
 
 target_link_libraries(softrobot PUBLIC crocoddyl::crocoddyl)
@@ -33,6 +34,9 @@ target_link_libraries(inverted_pendulum softrobot ${CROCODDYL_LIBRARIES})
 
 add_executable(soft_link examples/soft_link_fddp.cpp)
 target_link_libraries(soft_link softrobot ${CROCODDYL_LIBRARIES})
+
+add_executable(r_soft_link examples/r_soft_link_fddp.cpp)
+target_link_libraries(r_soft_link softrobot ${CROCODDYL_LIBRARIES})
 
 add_executable(cdm_fddp examples/cdm_fddp.cpp)
 target_link_libraries(cdm_fddp softrobot ${CROCODDYL_LIBRARIES})

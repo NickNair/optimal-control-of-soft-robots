@@ -26,11 +26,28 @@ void exp_map_T_map_d(
   Matrix6 adjOmega = adj_xi(Omega);
   Matrix6 adjOmegad = adj_xi(Omegad);
 
-  if (theta <= Scalar(1e-6)) {
-    g = Eigen::Matrix<Scalar, 4, 4>::Identity() + Omegahat;
-    Tg = Matrix6::Identity() + Scalar(0.5) * adjOmega;
-    Tgd = Scalar(0.5) * adjOmegad;
-    return;
+  // if (theta <= Scalar(1e-6)) {
+  //   g = Eigen::Matrix<Scalar, 4, 4>::Identity() + Omegahat;
+  //   Tg = Matrix6::Identity() + Scalar(0.5) * adjOmega;
+  //   Tgd = Scalar(0.5) * adjOmegad;
+  //   return;
+  // }
+
+  if (theta <= Scalar(1e-6))
+  {
+      g.setIdentity();
+      Tg.setIdentity();
+      g += Omegahat ;
+    //   Eigen::Matrix<Scalar, 4, 1> f;
+    //   f << Scalar(0.5), Scalar(1.0 / 6.0), Scalar(1.0 / 24.0), Scalar(1.0 / 120.0);
+      Tg  +=0.5 * adjOmega;
+      Tgd  = 0.5 * adjOmegad;
+
+    //   for (int i = 0; i < 4; ++i) {
+    //       Tg += f(i) * adjOmega.template block<6, 6>(i * 6, 0);
+    //       Tgd += f(i) * adjOmegad.template block<6, 6>(i * 6, 0);
+    //   }
+      return;
   }
 
   // Precomputations

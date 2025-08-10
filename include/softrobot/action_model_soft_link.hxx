@@ -108,10 +108,11 @@ void ActionModelSoftLinkTpl<Scalar>::calc(
   Eigen::Matrix<Scalar, Eigen::Dynamic, 1> G = Eigen::Matrix<Scalar, Eigen::Dynamic, 1>::Zero(ndof_);
 
   Eigen::Matrix<Scalar, 6, Eigen::Dynamic> J = Eigen::Matrix<Scalar, 6, Eigen::Dynamic>::Zero(6, ndof_);
+  Eigen::Matrix<Scalar, 6, Eigen::Dynamic> J_dist = Eigen::Matrix<Scalar, 6, Eigen::Dynamic>::Zero(6, ndof_);
   Eigen::Matrix<Scalar, 6, Eigen::Dynamic> Jd = Eigen::Matrix<Scalar, 6, Eigen::Dynamic>::Zero(6, ndof_);
   Eigen::Matrix<Scalar, 6, 1> eta = Eigen::Matrix<Scalar, 6, 1>::Zero();
 
-  Eigen::Matrix<Scalar, 4, 4> g,g_h;
+  Eigen::Matrix<Scalar, 4, 4> g,g_h,g_dist;
   Eigen::Matrix<Scalar, 6, 6> Tg;
   Eigen::Matrix<Scalar, 6, 6> Tgd;
   Eigen::Matrix<Scalar, 6, 1> xi1,xi2,xi1d,xi2d,xi1_dot,xi2_dot;
@@ -164,15 +165,25 @@ void ActionModelSoftLinkTpl<Scalar>::calc(
   M += Ws_[i] * J.transpose() * M_bar_ * J;
   C += Ws_[i] * J.transpose() * (softrobot::adjCo(eta) * M_bar_ * J + M_bar_ * Jd);
   G += Ws_[i] * J.transpose() * M_bar_ * softrobot::Adj(softrobot::ginv(g)) * G_bar_;
+
+  // if(i==5)
+  // {
+  //   J_dist = J;
+  //   g_dist = g;
+  // }
 }
 
 g.template block<3, 1>(0, 3).setZero();  // g(1:3,4) = zeros(3,1);
-
+// g_dist.template block<3, 1>(0, 3).setZero();
 // Compute F = J^T * coAdj(ginv(g)) * [0; u ; 0 ; 0 ; 0 ; 0]
 Eigen::Matrix<Scalar, 6, 1> wrench = Eigen::Matrix<Scalar, 6, 1>::Zero();
+Eigen::Matrix<Scalar, 6, 1> dist_wrench = Eigen::Matrix<Scalar, 6, 1>::Zero();
 // std::cout<<u;
-wrench(1) = u[0];  // second component corresponds to y-direction force
-Eigen::Matrix<Scalar, Eigen::Dynamic, 1> F = J.transpose() * softrobot::coAdj(softrobot::ginv(g)) * wrench;
+wrench(1) = u[0]; 
+// wrench(2) = u[1]; 
+// dist_wrench[3] = x.norm() < 1e-3 ? -1.5 : 0; // second component corresponds to y-direction force
+Eigen::Matrix<Scalar, Eigen::Dynamic, 1> F = J.transpose() * softrobot::coAdj(softrobot::ginv(g)) * wrench ;
+                                            // J_dist.transpose() * softrobot::coAdj(softrobot::ginv(g_dist)) * dist_wrench;
 
 // Compute q_ddot using inverse or pseudoinverse of M_
 VectorXs rhs = -C* q_dot - K_ * q - D_ * q_dot + G + F;
@@ -393,7 +404,7 @@ M += Ws_[i + 1] *
 Eigen::Matrix<Scalar, 4, 4> g_tip = g.block(4 * (np - 1), 0, 4, 4);
 g_tip.template block<3,1>(0,3).setZero();  // zero out translation
 Eigen::Matrix<Scalar, 6, Eigen::Dynamic> J_tip = J.block(6 * (np - 1), 0, 6, ndof);
-Eigen::Matrix<Scalar, 6, 6> F_local = softrobot::coAdj(softrobot::ginv(g_tip));
+// Eigen::Matrix<Scalar, 6, 6> F_local = softrobot::coAdj(softrobot::ginv(g_tip));
 
 // Init
 Eigen::Matrix<Scalar, -1, 1> ID = Eigen::Matrix<Scalar, -1, 1>::Zero(ndof);
@@ -403,6 +414,7 @@ Eigen::Matrix<Scalar, -1, -1> dID_dqd = Eigen::Matrix<Scalar, -1, -1>::Zero(ndof
 Eigen::Matrix<Scalar, 6, 6> M_C = Eigen::Matrix<Scalar, 6, 6>::Zero();
 Eigen::Matrix<Scalar, 6, 6> N_C = Eigen::Matrix<Scalar, 6, 6>::Zero();
 Eigen::Matrix<Scalar, 6, 1> F_C = Eigen::Matrix<Scalar, 6, 1>::Zero();
+Eigen::Matrix<Scalar, 6, 1> F_ext_C = Eigen::Matrix<Scalar, 6, 1>::Zero();
 Eigen::Matrix<Scalar, 6, Eigen::Dynamic> P_S(6, ndof), U_S(6, ndof), V_S(6, ndof), W_S(6, ndof);
 P_S.setZero(); U_S.setZero(); V_S.setZero(); W_S.setZero();
 
@@ -447,17 +459,24 @@ for (int i = np - 2; i >= 0; --i) {
              + softrobot::adjCo(eta_here) * M_i
              - M_i * softrobot::adj_xi(eta_here);
 
+   
     if (i == np - 2) {
-        Eigen::Matrix<Scalar, 6, 1> uvec = Eigen::Matrix<Scalar, 6, 1>::Zero();
+      Eigen::Matrix<Scalar, 6, 1> uvec = Eigen::Matrix<Scalar, 6, 1>::Zero();
         uvec(1) = u[0];  // [0; u; 0; 0; 0; 0]
-        F_i += M_i * etad_here + softrobot::adjCo(eta_here) * M_i * eta_here - F_local * uvec;
+        // uvec(2) = u[1];
+        auto temp = softrobot::coAdj(g_tip);
+        Eigen::Matrix<Scalar, 6, 1> F_local =  temp.transpose() * uvec;
+        F_i += M_i * etad_here + softrobot::adjCo(eta_here) * M_i * eta_here - F_local;
     } else {
-        F_i += M_i * etad_here + softrobot::adjCo(eta_here) * M_i * eta_here;
+         F_i += M_i * etad_here + softrobot::adjCo(eta_here) * M_i * eta_here;
     }
 
     M_C = coAdg_hinv_here * (M_i + M_C) * Adg_hinv_here;
     N_C = coAdg_hinv_here * (N_i + N_C) * Adg_hinv_here;
     F_C = coAdg_hinv_here * (F_i + F_C);
+
+
+    
 
     // Intermediate terms
     P_S = coAdg_hinv_here * P_S;
@@ -466,6 +485,9 @@ for (int i = np - 2; i >= 0; --i) {
     W_S = coAdg_hinv_here * W_S;
 
     P_S += softrobot::coadjbar(F_C) * S_here;
+
+   
+
     U_S += N_C * R_here + M_C * Q_here;
     V_S += N_C * S_here + M_C * Y_here;
 
@@ -474,15 +496,38 @@ for (int i = np - 2; i >= 0; --i) {
                                     Z_here, T_here, f_here, fd_here,
                                     adjOmegap_here, F_C);
 
+    
     ID += S_here.transpose() * F_C;
-    dID_dq += dSTdq_FC + S_here.transpose() * (N_C * R_B_here + M_C * Q_B_here + U_S + P_S);
+
+    dID_dq += dSTdq_FC + S_here.transpose() * (N_C * R_B_here + M_C * Q_B_here + U_S + P_S  );
+
+    
     dID_dqd += S_here.transpose() * (N_C * J_here + M_C * Y_B_here + V_S);
 }
 
+Eigen::Matrix<Scalar, 6, 1> uvec = Eigen::Matrix<Scalar, 6, 1>::Zero();
+uvec(1) = u[0];  // [0; u; 0; 0; 0; 0]
+// uvec(2) = u[1];
+auto temp = softrobot::coAdj(g_tip);
+Eigen::Matrix<Scalar, 6, 1> F_local =  temp.transpose() * uvec;
+Eigen::Matrix<Scalar, 6, 6> eye_theta = Eigen::Matrix<Scalar, 6, 6>::Zero();
+eye_theta(0, 0) = 1.0;
+eye_theta(1, 1) = 1.0;
+eye_theta(2, 2) = 1.0;
+F_ext_C = (-softrobot::coadjbar(F_local)*eye_theta*J_tip);
+
+// std::cout<<"Debug"<<F_local<<"\n";
+// dID_dq+=J_tip.transpose() *F_ext_C;
+// std::cout<<"Debug"<<dID_dq<<"\n";
 // Compute final derivatives
+
 Eigen::Matrix<Scalar, -1, -1> dFD_dq  = M.ldlt().solve(-K_ - dID_dq);
 Eigen::Matrix<Scalar, -1, -1> dFD_dqd = M.ldlt().solve(-D_ - dID_dqd);
-Eigen::Matrix<Scalar, -1, 1> dFD_du = M.ldlt().solve(J_tip.transpose() * F_local * Eigen::Matrix<Scalar, 6, 1>::Unit(1));
+
+Eigen::Matrix<Scalar, 6, 1> E = Eigen::Matrix<Scalar, 6, 1>::Zero();
+E(1) = 1.0;
+// E(2, 1) = 1.0;
+Eigen::Matrix<Scalar, -1, -1> dFD_du = M.ldlt().solve(J_tip.transpose() * softrobot::coAdj(softrobot::ginv(g_tip)) * E);
 
 
 // Set identity part of Fx
