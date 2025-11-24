@@ -30,8 +30,8 @@ X = 0;  % Initial material coordinate
 ns = floor(L / h);  % Number of segments
 
 % Initialize positions matrix
-[Xs, Ws, np] = GaussQuadrature(200);
-ns=np;
+% [Xs, Ws, np] = GaussQuadrature(200);
+% ns=np;
 % Stores the positions at intervals [0, h, 2h, ..., ns*h].
 positions = zeros(4, ns);
 
@@ -70,7 +70,7 @@ Zpatch(:,1) = z_here';
 %% ───────────── 1.  Geometry parameters  ─────────────
 % Palm (short bar)
 L_palm = 0.06;    % length (x)
-W_palm = 0.060;   % width  (y)
+W_palm = 0.020;   % width  (y)
 T_palm = 0.005;   % thickness (z)
 
 % Jaws (fingers)
@@ -81,7 +81,7 @@ W_jaw  = W_palm;
 % Handle (tiny nub sticking out back)
 L_handle = 0.050;  % length (y)
 T_handle = 0.04;  % thickness (x)
-H_handle = 0.004;  % thickness (z)
+H_handle = 0.03;  % thickness (z)
 
 %% ───── 2. Cuboid vertex generator ─────
 cuboid = @(dx,dy,dz,x0,y0,z0) [ ...
@@ -95,7 +95,7 @@ JawL_v   = cuboid(T_jaw , W_jaw , H_jaw , -L_palm/2, 0, -H_jaw/2);
 JawR_v   = cuboid(T_jaw , W_jaw , H_jaw ,  L_palm/2, 0, -H_jaw/2);
 
 z_offset =  T_palm/2 + L_handle/2;               % handle sits on palm top
-Handle_v = cuboid(T_handle, T_handle, L_handle, 0, 0, z_offset);
+Handle_v = cuboid(T_handle, H_handle, L_handle, 0, 0, z_offset);
 
 % Combine all vertices
 V_local = [Palm_v; JawL_v; JawR_v; Handle_v];  % 32x3
@@ -126,8 +126,8 @@ V_world = V_world_hom(1:3,:).';
 %% Forward Kinematics Calculation
 % Loop over each segment to compute positions along the robot's axis
 for i = 2:ns
-    h = Xs(i) - Xs(i-1); % Interval length
-    X = Xs(i-1);
+    % h = Xs(i) - Xs(i-1); % Interval length
+    % X = Xs(i-1);
     % Compute Magnus expansion
     prop.B = prop.B_soft;
     prop.xi_star = prop.xi_star_soft;

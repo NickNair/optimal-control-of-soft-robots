@@ -19,7 +19,7 @@ function x_dot = dynamicsSoftFuruta(x,u, prop)
     
     % Number of degrees of freedom
     ndof = length(x) / 2;
-
+    
     q = x(1:ndof);           % Extract generalized coordinates
     q_dot = x(ndof+1:end);   % Extract generalized velocities
 
@@ -56,9 +56,16 @@ function x_dot = dynamicsSoftFuruta(x,u, prop)
     eta = Adj(ginv(g_h)) * (eta + T_h * prop.B_joint * q_dot_joint);
 
     Jf = J;
+    g_act = g;
+
+    g_rot = [0, 0, -1, 0;
+     0, 1, 0, 0;
+    1, 0, 0, 0;
+     0, 0, 0, 1];
+
 
     gi = [eye(3),[0.5;0;0];[0 0 0 1]];
-    gf = [eye(3),[0.5;0;0];[0 0 0 1]];
+    gf = [eye(3),[0.5;0;0];[0 0 0 1]] ;
 
 
     g  = g*gi;
@@ -116,8 +123,8 @@ function x_dot = dynamicsSoftFuruta(x,u, prop)
         % end 
         
     end
-    g(1:3,4) = zeros(3,1);
-    F = Jf' * CoAdj(ginv(g)) * [ 0; 0 ; u ; 0 ; 0 ; 0]; % Gravity
+    g_act(1:3,4) = zeros(3,1);
+    F = Jf' * CoAdj(ginv(g_act)) * [ 0; 0 ; u ; 0 ; 0 ; 0]; % Gravity
         
 
     % pos = g * [0;0;0;1];

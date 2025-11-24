@@ -2,7 +2,7 @@ function [] = plot_robot(x,prop,timestamps)
 
 
 
-figure;
+figure('Position', [100, 100, 1200, 800])  % Large figure window
 % Visualize the dynamic evolution of the robot
 if prop.video==1
 writerObj = VideoWriter(prop.video_filename);
@@ -72,8 +72,8 @@ for k= timestamps
     % zlim([-0.25 1.25]);
     axis equal;
 
-    xlim([-1.3 1.3]);
-    ylim([-1.3 1.3]);
+    xlim([-0.3 1.3]);
+    ylim([-0.5 1.0]);
     zlim([-0.6 1.3]);
     xlabel("X-axis");
     ylabel("Y-axis");
@@ -91,16 +91,16 @@ for k= timestamps
     quiver3(0, 0, 0, 0, 0, 0.25, 'k', 'LineWidth', 1); % Global Z (black)
     
     % Plot the transformed frame
-    quiver3(t(1), t(2), t(3), X(1), X(2), X(3), 'r', 'LineWidth', 2, 'MaxHeadSize', 0.5); % X-axis
-    quiver3(t(1), t(2), t(3), Y(1), Y(2), Y(3), 'g', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Y-axis
-    quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
+    % quiver3(t(1), t(2), t(3), X(1), X(2), X(3), 'r', 'LineWidth', 2, 'MaxHeadSize', 0.5); % X-axis
+    % quiver3(t(1), t(2), t(3), Y(1), Y(2), Y(3), 'g', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Y-axis
+    % quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
     
     % Labels
     timestamp=(k-1)*prop.dt;
-    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
-    text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
+    text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 10);
+    % text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
+    % text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
     if prop.video==1
         hold off
     else 

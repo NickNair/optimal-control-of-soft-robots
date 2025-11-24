@@ -1,4 +1,4 @@
-function [] = plot_robot(x,prop,timestamps)
+function [] = plot_robot(x, prop,timestamps)
 
 
 
@@ -58,9 +58,9 @@ for k= timestamps
     % ylim([-0.25 0.25]);
     % zlim([-0.25 1.25]);
     axis equal;
-    xlim([-1 1]);
+    xlim([-0.5 1.0]);
     ylim([-0.2 0.2]);
-    zlim([-1.1 1.3]);
+    zlim([(-prop.L- 0.1) (prop.L + 0.1)]);
     % xlim([0 1]);
     % ylim([-0.2 0.2]);
     % zlim([0 1.3]);
@@ -85,8 +85,8 @@ for k= timestamps
     % quiver3(t(1), t(2), t(3), Z(1), Z(2), Z(3), 'b', 'LineWidth', 2, 'MaxHeadSize', 0.5); % Z-axis
     
     % Labels
-    timestamp=(k)*prop.dt;
-    % text(t(1) + 1.2*X(1), t(2) + 1.2*X(2), t(3) + 1.2*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 6, 'FontWeight', 'bold');
+    timestamp= k*prop.dt;
+    text(t(1) + 0.8*X(1), t(2) + 0.8*X(2), t(3) + 0.8*X(3), "t="+timestamp+"s", 'Color', 'black', 'FontSize', 10);
     % text(t(1) + X(1), t(2) + X(2), t(3) + X(3), 'X', 'Color', 'r', 'FontSize', 6, 'FontWeight', 'bold');
     % text(t(1) + Y(1), t(2) + Y(2), t(3) + Y(3), 'Y', 'Color', 'g', 'FontSize', 6, 'FontWeight', 'bold');
     % text(t(1) + Z(1), t(2) + Z(2), t(3) + Z(3), 'Z', 'Color', 'b', 'FontSize', 6, 'FontWeight', 'bold');
@@ -96,7 +96,7 @@ for k= timestamps
         hold on;
     end
     set(gca,'fontsize',20);
-    title("t="+timestamp+"s", 'FontSize', 24)
+    % title("t="+timestamp+"s", 'FontSize', 24)
 
     grid on;
     % legend(["Rollout","Reference"])

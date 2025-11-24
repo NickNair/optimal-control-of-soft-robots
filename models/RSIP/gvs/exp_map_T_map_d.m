@@ -23,10 +23,30 @@ function [g, Tg, Tgd] = exp_map_T_map_d(Omega, Omegad) % adapted from Sorosim
     adjOmegad = adj_xi(Omegad); % Adjoint operator for Omegad
 
     % Handle small theta case with first-order approximations
-    if theta <= 1e-6
+    if theta <= 1e-2
+
         g   = eye(4) + Omegahat;
         Tg  = eye(6) + 0.5 * adjOmega;
         Tgd = 0.5 * adjOmegad;
+
+        % f1 = 1/2;
+        % f2 = 1/6;
+        % f3 = 1/24;
+        % f4 = 1/120;
+        % Omegahat2 = Omegahat * Omegahat ;
+        % Omegahat3 = Omegahat2 * Omegahat;
+        % 
+        % adjO2 = adjOmega * adjOmega;
+        % adjO3 = adjO2 * adjOmega;
+        % adjO4 = adjO3 * adjOmega;
+        % 
+        % adjOd2 = adjOmegad * adjOmega + adjOmega * adjOmegad;
+        % adjOd3 = adjOd2 * adjOmega + adjO2 * adjOmegad;
+        % adjOd4 = adjOd3 * adjOmega + adjO3 * adjOmegad;
+        % 
+        % g   = eye(4) + Omegahat + Omegahat2/2 + Omegahat3/6;
+        % Tg  = eye(6) + 0.5 * adjOmega + f1*adjOmega + f2*adjO2 + f3*adjO3 + f4*adjO4;
+        % Tgd = f1 * adjOmegad + f2 * adjOd2 + f3 * adjOd3 + f4 * adjOd4;
 
     else
         % Precompute powers of Omega and adjoint operators

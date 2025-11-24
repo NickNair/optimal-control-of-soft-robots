@@ -39,7 +39,7 @@ function x_dot = dynamicsSIP(x, u ,prop)
     % Loop through Gauss points for numerical integration
     for i = 2:np
          
-        h = Xs(i) - Xs(i-1); % Interval length
+        h = (Xs(i) - Xs(i-1))*prop.L; % Interval length
         X = Xs(i-1);
 
         % Compute Magnus expansion
@@ -52,8 +52,8 @@ function x_dot = dynamicsSIP(x, u ,prop)
         J = Adj(ginv(g_h)) * (J + T_h * Z_h);
         
         % Update time derivative of the Jacobian
-        B_Z1 = prop.B(X + h * (1/2 - sqrt(3) / 6));
-        B_Z2 = prop.B(X + h * (1/2 + sqrt(3) / 6));
+        B_Z1 = prop.B(X + (h/prop.L) * (1/2 - sqrt(3) / 6));
+        B_Z2 = prop.B(X + (h/prop.L) * (1/2 + sqrt(3) / 6));
         
         % Jd = Adj(ginv(g_h)) * (Jd + (adj_xi(eta) * T_h + Tdot_h) * Z_h+ T_h * ((sqrt(3) * h^2 / 6) * adj_xi(B_Z1 * q_dot) * B_Z2));
         % Jd = Adj(ginv(g_h)) * (Jd + Tdot_h*Z_h + adj_xi(eta) * (T_h * Z_h) );
@@ -69,11 +69,14 @@ function x_dot = dynamicsSIP(x, u ,prop)
         C = C + Ws(i) * J' * (adjCo(eta) * prop.M_bar * J + prop.M_bar * Jd); % Coriolis
         G = G + Ws(i) * J' * prop.M_bar * Adj(ginv(g)) * prop.G_bar; % Gravity
 
-        
+        if i==5
+            J_dist = J;
+            g_dist = g;
+        end
     end
     
     g(1:3,4) = zeros(3,1);
-    F = J' * CoAdj(ginv(g)) *  [0; u ; 0 ; 0 ; 0 ; 0];  % Gravity    
+    F = J' * CoAdj(ginv(g)) *  [0; u ; 0 ; 0 ; 0 ; 0]  ;  % Gravity    
     
     % Solve for accelerations
     if sum(isnan(M))==0

@@ -192,7 +192,7 @@ for itr = 1:ddp.max_iters
     end
 
     fprintf('[DDP]: x(N): ');
-    disp(X_star(end,:));
+    disp(X_star(end,:))
 
     total_costs(itr) = total_cost;
 

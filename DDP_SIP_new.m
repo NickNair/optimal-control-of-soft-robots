@@ -13,27 +13,40 @@ prop.analytical = 1;           % Use analytical derivatives
 
 % Model properties
 prop.L = 1;                    % Length
-prop.B = @(X) [1 0 0 0 0 0;
-               0 1 X 0 0 0;
-               0 0 0 1 X X^2;
-               zeros(3, 6)]; % Curvature basis function
-prop.ndof = 6;                 % Degrees of freedom
-prop.np = 7;                  % Number of discretization points
+prop.B = @(X) [0 0 ; 1 X  ; zeros(4, 2)]; % Curvature basis function
+
+% prop.B = @(X) [ 0 0 0 0 0;
+% 1 (2*X - 1) (6*X.^2 - 6*X  + 1) (20*X.^3 - 30*X.^2 + 12*X - 1) (70*X.^4 -140*X.^3 + 90*X.^2 - 20*X + 1);          % p4(X) = 70X^4 – 140X^3 + 90X^2 – 20X + 1
+% zeros(4, 5)];
+
+% prop.B = @(X) [ zeros(1,12);
+%                 1 (2*X - 1) (6*X.^2 - 6*X  + 1) (20*X.^3 - 30*X.^2 + 12*X - 1) (70*X.^4 -140*X.^3 + 90*X.^2 - 20*X + 1) zeros(1,7); 
+%                 zeros(1,5) 1 (2*X - 1) (6*X.^2 - 6*X  + 1) (20*X.^3 - 30*X.^2 + 12*X - 1) (70*X.^4 -140*X.^3 + 90*X.^2 - 20*X + 1) 0 0; 
+%                 zeros(1,10) 1 (2*X - 1) ;
+%                 zeros(2, 12)];
+% prop.B = @(X) [ zeros(1,4);
+%                 1 (2*X - 1) zeros(1,2); 
+%                 zeros(1,2) 1 (2*X - 1) ; 
+%                 zeros(3, 4)];
+
+% Curvature basis function
+prop.ndof = 2      ;                 % Degrees of freedom
+prop.np = 10;                  % Number of discretization points
 prop.h = 0.01;                 % Spatial step
 prop.xi_star = [0;0;0;1;0;0];  % Desired strain
 
 % Initial transformation matrix
 prop.g_X_init = eye(4);
-prop.g_X_init(:,1) = [0; 0; -1; 0];
-prop.g_X_init(:,3) = [1; 0; 0; 0];
+prop.g_X_init(:,1) = [0; 0; 1; 0];
+prop.g_X_init(:,3) = [-1; 0; 0; 0];
 
 % Material properties
-prop.E = 1e6;                  % Young's modulus
+prop.E = 4e6;                  % Young's modulus
 prop.v = 0.5;                  % Poisson’s ratio
 prop.G = prop.E / (2*(1 + prop.v));  % Shear modulus
 
 % Geometry and mass/inertia
-prop.r = 0.045;
+prop.r = 0.03;
 Jy = (pi/4)*prop.r^4;
 Jz = Jy; Jx = Jy + Jz;
 A = pi*prop.r^2;
@@ -45,20 +58,20 @@ prop.Upsilon = 1e4 * diag([Jx, 3*Jy, 3*Jz, 3*A, A, A]);
 prop.K = computeK(prop);
 prop.D = computeD(prop);
 prop.G_bar = [0; 0; 0; 0; 0; -9.81];  % Gravity vector
-
+prop.dist = 0;
 %% === Equilibrium Calculation & Visualization ===
 
-q_eq_0 = 3*ones(6,1);  % Initial guess
+q_eq_0 = [8; -11 ];  % Initial guess
 q_eq = fsolve(@(q) equilibrium_nonzero_tau(q, 0, prop), q_eq_0);  % Solve equilibrium
-
 
 H    = [1 1/2 ; 1/2 1/3];
 Hinv  = [4 -6; -6 12];
 
-[points,~,~,~,~] = FK([0;8;-11;0;0;0] , prop);  % Forward kinematics
+[points,~,~,~,~] = FK(q_eq , prop);  % Forward kinematics
 
 % Plot configuration
 plot(points(1, :), points(3, :), 'LineWidth', 4);
+hold on;
 axis equal; grid on;
 xlim([-1 1]); ylim([-1 1]);
 prop.qeq = q_eq;
@@ -68,17 +81,17 @@ prop.qeq = q_eq;
 prop.dt = 0.01;
 ddp.Nx = prop.ndof * 2;
 ddp.Nu = 1;
-ddp.N = round(5 / prop.dt);
+ddp.N = round(1 / prop.dt);
 Nx = ddp.Nx; Nu = ddp.Nu; N = ddp.N;
 
 % Initial states
 ddp.xinit = [prop.qeq; zeros(prop.ndof,1)];
 ddp.x0 = ddp.xinit;
 ddp.x_goal = zeros(N+1, Nx);
-for i=1:N+1
-    ddp.x_goal(i,2)  = 8;
-    ddp.x_goal(i,3)  = -11;
-end
+% for i=1:N+1
+%     ddp.x_goal(i,2)  = 8;
+%     ddp.x_goal(i,3)  = -11;
+% end
 % cost = QuadraticCost( ...
 %     0.1 * blkdiag(1, 1, 1, 1), ...
 %     1, ...
@@ -97,9 +110,9 @@ end
 %     100);
 % 
 cost = QuadraticCost( ...
-    0.0001 * blkdiag(0 , 5, 5,0 , 0 ,0 , 0,  5, 5, 0, 0, 0), ...
+    0.1 * blkdiag(1,1,1,1), ...
     1, ...
-    1e6 * blkdiag(0, 20, 10,0 , 0, 0, 0 , 1, 1, 0 , 0, 0 ), ...
+    1e5 * blkdiag(20,10,1,1 ), ...
     ddp.x_goal, ...
     zeros(N, Nu), ...
     0);
@@ -142,7 +155,7 @@ Hx = [ H zeros(2,2); zeros(2,2) H ] ;
 
 % DDP options
 ddp.tolerence = 1e-5;
-ddp.max_iters = 1000;
+ddp.max_iters = 1;
 ddp.alpha = 0.5;
 ddp.mu = 1e-6;
 ddp.alphas = 10.^linspace(0, -3, 11);
@@ -164,20 +177,23 @@ tic;
 toc;
 
 %% === Closed-Loop Simulation ===
-
+N=2000
 clc; close all;
 X_sim = zeros(N+1, Nx);
 U_sim = zeros(N, Nu);
+data = readmatrix('trajectory.csv');
+
+X = data(:, 2:5);  % q1, q2, q1d, q2d
+U_sim = data(:, 5);    % control input
 X_sim(1,:) = X(1,:);
 
-% data = readmatrix('trajectory.csv');
 
 % Extract state and control
 % X_sim = data(:, 2:5);  % q1, q2, q1d, q2d
-% U_sim = data(:, 6);    % control input
+U_sim = data(:, 6);    % control input
 for i = 1:N
-    err = X_sim(i,:)' - X(i,:)';
-    U_sim(i) = U(i)  - ddp.K{i} * err - ddp.l{i};
+    % err = X_sim(i,:)' - X(i,:)';
+    % U_sim(i) = U(i)  - ddp.K{i} * err - ddp.l{i};
     X_sim(i+1,:) = (fd(X_sim(i,:)', U_sim(i)))';
 end
 %%
@@ -185,15 +201,14 @@ end
 tic
 ddp.x_goal = zeros(100+1, Nx);
 for i=1:100+1
-    ddp.x_goal(i,2)  = 8;
-    ddp.x_goal(i,3)  = -11;
+    ddp.x_goal(i,:)  = [q_goal;0;0]';
 end
 cost = QuadraticCost( ...
-    0.0001 * blkdiag(5, 5, 5,5 , 5 ,5 , 5,  5, 5, 5, 5, 5), ...
+    0.0001 * blkdiag(5, 5,  5, 5), ...
     1e3, ...
-    1e6 * blkdiag(20, 20, 20,20 , 20, 20, 10 , 10, 10, 10 , 10, 10 ), ...
+    1e6 * blkdiag(20, 20, 10, 10 ), ...
     ddp.x_goal, ...
-    zeros(100, Nu), ...
+    -6*ones(100, Nu), ...
     0);
 
 
@@ -210,7 +225,13 @@ for i = 1:N
 
     [X, U, ddp] = DDPsolver(fd, derivatives, cost, ddp);
     % U(1) = max( -10, min(U(1), ) )
-    X_sim(i+1,:) = (fd(X_sim(i,:)', U(1)))';
+    X_sim(i+1,:) =  ( X_sim(i,:)' + prop.dt * dynamicsSIP(X_sim(i,:)', U(1), prop) )';
+    if i>=300 && i<=330
+        prop.dist = 1;
+    else 
+        prop.dist = 0;
+    end 
+    % X_sim(i+1,:) = (fd(X_sim(i,:)', U(1)))';
     X_sim(i+1,:) 
     U_sim(i) = U(1);
     U(1)
@@ -224,12 +245,13 @@ end
 toc
 %%
 % Plot Control & States
+N=500
 k = prop.dt*(1:N);
 
 figure;
 subplot(1,2,2);
 stairs(k, U_sim, 'LineWidth', 4); hold on;
-stairs(k, U, 'k--', 'LineWidth', 2);
+% stairs(k, U, 'k--', 'LineWidth', 2);
 xlabel('$t \ (s)$','Interpreter','latex');
 ylabel('$u(t)$','Interpreter','latex');
 title('Control Input Over Time');
@@ -238,9 +260,9 @@ grid on; set(gca,'FontSize',25);
 
 subplot(1,2,1);
 stairs(k, X_sim(1:end-1,1), 'b', 'LineWidth', 4); hold on;
-stairs(k, X(1:end-1,1), 'k--', 'LineWidth', 2);
+% stairs(k, X(1:end-1,1), 'k--', 'LineWidth', 2);
 stairs(k, X_sim(1:end-1,2), 'g', 'LineWidth', 4);
-stairs(k, X(1:end-1,2), 'k--', 'LineWidth', 2);
+% stairs(k, X(1:end-1,2), 'k--', 'LineWidth', 2);
 xlabel('$t \ (s)$','Interpreter','latex');
 ylabel('$q_0(t),q_1(t)$','Interpreter','latex');
 title('State Evolution');
@@ -256,15 +278,16 @@ grid on;
 
 %% 
 % Robot visu
-% data = readmatrix('trajectory.csv');
-% prop.dt = 0.01;
-% % % Extract state and control
-% X_sim = data(:, 2:13);  % q1, q2, q1d, q2d
-% U_sim = data(:, 6);    % control input
-prop.E = 1
+data = readmatrix('nominal_states.csv');
+prop.dt = 0.01;
+% % Extract state and control
+X_sim = data(:, 2:end);  % q1, q2, q1d, q2d
+U_sim = data(:, end);    % control input
+prop.E = 1;
+prop.video=0;
 prop.title = "SIP iLQR E=" + prop.E + "Pa";
 prop.video_filename = "iLQR_SIP_" + prop.E + "Pa";
-plot_robot(X_sim, prop,1:500);
+plot_robot(X_sim, prop,100);
 
 %% === Helper Function: Derivatives ===
 

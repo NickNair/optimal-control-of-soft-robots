@@ -19,9 +19,9 @@ function x_dot = dynamicsRSIP(x,u, prop)
     
     % Number of degrees of freedom
     ndof = length(x) / 2;
-
-    q = x(1:ndof);           % Extract generalized coordinates
-    q_dot = x(ndof+1:end);   % Extract generalized velocities
+    
+    q = x(1:ndof)   ;      % Extract generalized coordinates
+    q_dot = x(ndof+1:end) ;  % Extract generalized velocities
 
     % Perform Gauss Quadrature to compute integration points and weights
     [Xs, Ws, np] = GaussQuadrature(10);
@@ -37,7 +37,7 @@ function x_dot = dynamicsRSIP(x,u, prop)
     Jd = zeros(6, ndof);     % Derivative of strain Jacobian
     eta = zeros(6, 1);       % Twist vector
     g = prop.g_X_init;       % Initial configuration
- 
+
     q_joint = q(1);
     q_soft  = q(2:end);
 
@@ -56,50 +56,54 @@ function x_dot = dynamicsRSIP(x,u, prop)
     eta = Adj(ginv(g_h)) * (eta + T_h * prop.B_joint * q_dot_joint);
 
     Jf = J;
-
+    gf = g;
+    
     % Loop through Gauss points for numerical integration
     for i = 2:np
          
-        h = Xs(i) - Xs(i-1); % Interval length
+        h = (Xs(i) - Xs(i-1))*prop.L; % Interval length
         X = Xs(i-1);
 
         % Compute Magnus expansion
         prop.B = prop.B_soft;
         prop.xi_star = prop.xi_star_soft;
+
         [omega, omegad, Z_h] = Magnus(h, X, prop, q_soft, q_dot_soft);
-        
+ 
         % Compute exponential map and tangent map
         [g_h, T_h, Tdot_h] = exp_map_T_map_d(omega, omegad);
-
-        
         
         % Update strain Jacobians
         J = Adj(ginv(g_h)) * (J + [ zeros(6,1) T_h * Z_h ]);
-
         % Update time derivative of the Jacobian
-        B_Z1 = prop.B_soft(X + h * (1/2 - sqrt(3) / 6));
-        B_Z2 = prop.B_soft(X + h * (1/2 + sqrt(3) / 6));
-        Jd = Adj(ginv(g_h)) * (Jd + [ zeros(6,1) ( (adj_xi(eta) * T_h + Tdot_h) * Z_h+ T_h * ((sqrt(3) * h^2 / 6) * adj_xi(B_Z1 * q_dot_soft) * B_Z2)) ] );
-        
-        
-
+        B_Z1 = prop.B_soft(X + (h/prop.L) * (1/2 - sqrt(3) / 6));
+        B_Z2 = prop.B_soft(X + (h/prop.L) * (1/2 + sqrt(3) / 6));
+        Jd = Adj(ginv(g_h)) * (Jd + [ zeros(6,1) ( (adj_xi(eta) * T_h + Tdot_h) * Z_h + T_h * ((sqrt(3) * h^2 / 6)  *adj_xi(B_Z1 * q_dot_soft) * B_Z2)) ] );
+      
         g = g * g_h;
-        eta = Adj(ginv(g_h)) * (eta + T_h * omegad);
-
-        % Accumulate dynamics terms
-        M = M + Ws(i) * J' * prop.M_bar * J; % Generalized mass
-        C = C + Ws(i) * J' * (adjCo(eta) * prop.M_bar * J + prop.M_bar * Jd); % Coriolis
-        G = G + Ws(i) * J' * prop.M_bar * Adj(ginv(g)) * prop.G_bar; % Gravity
+        eta = Adj(ginv(g_h)) * (eta + T_h * omegad );
         
+        % Accumulate dynamics terms
+        M = M + Ws(i) * J' * prop.M_bar * J ; % Generalized mass
+        C = C + Ws(i) * J' * (adjCo(eta) * prop.M_bar * J + prop.M_bar * Jd) ; % Coriolis
+        G = G + Ws(i) * J' * prop.M_bar * Adj(ginv(g)) * prop.G_bar; % Gravity
+        % 
+        % if i==3
+        %     Jf = J;
+        %     gf = g;
+        % end
+
         % if i==np
         %     F = F + J' * Adj(ginv(g)) * [ 0; 0 ; 0 ; 0 ; 0 ; 10]; % Gravity
         % end 
         
     end
-    g(1:3,4) = zeros(3,1);
-    F = Jf' * CoAdj(ginv(g)) * [ 0; u ; 0 ; 0 ; 0 ; 0]; % Gravity
-        
-
+    
+ 
+    gf(1:3,4) = zeros(3,1);
+    % Jf' * CoAdj(ginv(gf)) * [ 0; 1 ; 0 ; 0 ; 0 ; 0]
+    F = Jf' * CoAdj(ginv(gf)) * [ 0; u ; 0 ; 0 ; 0 ; 0]; % Gravity
+    % F = [u;0;0];
     % pos = g * [0;0;0;1];
     % Solve for accelerations
     if sum(isnan(M))==0
@@ -113,7 +117,6 @@ function x_dot = dynamicsRSIP(x,u, prop)
         q_ddot =[Inf;Inf];
 
     end
-    
     % Output state derivative
     
     x_dot = [q_dot; q_ddot];

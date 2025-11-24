@@ -26,12 +26,12 @@ function K = computeK(prop)
     % Compute the stiffness matrix by integrating over the robot's length
     % K = integral(integrand, 0, prop.L, 'ArrayValued', true);
 
-    [Xs, Ws, np] = GaussQuadrature(10000);
-
+    [Xs, Ws, np] = GaussQuadrature(10);
     K = zeros(prop.ndof-1,prop.ndof-1);
     for i=1:np
         K = K + Ws(i)*integrand(Xs(i));
     end
+    
     K = blkdiag(0,K);
 
 end

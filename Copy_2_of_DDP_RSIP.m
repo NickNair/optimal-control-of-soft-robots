@@ -56,6 +56,10 @@ prop.xinit = zeros(prop.ndof * 2, 1);
 %                -0.0000; zeros(5,1)];
 prop.qinit = zeros(prop.ndof, 1);
 
+%%
+q_eq_0 = [0 ;-11;0;0;0;0];  % Initial guess
+q_eq = fsolve(@(q_u) equilibrium_nonzero_tau(q_u(1:6), q_u(7:end), prop), [q_eq_0;18;18]);  % Solve equilibrium
+
 
 %% === DDP Setup ===
 
@@ -163,14 +167,14 @@ N=1000;
 X_sim = zeros(N+1, 12);
 prop.dt = 0.01;
 U_sim = zeros(N, 1);
-X_sim(1,:) = [0;0;0;0;0;0;0;0;0;0;0;0]';
+X_sim(1,:) = [q_eq(1:6)' zeros(1,6)];
 fd = @(x, u) x + prop.dt * dynamicsRSIP(x, u, prop);
 
 for i = 1:N
     
-    U_ = U(i,:);
-    U_(2) = U_(2)+4*sin(i/200);
-    U_(1) = U_(1)-4*sin(i/200);
+    % U_ = U(i,:);
+    U_(2) = q_eq(end);
+    U_(1) =  q_eq(end-1);
     % U_(2) = U_(2)+10;
     X_sim(i+1,:) = (fd(X_sim(i,:)', U_ ))';
 end
@@ -213,7 +217,7 @@ prop.title = "RSIP iLQR E=" + prop.E + "Pa";
 prop.video_filename = "bi_manual";
 timestep = [1 100 150 300]
 prop.video = 1;
-plot_robot(X_sim, prop, 1:1000);
+plot_robot(X_sim, prop, 1:N);
 
 %% === Helper Function: Derivatives ===
 

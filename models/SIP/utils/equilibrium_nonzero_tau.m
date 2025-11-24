@@ -21,7 +21,7 @@ function E = equilibrium_nonzero_tau(q, u, prop)
     ndof = length(q);
 
     % Perform Gauss Quadrature to compute integration points and weights
-    [Xs, Ws, np] = GaussQuadrature(10);
+    [Xs, Ws, np] = GaussQuadrature2(10,prop.L);
 
     % Initialize components of the dynamics equation
     G = zeros(ndof, 1);      % Generalized gravitational forces
@@ -31,7 +31,7 @@ function E = equilibrium_nonzero_tau(q, u, prop)
 
     % Loop through Gauss points for numerical integration
     for i = 2:np
-        h = Xs(i) - Xs(i-1); % Interval length
+        h = (Xs(i) - Xs(i-1)); % Interval length
         X = Xs(i-1);
         % Compute Magnus expansion
         [omega, omegad, Z_h] = Magnus(h, X, prop, q, q);

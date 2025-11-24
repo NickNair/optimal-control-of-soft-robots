@@ -14,10 +14,12 @@ addpath("controllers/");
 %% Properties for GVS Model
 prop.analytical = 0;
 
-prop.L = 1;  % Total length of the soft robot
-prop.B_soft = @(X) [0 0; 1 X; zeros(4, 2)];  
+prop.L = 1.0;  % Total length of the soft robot
+% prop.B_soft = @(X) ((1/prop.L))*[0 0; 1 X; zeros(4, 2)]; 
+prop.B_soft = @(X)  (1/prop.L) * B_LegendrePolynomial(X,[0 1 0 0 0 0], [ 0 2 0 0 0 0]); 
+
 prop.B_joint = [ 0 1 0 0 0 0]';
-prop.ndof = 3;
+prop.ndof = 4;
 prop.h = 0.01;  % Spatial discretization step size
 prop.xi_star_soft = [0; 0; 0; 1; 0; 0];
 prop.xistar_joint = [0; 0; 0; 0; 0; 0];
@@ -36,8 +38,8 @@ A = pi * prop.r^2;
 prop.M_bar = 1e3 * diag([Jx, Jy, Jz, A, A, A]);
 prop.Sigma = diag([prop.G*Jx, prop.E*Jy, prop.E*Jz, A*prop.E, A*prop.G, A*prop.G]);
 prop.Upsilon = 1e4 * diag([Jx, 3*Jy, 3*Jz, 3*A, A, A]);
-prop.K = computeK(prop);
-prop.D = computeD(prop);
+prop.K = computeK(prop) * prop.L;
+prop.D = computeD(prop) * prop.L;
 prop.G_bar = [0; 0; 0; 0; 0; -9.81];
 
 prop.xinit = zeros(prop.ndof * 2, 1);
@@ -62,7 +64,7 @@ ddp.xinit = [pi;zeros(2*prop.ndof-1,1)];
 ddp.x0 = ddp.xinit;
 ddp.x_goal = zeros(N+1, Nx);
 for i=1:N+1
-   ddp.x_goal(i,:) =[pi/4;-3;0;zeros(prop.ndof,1)]';
+   ddp.x_goal(i,:) =-[pi/4;-3;zeros(2*prop.ndof-2,1)]';
 end
 
 % cost = QuadraticCost( ...
@@ -154,14 +156,14 @@ tic
 ddp.umin = -1;
 ddp.umax = 1;
 Npred = 100;
-ddp.x_goal = [ones(Npred, 3) zeros(Npred, 3)];
+ddp.x_goal = [ones(Npred, prop.ndof) zeros(Npred, prop.ndof)];
 for i=1:Npred+1
-   ddp.x_goal(i,:) =[pi/4;-3;0;zeros(prop.ndof,1)]';
+   ddp.x_goal(i,:) =-[pi/4;-3;zeros(2*prop.ndof-2,1)]';
 end
 cost_mpc = QuadraticCost( ...
-    0.1 * blkdiag(5, 5, 5, 5, 5, 5), ...
-    1e2, ...
-    1e5* blkdiag(10, 10, 10,1, 1, 1), ...
+    0.1 * blkdiag(5*eye(2*prop.ndof)), ...
+    1   , ...
+    1e5* blkdiag(10*eye(prop.ndof), 1*eye(prop.ndof)), ...
     ddp.x_goal, ...
     zeros(Npred, Nu), ...
     0);
@@ -174,35 +176,53 @@ X_sim = zeros(N+1, Nx);
 U_sim = zeros(N, Nu);
 X_sim(1,:) = ddp.xinit';
 
+
 for i = 1:N
     % err = X_sim(i,:)' - X(i,:)';
     % U_sim(i) = U(i)  - ddp.K{i} * err - ddp.l{i};
-
+    tic 
     [X, U, ddp] = DDPsolver(fd, derivatives, cost_mpc, ddp);
     % U(1) = max( -10, min(U(1), ) )
     X_sim(i+1,:) = (fd(X_sim(i,:)', U(1)))';
     X_sim(i+1,:) 
     U_sim(i) = U(1);
     U(1)
+    i
     ddp.x0 = X_sim(i+1,:);
     ddp.U0 = [U(2:end);0];
     % if norm(X_sim(i,1:2)') < 1e-2
     %       break
     %       disp("whaa")
     % end
+
     if i==1000
-        ddp.x_goal = [ones(Npred, 3) zeros(Npred, 3)];
+        ddp.x_goal = [ones(Npred, prop.ndof) zeros(Npred, prop.ndof)];
         for j=1:Npred+1
-           ddp.x_goal(j,:) =-[pi/4;-3;0;zeros(prop.ndof,1)]';
+           ddp.x_goal(j,:) =[pi/4;-3;zeros(2*prop.ndof-2,1)]';
         end
         cost_mpc = QuadraticCost( ...
-            0.1 * blkdiag(5, 5, 5, 5, 5, 5), ...
-            1e2, ...
-            1e5* blkdiag(10, 10, 10,1, 1, 1), ...
-            ddp.x_goal, ...
-            zeros(Npred, Nu), ...
-            0);
-    end 
+        0.1 * blkdiag(5*eye(2*prop.ndof)), ...
+        1  , ...
+        1e5* blkdiag(10*eye(prop.ndof), 1*eye(prop.ndof)), ...
+        ddp.x_goal, ...
+        zeros(Npred, Nu), ...
+        0);
+    end
+
+    % if i==500
+    %     ddp.x_goal = [ones(Npred, prop.ndof) zeros(Npred, prop.ndof)];
+    %     for j=1:Npred+1
+    %        ddp.x_goal(j,:) =[pi;zeros(2*prop.ndof-1,1)]';
+    %     end
+    %     cost_mpc = QuadraticCost( ...
+    %     0.1 * blkdiag(5*eye(2*prop.ndof)), ...
+    %     1e3   , ...
+    %     1e5* blkdiag(10*eye(prop.ndof), 1*eye(prop.ndof)), ...
+    %     ddp.x_goal, ...
+    %     zeros(Npred, Nu), ...
+    %     0);
+    % end
+    toc
 end
 toc
 %%
@@ -246,7 +266,10 @@ prop.title = "RSIP iLQR E=" + prop.E + "Pa";
 prop.video_filename = "RSIP" + prop.E + "Pa";
 timestep = [1 100 150 300];
 prop.video = 1;
-plot_robot(X_sim, prop, 1:2000);
+plot_robot(X_sim,t_real, prop, 1:1:2000);
+
+
+
 
 %% === Helper Function: Derivatives ===
 

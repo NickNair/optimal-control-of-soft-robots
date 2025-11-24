@@ -40,7 +40,7 @@ prop.K = computeK(prop);
 prop.D = computeD(prop);
 prop.G_bar = [0; 0; 0; 0; 0; -9.81];
 
-m = 1;
+m = 1.0;
 r = 0.03;
 L = 1;
 Ixx = 0.5 * m * r^2;                         % About cylinder axis (X-axis)
@@ -64,18 +64,22 @@ prop.xinit = zeros(prop.ndof * 2, 1);
 prop.qinit = zeros(prop.ndof, 1);
 
 q_eq = [  0 8.5879 -11.5744 ]';
+% q_eq = [  0  3.8481 -4.4754 ]';
+
+
+   
 %%
-% tspan = 0:0.01:5;
-% options = odeset('RelTol', 1e-3, 'AbsTol', 1e-6);
-% tic
-% [t, y] = ode45(@(t, x) dynamicsSoftFuruta(t, x, prop), tspan, prop.xinit, options);
-% toc
+tspan = 0:0.01:5;
+options = odeset('RelTol', 1e-3, 'AbsTol', 1e-6);
+tic
+[t, y] = ode45(@(t, x) dynamicsSoftFuruta(x,0, prop),tspan, [q_eq;0;0;0], options);
+toc
 %% === DDP Setup ===
 
 prop.dt = 0.01;
 ddp.Nx = prop.ndof * 2;
 ddp.Nu = 1;
-ddp.N = round(5 / prop.dt);
+ddp.N = round(15 / prop.dt);
 Nx = ddp.Nx; Nu = ddp.Nu; N = ddp.N;
 
 % Initial states
@@ -180,16 +184,46 @@ toc;
 
 %% === Closed-Loop Simulation ===
 
+%% === Closed-Loop Simulation ===
+tic
+ddp.x_goal = zeros(100+1, Nx);
+
+cost = QuadraticCost( ...
+    blkdiag(5, 5, 5, 5, 5, 5), ...
+    1e3, ...
+    1e6 * blkdiag(10,10,10,1,1,1), ...
+    ddp.x_goal, ...
+    zeros(100, Nu), ...
+    0);
+
+
+ddp.N = 100;
+ddp.U0 = zeros(100,1);
+ddp.max_iters = 1;
 clc; close all;
 X_sim = zeros(N+1, Nx);
 U_sim = zeros(N, Nu);
-X_sim(1,:) = ddp.xinit;
-
+X_sim(1,:) = ddp.xinit';
 for i = 1:N
     % err = X_sim(i,:)' - X(i,:)';
-    U_sim(i) = 0;
-    X_sim(i+1,:) = (fd(X_sim(i,:)', U_sim(i)))';
+    % U_sim(i) = U(i)  - ddp.K{i} * err - ddp.l{i};
+
+    [X, U, ddp] = DDPsolver(fd, derivatives, cost, ddp);
+    % U(1) = max( -10, min(U(1), ) )
+    X_sim(i+1,:) =  fd(X_sim(i,:)', U(1))' ;
+
+    % X_sim(i+1,:) = (fd(X_sim(i,:)', U(1)))';
+    X_sim(i+1,:) 
+    U_sim(i) = U(1);
+    U(1)
+    ddp.x0 = X_sim(i+1,:);
+    ddp.U0 = [U(2:end);0];
+    % if norm(X_sim(i,1:2)') < 1e-2
+    %       break
+    %       disp("whaa")
+    % end
 end
+toc
 %%
 % Plot Control & States
 k = prop.dt*(1:N);
@@ -202,20 +236,21 @@ xlabel('$t \ (s)$','Interpreter','latex');
 ylabel('$u(t)$','Interpreter','latex');
 title('Control Input Over Time');
 legend({'$u$', '$u_{ref}$'}, 'Interpreter','latex');
-grid on; set(gca,'FontSize',25);
+grid on; set(gca,'FontSize',40);
 
 subplot(1,2,1);
 stairs(k, X_sim(1:end-1,1), 'b', 'LineWidth', 4); hold on;
 % stairs(k, X(1:end-1,1), 'k--', 'LineWidth', 2); hold on;
 stairs(k, X_sim(1:end-1,2), 'g', 'LineWidth', 4); hold on;
 % stairs(k, X(1:end-1,2), 'k--', 'LineWidth', 2);
-stairs(k, X_sim(1:end-1,3), 'g', 'LineWidth', 4); hold on;
+stairs(k, X_sim(1:end-1,3), 'r', 'LineWidth', 4); hold on;
 % stairs(k, X(1:end-1,3), 'k--', 'LineWidth', 2);
 xlabel('$t \ (s)$','Interpreter','latex');
-ylabel('$q_1(t),q_2(t),q_3(t)$','Interpreter','latex');
+ylabel('$q_1(t),q_2(t),q_3(t)$','Interpreter','latex',"FontSize",40);
 title('State Evolution');
-legend({'$q_1$', '$q_{ref,1}$', '$q_2$', '$q_{ref,2}$', '$q_3$', '$q_{ref,3}$'}, 'Interpreter','latex');
-grid on; set(gca,'FontSize',25);
+legend({'$q_1$', '$q_2$', '$q_3$'}, 'Interpreter','latex',"FontSize",40);
+grid on; 
+set(gca,'FontSize',40);
 
 % Cost plot
 figure;
@@ -226,11 +261,11 @@ grid on;
 
 %% 
 % Robot visualization
-prop.title = "SoftFutura iLQR E=" + prop.E + "Pa";
-prop.video_filename = "iLQR_Futura_" + prop.E + "Pa";
+prop.title = "";
+prop.video_filename = "soft_furuta";
 prop.video=1;
 timestep = [1  50 100 300 800 1000];
-plot_robot(X_sim, prop, 1:500);
+plot_robot(X_sim, prop, 1:1500);
 
 %% === Helper Function: Derivatives ===
 

@@ -1,0 +1,30 @@
+case_id,case_name,description,q1_eq,q2_eq,param_type,error_level
+1,nominal,Nominal parameters (no error),8.58785843479317,-11.5743572111599,nominal,0
+2,massincrease_1pct,Mass +1%,8.61157880520314,-11.6208708292787,mass_increase,0.01
+3,massincrease_2pct,Mass +2%,8.63500072209972,-11.6669636997857,mass_increase,0.02
+4,massincrease_5pct,Mass +5%,8.70354685679255,-11.8028045377239,mass_increase,0.05
+5,massincrease_10pct,Mass +10%,8.81244945436834,-12.0215590033609,mass_increase,0.1
+6,massincrease_15pct,Mass +15%,8.91530223247694,-12.2315257696795,mass_increase,0.15
+7,massincrease_25pct,Mass +25%,9.10526636971142,-12.6280923941919,mass_increase,0.25
+8,massincrease_50pct,Mass +50%,9.50868569448943,-13.5089662651812,mass_increase,0.5
+9,massdecrease_1pct,Mass -1%,8.56383210643395,-11.5274137167353,mass_decrease,0.01
+10,massdecrease_2pct,Mass -2%,8.53949203789586,-11.4800308971071,mass_decrease,0.02
+11,massdecrease_5pct,Mass -5%,8.46450707102532,-11.3351467925858,mass_decrease,0.05
+12,massdecrease_10pct,Mass -10%,8.3324389485912,-11.0838986291787,mass_decrease,0.1
+13,massdecrease_15pct,Mass -15%,8.19037149047815,-10.819073165449,mass_decrease,0.15
+14,massdecrease_25pct,Mass -25%,7.86954631308986,-10.2407497875273,mass_decrease,0.25
+15,massdecrease_50pct,Mass -50%,6.70991091342114,-8.34446989277285,mass_decrease,0.5
+16,stiffnessincrease_1pct,Stiffness +1%,8.56407151558453,-11.5278806412831,stiffness_increase,0.01
+17,stiffnessincrease_2pct,Stiffness +2%,8.54045255938963,-11.4818974427237,stiffness_increase,0.02
+18,stiffnessincrease_5pct,Stiffness +5%,8.47056947642024,-11.3467997329255,stiffness_increase,0.05
+19,stiffnessincrease_10pct,Stiffness +10%,8.35715392067001,-11.1305406913464,stiffness_increase,0.1
+20,stiffnessincrease_15pct,Stiffness +15%,8.24724681281306,-10.9244281215839,stiffness_increase,0.15
+21,stiffnessincrease_25pct,Stiffness +25%,8.03672971959155,-10.5387974066596,stiffness_increase,0.25
+22,stiffnessincrease_50pct,Stiffness +50%,7.55371853494491,-9.69622061069559,stiffness_increase,0.5
+23,stiffnessdecrease_1pct,Stiffness -1%,8.61181686993879,-11.6213385022597,stiffness_decrease,0.01
+24,stiffnessdecrease_2pct,Stiffness -2%,8.63595048467386,-11.6688362327272,stiffness_decrease,0.02
+25,stiffnessdecrease_5pct,Stiffness -5%,8.70944075923688,-11.8145510129803,stiffness_decrease,0.05
+26,stiffnessdecrease_10pct,Stiffness -10%,8.83580500553377,-12.0689488159266,stiffness_decrease,0.1
+27,stiffnessdecrease_15pct,Stiffness -15%,8.96752174757744,-12.3393966627744,stiffness_decrease,0.15
+28,stiffnessdecrease_25pct,Stiffness -25%,9.24984099996313,-12.9376659915239,stiffness_decrease,0.25
+29,stiffnessdecrease_50pct,Stiffness -50%,10.1175272319965,-14.9395213987339,stiffness_decrease,0.5

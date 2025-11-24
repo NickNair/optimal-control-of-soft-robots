@@ -64,7 +64,7 @@ end
 Z_combined= Z_combined';
 % === Plot ===
 figure('Position', [100, 100, 1600, 1200]);
-
+subplot(1,100,[ 7:93])
 pcolor(m_vals, log10(inv_k_vals), Z_combined);
 
 set(gca, 'YDir', 'normal');
@@ -78,9 +78,9 @@ grid off;
 
 % === Define color map (8 unique combinations) ===
 map = [
-    1   1   0.4;   % 1: Open-loop stable (Yellow)
-    0.7 1   0.7;   % 2: Collocated PFL (Light green)
-    0.4 0.9 0.4;   % 3: Non-Collocated PFL (Medium green)
+    0.6 1   0.6;   % 1: Open-loop stable (Yellow)
+    0.4 0.9   0.4;   % 2: Collocated PFL (Light green)
+    0.2 0.8 0.2;   % 3: Non-Collocated PFL (Medium green)
     0.1 0.7 0.1    % 4: DDP only (Dark green)
     1   0.3 0.3;   % 0: Fail (Red)
 
@@ -88,13 +88,13 @@ map = [
 
 colormap(map);
 colorbar('Ticks', 1:5, 'TickLabels', {
-    'Open-Loop Stable', ...
+    "Open-Loop Stable", ...
     'PFL Collocated', ...
     'PFL Non-Collocated', ...
     'DDP',...
     'Fail'
 
-},'FontSize',10);
+},'FontSize',18);
 
 hold on;
 % Compute k_min and k22_min over mass sweep
@@ -140,13 +140,13 @@ text(2.5, -0.4, '$$k H + \frac{\partial G}{\partial q} \succ 0$$', ...
      'Interpreter', 'latex', 'Color', 'b', 'FontSize', 20)
 
 xlabel('Mass (kg)')
-ylabel('log_{10}(1/k)')
-set(gca,'FontSize',20);
-title('Control Feasibility Regions for the SIP Under Varying Mass and Stiffness')
+ylabel('log_{10}(1/k)','Interpreter','tex')
+set(gca,'FontSize',18);
+title('Control Feasibility Regions for the SIP ')
 legend([p1 p2], ...
     {'Minimum stiffness for open-loop instability', ...
     'Maximum stiffness for zero dynamics stability'}, ...
-    'Location', 'SouthWest', 'FontSize',10 ...
+    'Location', 'SouthWest', 'FontSize',20 ...
 )
 grid on;
 
@@ -169,11 +169,11 @@ for c = 1:length(controllers)
 
             % Construct filename
             if controller == "DDP"
-                filename = "DDP/sim_m_" + m + "_k_" + k + ".mat";
+                filename = "comparison_data/DDP/sim_m_" + m + "_k_" + k + ".mat";
             elseif controller == "NPFL"
-                filename = "NPFL/sim_npfl_m_" + m + "_k_" + k + ".mat";
+                filename = "comparison_data/NPFL/sim_npfl_m_" + m + "_k_" + k + ".mat";
             elseif controller == "PFL"
-                filename = "PFL/sim_pfl_m_" + m + "_k_" + k + ".mat";
+                filename = "comparison_data/PFL/sim_pfl_m_" + m + "_k_" + k + ".mat";
             end
 
             % Load file and compute metrics
