@@ -44,11 +44,14 @@ namespace crocoddyl
   {
     // Additional setup if needed
 
+    L_      = params.length;
     softrobot::gaussQuadrature<Scalar>(nc_, Xs_, Ws_, np_);
+    std::cout<<Xs_<<"\n";
     xi_star_joint_ = params.xi_star_joint.template cast<Scalar>();
     xi_star_soft_ = params.xi_star_soft.template cast<Scalar>();
     B_joint_ = params.B_joint.template cast<Scalar>();
     g_init_ = params.g_init.template cast<Scalar>();
+    
 
     double r_2 = radius_ * radius_;
     double r_4 = r_2 * r_2;
@@ -80,22 +83,40 @@ namespace crocoddyl
     K_(0,0) = params.joint_stiffness;
     D_ = Eigen::Matrix<Scalar, Eigen::Dynamic, Eigen::Dynamic>::Zero(ndof_, ndof_);
     D_(0,0) = params.joint_damping;
-    std::cout<<K_<<"\n";
-    ;
+
+    
+
+      
+   
     for (int i = 1; i < np_; ++i)
     {
       Scalar X = Xs_[i - 1];
-      Scalar h = Xs_[i] - Xs_[i - 1];
+      Scalar h = (Xs_[i] - Xs_[i - 1])*L_;
 
-      Scalar x1 = X + h * (Scalar(0.5) - std::sqrt(Scalar(3.0)) / Scalar(6.0));
-      Scalar x2 = X + h * (Scalar(0.5) + std::sqrt(Scalar(3.0)) / Scalar(6.0));
-      B_matrices_[i - 1] = params.compute_B_soft(x1);
-      B_matrices_[i + np_ - 1] = params.compute_B_soft(x2);
-      B_X = params.compute_B_soft(X);
-      K_.block(1, 1, ndof_ - 1, ndof_ - 1) = K_.block(1, 1, ndof_ - 1, ndof_ - 1) + Ws_[i - 1] * B_X.transpose() * Sigma * B_X;
-      D_.block(1, 1, ndof_ - 1, ndof_ - 1) = D_.block(1, 1, ndof_ - 1, ndof_ - 1) + Ws_[i - 1] * B_X.transpose() * Upsilon * B_X;
+      Scalar x1 = (X + (h/L_) * (Scalar(0.5) - std::sqrt(Scalar(3.0)) / Scalar(6.0)));
+      Scalar x2 = (X + (h/L_) * (Scalar(0.5) + std::sqrt(Scalar(3.0)) / Scalar(6.0)));
+
+      Eigen::Matrix<Scalar, 6, 1> Bdof_;
+      Eigen::Matrix<Scalar  , 6, 1> Bodr_;
+      Bdof_ << 0, 1, 0, 0, 0, 0;  // Enable first 3 modes
+      Bodr_ << 0, 2, 0, 0, 0, 0;  // Polynomial orders
+      // softrobot::B_LegendrePolynomial(x1, Bdof_, Bodr_);
+
+      // B_matrices_[i - 1] =   (1/L_) * params.compute_B_soft(x1);
+      // B_matrices_[i + np_ - 1] =  (1/L_) *  params.compute_B_soft(x2);
+      // B_X =  (1/L_) * params.compute_B_soft(X);
+
+      B_matrices_[i - 1] =   (1/L_) * softrobot::B_LegendrePolynomial(x1, Bdof_, Bodr_); 
+      B_matrices_[i + np_ - 1] =   (1/L_) *  softrobot::B_LegendrePolynomial(x2, Bdof_, Bodr_);
+      B_X =  (1/L_) * softrobot::B_LegendrePolynomial(X, Bdof_, Bodr_);
+
+      K_.block(1, 1, ndof_ - 1, ndof_ - 1) = K_.block(1, 1, ndof_ - 1, ndof_ - 1) + Ws_[i - 1] * B_X.transpose() * Sigma * B_X ;
+      D_.block(1, 1, ndof_ - 1, ndof_ - 1) = D_.block(1, 1, ndof_ - 1, ndof_ - 1) + Ws_[i - 1] * B_X.transpose() * Upsilon * B_X ;
+
+      
     }
   }
+
 
   template <typename Scalar>
   void ActionModelRSoftLinkTpl<Scalar>::calc(
@@ -120,11 +141,13 @@ namespace crocoddyl
     Eigen::Matrix<Scalar, Eigen::Dynamic, 1> G = Eigen::Matrix<Scalar, Eigen::Dynamic, 1>::Zero(ndof_);
 
     Eigen::Matrix<Scalar, 6, Eigen::Dynamic> J = Eigen::Matrix<Scalar, 6, Eigen::Dynamic>::Zero(6, ndof_);
+    Eigen::Matrix<Scalar, 6, Eigen::Dynamic> J_dist = Eigen::Matrix<Scalar, 6, Eigen::Dynamic>::Zero(6, ndof_);
+
     Eigen::Matrix<Scalar, 6, Eigen::Dynamic> Jf = Eigen::Matrix<Scalar, 6, Eigen::Dynamic>::Zero(6, ndof_);
     Eigen::Matrix<Scalar, 6, Eigen::Dynamic> Jd = Eigen::Matrix<Scalar, 6, Eigen::Dynamic>::Zero(6, ndof_);
     Eigen::Matrix<Scalar, 6, 1> eta = Eigen::Matrix<Scalar, 6, 1>::Zero();
 
-    Eigen::Matrix<Scalar, 4, 4> g, g_h, gf;
+    Eigen::Matrix<Scalar, 4, 4> g, g_h, gf, g_dist;
     Eigen::Matrix<Scalar, 6, 6> Tg;
     Eigen::Matrix<Scalar, 6, 6> Tgd;
     Eigen::Matrix<Scalar, 6, 1> xi1, xi2, xi1d, xi2d, xi1_dot, xi2_dot;
@@ -153,7 +176,7 @@ namespace crocoddyl
     for (int i = 1; i < np_; ++i)
     {
 
-      Scalar h = Xs_[i] - Xs_[i - 1];
+      Scalar h = (Xs_[i] - Xs_[i - 1])*L_;
       Scalar X = Xs_[i - 1];
       // std::cout<<X<<"\n";
       // Magnus expansion
@@ -194,6 +217,12 @@ namespace crocoddyl
 
       eta = softrobot::Adj(softrobot::ginv(g_h)) * (eta + Tg * omegad);
 
+      if (disturb_gp_ >= 0 && disturb_gp_ < np_ && i == disturb_gp_)
+      {
+        J_dist = J;
+        g_dist = g;
+      }
+
       // // Dynamics
 
       M += Ws_[i] * J.transpose() * M_bar_ * J;
@@ -204,6 +233,20 @@ namespace crocoddyl
     Eigen::Matrix<Scalar, 6, 1> wrench = Eigen::Matrix<Scalar, 6, 1>::Zero();
     wrench(1) = u[0];
     Eigen::Matrix<Scalar, Eigen::Dynamic, 1> F = Jf.transpose() * softrobot::coAdj(softrobot::ginv(gf)) * wrench;
+
+
+    Eigen::Matrix<Scalar, 6, 1> dist_wrench = Eigen::Matrix<Scalar, 6, 1>::Zero();
+   
+    // -------- external disturbance wrench (Gauss-point) --------
+    if (disturb_scale_ != Scalar(0) && disturb_gp_ >= 0 && disturb_gp_ < np_)
+    {
+      // Map the 6D wrench at the chosen GP to generalized forces
+      // NOTE: if disturb_wrench_ is expressed in the local GP frame, Ad_{g_dist}^{-T} handles frame change.
+      // If your wrench is already in the same frame as J_dist, you can drop the coAdj(...).
+      g_dist.template block<3, 1>(0, 3).setZero();
+      Eigen::Matrix<Scalar, 6, 1> w_ext = disturb_scale_ * disturb_wrench_;
+      F.noalias() += J_dist.transpose() * softrobot::coAdj(softrobot::ginv(g_dist)) * w_ext;
+    }
     // Compute q_ddot using inverse or pseudoinverse of M_
     VectorXs rhs = -C * q_dot - K_ * q - D_ * q_dot + G + F;
     VectorXs q_ddot(ndof_);
@@ -260,7 +303,7 @@ namespace crocoddyl
     VectorXs r(2 * ndof_ + nu);
     for (std::size_t i = 0; i < 2 * ndof_; ++i)
     {
-      r[i] = cost_weights_[i] * (x[i]);
+      r[i] = cost_weights_[i] * (x[i] - x_goal_[i]);
     };
 
     for (std::size_t i = 0; i < nu; ++i)
@@ -424,7 +467,7 @@ namespace crocoddyl
 
     for (int i = 1; i < np_; ++i)
     {
-      Scalar h = Xs_[i] - Xs_[i - 1];
+      Scalar h = (Xs_[i] - Xs_[i - 1])*L_;
       Scalar X = Xs_[i - 1];
       // std::cout<<X<<"\n";
       // Magnus expansion
@@ -579,7 +622,7 @@ namespace crocoddyl
 
     for (int i = np_ - 2; i >= 0; --i) {
 
-    Scalar h = Xs_[i + 1] - Xs_[i];
+    Scalar h = (Xs_[i + 1] - Xs_[i])*L_;
     Scalar X = Xs_[i];
 
     // Range blocks
@@ -813,7 +856,7 @@ fu_cont.tail(ndof_) = M.ldlt().solve(B);
     // Gradients
     for (std::size_t i = 0; i < 2 * ndof_; ++i)
     {
-      data->Lx[i] = cost_weights_[i] * cost_weights_[i] * x[i];
+      data->Lx[i] = cost_weights_[i] * cost_weights_[i] * (x[i] - x_goal_[i] );
     }
     for (std::size_t i = 0; i < nu_; ++i)
     {
