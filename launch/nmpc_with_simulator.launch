@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- NMPC Controller Service (Start first to be ready for simulator) -->
+  <node name="nmpc_controller" pkg="soft_crocoddyl_ros" type="nmpc_controller_node" output="screen">
+    <!-- Robot parameters -->
+    <param name="ndof" value="4" />
+    <param name="dt_control" value="0.01" />         <!-- Timestep for dynamics model -->
+    <param name="horizon_time" value="1.0" />        <!-- 1.0 second horizon -->
+    <param name="max_solver_iters" value="1" />      <!-- Fast solve -->
+  </node>
+
+  <!-- RSoftLink Simulator Node (Service Client) -->
+  <node name="rsoft_link_simulator" pkg="soft_crocoddyl_ros" type="rsoft_link_simulator_node" output="screen">
+    <!-- Simulation parameters -->
+    <param name="ndof" value="4" />
+    <param name="simulation_rate" value="100.0" />   <!-- 100 Hz simulation -->
+    <param name="add_noise" value="false" />
+    <param name="noise_std" value="0.01" />
+    <param name="reset_on_startup" value="true" />
+  </node>
+
+  <!-- Optional: Plot joint states -->
+  <!-- Uncomment to visualize joint trajectories -->
+  <!--
+  <node name="rqt_plot" pkg="rqt_plot" type="rqt_plot" 
+        args="/joint_states/position[0]:position[1]:position[2]:position[3] /joint_states/velocity[0]:velocity[1]:velocity[2]:velocity[3]" />
+  -->
+
+  <!-- Optional: Monitor control commands -->
+  <!-- Uncomment to visualize control inputs -->
+  <!--
+  <node name="rqt_plot_control" pkg="rqt_plot" type="rqt_plot" 
+        args="/nmpc_control_command/data[0]" />
+  -->
+
+</launch>

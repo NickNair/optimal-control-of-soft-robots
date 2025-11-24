@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- NMPC Controller Node -->
+  <node name="nmpc_controller" pkg="soft_crocoddyl_ros" type="nmpc_controller_node" output="screen">
+    <!-- Robot parameters -->
+    <param name="ndof" value="4" />
+    <param name="dt_control" value="0.01" />
+    <param name="horizon_time" value="1.0" />
+    <param name="max_solver_iters" value="1" />
+    
+    <!-- Remap topics if needed -->
+    <remap from="/joint_states" to="/joint_states" />
+    <remap from="/nmpc_control_command" to="/nmpc_control_command" />
+  </node>
+
+  <!-- Test joint state publisher with random states -->
+  <!-- Uncomment if you want to test with random joint states -->
+  <!--
+  <node name="test_joint_states" pkg="soft_crocoddyl_ros" type="test_joint_states.py" output="screen">
+    <param name="ndof" value="4" />
+    <param name="rate" value="100" />
+    <param name="random_mode" value="true" />
+    <rosparam param="q_limits">[-3.14, 3.14]</rosparam>
+    <rosparam param="qdot_limits">[-2.0, 2.0]</rosparam>
+    <param name="noise_scale" value="0.2" />
+  </node>
+  -->
+
+  <!-- Optional: RViz for visualization -->
+  <!--
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find soft_crocoddyl_ros)/config/nmpc_control.rviz" />
+  -->
+
+</launch>
