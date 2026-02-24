@@ -1,0 +1,265 @@
+%% Clean Start
+clear; clc; close all;
+utils_dir = fullfile(fileparts(mfilename('fullpath')),'..','utils');
+if ~exist(utils_dir,'dir')
+    utils_dir = fullfile(fileparts(mfilename('fullpath')),'..','..','utils');
+end
+addpath(utils_dir);
+add_repo_paths;
+
+
+
+%% === SIP Model Setup ===
+
+% Model configuration
+prop.analytical = 1;           % Use analytical derivatives
+
+% Model properties
+prop.L = 1;                    % Length
+
+prop.k = 1; % prop.E * Jy 
+
+prop.m = 1 ; % prop.E * Jy 
+
+
+prop.B = @(X) [0 0; 1 X; zeros(4, 2)]; % Curvature basis function
+prop.ndof = 2;                 % Degrees of freedom
+prop.np = 10;                  % Number of discretization points
+prop.h = 0.01;                 % Spatial step
+prop.xi_star = [0;0;0;1;0;0];  % Desired strain
+
+% Initial transformation matrix
+prop.g_X_init = eye(4);
+prop.g_X_init(:,1) = [0; 0; 1; 0];
+prop.g_X_init(:,3) = [-1; 0; 0; 0];
+
+% Material properties
+prop.E = 1e6;                  % Young's modulus
+prop.damping_coef = 1e4 ;  % material damping coefﬁcient of 10^4 Pa.s
+
+% Geometry and mass/inertia
+prop.r = 0.05;
+Jy = (pi/4)*prop.r^4;
+Jz = Jy; Jx = Jy + Jz;
+A = pi*prop.r^2;
+
+prop.mass_density = prop.m / (pi * prop.r^2 * prop.L) ;
+prop.M_bar = prop.mass_density * diag([Jx, Jy, Jz, A, A, A]);
+
+% prop.Sigma = diag([prop.G*Jx, prop.E*Jy, prop.E*Jz, A*prop.E, A*prop.G, A*prop.G]);
+% prop.Upsilon = 1e4 * diag([Jx, 3*Jy, 3*Jz, 3*A, A, A]);
+
+% System matrices
+% prop.K = computeK(prop);
+% prop.D = computeD(prop);
+
+prop.K = prop.k * [ prop.L     prop.L^2/2;
+                    prop.L^2/2 prop.L^3/3 ];
+prop.D = 3 * prop.damping_coef * Jy * [ prop.L     prop.L^2/2;
+                                        prop.L^2/2 prop.L^3/3 ];
+% prop.D = 
+prop.G_bar = [0; 0; 0; 0; 0; -9.81];  % Gravity vector
+
+%% === Equilibrium Calculation & Visualization ===
+
+q_eq_0 = [8; -6];  % Initial guess
+q_eq = fsolve(@(q) equilibrium_nonzero_tau(q, 0, prop), q_eq_0);  % Solve equilibrium
+
+
+H    = [1 1/2 ; 1/2 1/3];
+Hinv  = [4 -6; -6 12];
+
+[points,~,~,~,~] = FK(q_eq , prop);  % Forward kinematics
+
+% Plot configuration
+plot(points(1, :), points(3, :), 'LineWidth', 4);
+axis equal; grid on;
+xlim([-1 1]); ylim([-1 1]);
+prop.qeq = q_eq;
+
+%% === DDP Setup ===
+
+prop.dt = 0.01;
+ddp.Nx = prop.ndof * 2;
+ddp.Nu = 1;
+ddp.N = round(3 / prop.dt);
+Nx = ddp.Nx; Nu = ddp.Nu; N = ddp.N;
+
+% Initial states
+ddp.xinit = [prop.qeq; zeros(prop.ndof,1)];
+ddp.x0 = ddp.xinit;
+ddp.x_goal = zeros(N+1, Nx);
+
+
+cost = QuadraticCost( ...
+    0.1 * blkdiag(1, 1, 1, 1), ...
+    1e2, ...
+    1e5 * blkdiag(15, 5, 1, 1), ...
+    ddp.x_goal, ...
+    zeros(N, Nu), ...
+    0);
+
+% Cost Function
+% cost = QuadraticCost( ...
+%     0.1 * blkdiag(0.01, 0.01, 1, 1), ...
+%     1, ...
+%     1e5 * blkdiag(15, 5, 1, 1), ...
+%     ddp.x_goal, ...
+%     zeros(N, Nu), ...
+%     100);
+% 
+% cost = QuadraticCost( ...
+%     0.0001 * blkdiag(5, 5, 10000, 10000), ...
+%     1, ...
+%     1e4 * blkdiag(20, 10, 1, 1), ...
+%     ddp.x_goal, ...
+%     zeros(N, Nu), ...
+%     0);
+% 
+% Hx = [ H zeros(2,2); zeros(2,2) H ] ;
+
+% cost = QuadraticCost( ...
+%     1e-4 * Hx' * blkdiag(1, 1, 1, 1) * Hx, ...
+%     1, ...
+%     1e4 * Hx' * blkdiag(2,2, 1, 1) * Hx, ...
+%     ddp.x_goal, ...
+%     zeros(N, Nu), ...
+%     10);
+
+% 1e5 
+% cost = QuadraticCost( ...
+%     0.0001 * Hx' *  blkdiag(5, 5, 10000, 10000) * Hx, ...
+%     1, ...
+%     1e4 * Hx' *blkdiag(20, 10, 1, 1) * Hx, ...
+%     ddp.x_goal, ...
+%     zeros(N, Nu), ...
+%     1);
+% 
+% 1e4
+% cost = QuadraticCost( ...
+%     0.0001 * Hx' *  blkdiag(5, 5, 10000, 10000) * Hx, ...
+%     1e3, ...
+%     1e6 * Hx' *blkdiag(20, 10, 1, 1) * Hx, ...
+%     ddp.x_goal, ...
+%     zeros(N, Nu), ...
+%     1);
+
+% cost = QuadraticCost( ...
+%     0.1 * Hx' *  blkdiag(5, 5, 5, 5) * Hx, ...
+%     1e3, ...
+%     1e6 * Hx' *blkdiag(20, 10, 1, 1) * Hx, ...
+%     ddp.x_goal, ...
+%     zeros(N, Nu), ...
+%     100);
+
+% DDP options
+ddp.tolerence = 1e-5;
+ddp.max_iters = 1000;
+ddp.alpha = 0.5;
+ddp.mu = 1e-6;
+ddp.alphas = 10.^linspace(0, -3, 11);
+ddp.zMin = 0;
+ddp.U0 = zeros(N, Nu);
+% load("U_prev.mat");
+% ddp.U0(1:200,Nu) = U;
+% ddp.U0 = U;
+
+% load("U_init.mat");
+% ddp.U0 = U;
+
+fd = @(x, u) x + prop.dt * dynamicsSIP(x, u, prop);
+derivatives = @(x, u) compute_derivatives(x, u, prop);
+
+ddp.umax = 5;
+ddp.umin = -5;
+ddp.mu_merit = 10;       % initial merit weight
+ddp.mu0 = 10;            % merit base increment
+ddp.kappa_d = 1e-3;      % defect norm threshold for updating mu
+% Solve DDP
+ddp.use_ddp = 0;
+ddp.dt = prop.dt;
+dt = prop.dt;
+fd = @(x, u) dynamicsSIP(x, u, prop);
+derivatives = @(x, u) compute_derivatives(x, u, prop);
+
+f_implicit = @(x, u, x_next) x_next - x - prop.dt * fd(x, u);
+deriv_implicit = @(x, u, x_next) implicit_derivatives(x, u, x_next, derivatives, prop.dt);
+
+[X, U, ddp] = IDDPsolver(f_implicit, deriv_implicit, cost, ddp);
+
+%% === Closed-Loop Simulation ===
+
+clc; close all;
+X_sim = zeros(N+1, Nx);
+U_sim = zeros(N, Nu);
+X_sim(1,:) = X(1,:);
+
+for i = 1:N
+    err = X_sim(i,:)' - X(i,:)';
+    U_sim(i) = U(i)  - ddp.K{i} * err - ddp.l{i};
+    X_sim(i+1,:) = (fd(X_sim(i,:)', U_sim(i)))';
+end
+
+% Plot Control & States
+k = prop.dt*(1:N);
+
+figure;
+subplot(1,2,2);
+stairs(k, U_sim, 'LineWidth', 4); hold on;
+stairs(k, U, 'k--', 'LineWidth', 2);
+xlabel('$t \ (s)$','Interpreter','latex');
+ylabel('$u(t)$','Interpreter','latex');
+title('Control Input Over Time');
+legend({'$u$', '$u_{ref}$'}, 'Interpreter','latex');
+grid on; set(gca,'FontSize',25);
+
+subplot(1,2,1);
+stairs(k, X_sim(1:end-1,1), 'b', 'LineWidth', 4); hold on;
+stairs(k, X(1:end-1,1), 'k--', 'LineWidth', 2);
+stairs(k, X_sim(1:end-1,2), 'g', 'LineWidth', 4);
+stairs(k, X(1:end-1,2), 'k--', 'LineWidth', 2);
+xlabel('$t \ (s)$','Interpreter','latex');
+ylabel('$q_0(t),q_1(t)$','Interpreter','latex');
+title('State Evolution');
+legend({'$q_1$', '$q_{ref,1}$', '$q_2$', '$q_{ref,2}$'}, 'Interpreter','latex');
+grid on; set(gca,'FontSize',25);
+
+% Cost plot
+figure;
+plot(ddp.total_costs, 'b', 'LineWidth', 2);
+xlabel('Iteration (k)');
+ylabel('Total Cost');
+grid on;
+
+%% 
+% Robot visualization
+prop.title = "SIP iLQR E=" + prop.E + "Pa";
+prop.video_filename = "iLQR_" + prop.E + "Pa";
+plot_robot(X_sim, prop);
+
+%% === Helper Function: Derivatives ===
+
+function [Fx, Fu, Fy] = implicit_derivatives(x, u, x_next, derivatives, dt)
+    [fx, fu] = derivatives(x, u);
+    Nx = length(x);
+    Fx = -eye(Nx) - dt * fx;
+    Fu = -dt * fu;
+    Fy = eye(Nx);
+end
+
+function [fx, fu] = compute_derivatives(x, u, prop)
+    dt = prop.dt; ndof = prop.ndof;
+    q = x(1:ndof); qd = x(ndof+1:end);
+
+    if prop.analytical == 0
+        [dFD_dq, dFD_dqd] = dynamicsGradientSIPNum(x, u, prop);
+        dFD_du = dFD_du_SIP(x, u, prop);
+    else
+        xd = dynamicsSIP(x, u, prop);
+        qdd = xd(ndof+1:end);
+        [dFD_dq, dFD_dqd, dFD_du] = dynamicsGradientSIP(q, qd, qdd, u, prop);
+    end
+
+    fx = eye(ndof*2) + dt * [zeros(ndof), eye(ndof); dFD_dq, dFD_dqd];
+    fu = [zeros(ndof,1); dt * dFD_du];
+end
