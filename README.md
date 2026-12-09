@@ -108,5 +108,5 @@ ctest --test-dir build --output-on-failure         # Lie-group maths, quadrature
 }
 ```
 
-Supported by NWO (VENI ROSES 20297, Project EMERGE) and the ERC (RIPLEY, 101165078). Built on
+Built on
 [Crocoddyl](https://github.com/loco-3d/crocoddyl); GVS modelling follows [SoRoSim](https://github.com/SoROSim/SoRoSim).
