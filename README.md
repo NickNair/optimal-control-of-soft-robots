@@ -2,6 +2,7 @@
 
 [![paper](https://img.shields.io/badge/arXiv-2610.17295-b31b1b)](https://arxiv.org/abs/2610.17295)
 [![thesis](https://img.shields.io/badge/MSc_thesis-TU_Delft-00a6d6)](https://repository.tudelft.nl/record/uuid:cc50c41d-1f8d-4328-adda-f1b2e3117635)
+[![license](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
 [![tests](https://github.com/NickNair/optimal-control-of-soft-robots/actions/workflows/tests.yml/badge.svg)](.github/workflows/tests.yml)
 
 Real-time **NMPC with Differential Dynamic Programming** for underactuated soft robots. It uses a
@@ -121,3 +122,4 @@ ctest --test-dir build --output-on-failure         # Lie-group maths, quadrature
 
 Built on
 [Crocoddyl](https://github.com/loco-3d/crocoddyl); GVS modelling follows [SoRoSim](https://github.com/SoROSim/SoRoSim).
+Released under the [BSD 3-Clause License](LICENSE).

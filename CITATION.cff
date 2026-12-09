@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+license: BSD-3-Clause
 message: "If you use this code, please cite the paper below."
 title: "Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria: A Model-Based Optimal Control Approach"
 authors:
