@@ -20,6 +20,7 @@ SCRIPTS = [
     "plots/plot_solver_comparison.py",
     "plots/plot_ndof_computation_time.py",
     "plots/plot_analytical_vs_numerical.py",
+    "plots/animate_sip_swingup.py",
     "experiments/control_feasibility_regions.py",
     "experiments/grid_ddp_success.py",
     "experiments/grid_pfl_success.py",
@@ -36,7 +37,7 @@ def results_dir(tmp_path, monkeypatch):
 @pytest.mark.parametrize("script", SCRIPTS)
 def test_script_produces_figures(script, results_dir):
     runpy.run_path(str(PYTHON_DIR / script), run_name="__main__")
-    assert list(results_dir.rglob("*.png")), f"{script} wrote no figures"
+    assert list(results_dir.rglob("*.png")) + list(results_dir.rglob("*.gif")), f"{script} wrote no figures"
 
 
 def test_inverted_pendulum_plot(tmp_path, results_dir):

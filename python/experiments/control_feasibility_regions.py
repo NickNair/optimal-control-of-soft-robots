@@ -146,7 +146,7 @@ def main() -> None:
     )
 
     ax.set_xlabel("Mass (kg)")
-    ax.set_ylabel("log10(1/k)")
+    ax.set_ylabel(r"Compliance $1/k$ (log scale)")
     ax.set_title("Control Feasibility Regions for the SIP", pad=14, fontweight="bold")
 
     def format_inv_k(val: float) -> str:

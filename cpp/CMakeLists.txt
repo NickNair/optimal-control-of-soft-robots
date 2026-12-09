@@ -63,6 +63,7 @@ if(crocoddyl_FOUND)
     softrobot_program(soft_link         examples/soft_link_fddp.cpp)
     softrobot_program(r_soft_link       examples/r_soft_link_fddp.cpp NEEDS_MIM)
     softrobot_program(cdm_fddp          examples/cdm_fddp.cpp)
+    softrobot_program(sip_nmpc_minimal  examples/sip_nmpc_minimal.cpp)
   endif()
 
   if(SOFTROBOT_BUILD_EXPERIMENTS)

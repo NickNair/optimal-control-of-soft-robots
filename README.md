@@ -1,106 +1,101 @@
 # Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria
 
-Code, data and figures for
+[![paper](https://img.shields.io/badge/arXiv-2610.17295-b31b1b)](https://arxiv.org/abs/2610.17295)
+[![thesis](https://img.shields.io/badge/MSc_thesis-TU_Delft-00a6d6)](https://repository.tudelft.nl/record/uuid:cc50c41d-1f8d-4328-adda-f1b2e3117635)
+[![tests](https://github.com/NickNair/optimal-control-of-soft-robots/actions/workflows/tests.yml/badge.svg)](.github/workflows/tests.yml)
 
-> **Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria: A Model-Based Optimal Control Approach**
-> Nikhil Nair, Daniele Caradonna, Anup Teejo Mathew, Federico Renda, Cosimo Della Santina, Daniel Feliu-Talegon
-> arXiv:2610.17295, 2026. [[paper]](https://arxiv.org/abs/2610.17295) · [[MSc thesis]](https://repository.tudelft.nl/record/uuid:cc50c41d-1f8d-4328-adda-f1b2e3117635)
-
-We stabilize underactuated, low-stiffness soft robots (where gravity dominates elasticity)
-around unstable equilibria. The method is a nonlinear MPC built on Differential Dynamic
-Programming (DDP). It uses a reduced-order Geometric Variable Strain (GVS) model with
-analytical derivatives and runs in real time (50–150 Hz). It succeeds in mass–stiffness
-regimes where collocated and non-collocated partial feedback linearization (PFL) fail. We
-validate it on a Franka Emika Panda swinging up a deformable cable.
+Real-time **NMPC with Differential Dynamic Programming** for underactuated soft robots. It uses a
+Geometric Variable Strain (GVS) model with **analytical derivatives** and runs at 50–150 Hz. It
+stabilizes soft robots in low-stiffness regimes where collocated and non-collocated PFL fail.
 
 <p align="center">
-  <img src="results/python_plots/control_feasibility_regions.png" width="48%" alt="Control feasibility regions">
-  <img src="results/python_plots/nominal_states_control.png" width="48%" alt="Nominal SIP swing-up">
+  <img src="results/animations/sip_swingup.gif" width="62%" alt="Soft inverted pendulum swing-up with NMPC/DDP">
+  <img src="results/python_plots/control_feasibility_regions.png" width="36%" alt="Feasibility regions over mass and stiffness">
 </p>
+<p align="center"><sub>Left: swing-up of the soft inverted pendulum (SIP) to its unstable upright equilibrium.
+Right: where each controller stabilizes the SIP across mass and stiffness; NMPC/DDP (dark green) reaches the lowest stiffnesses.</sub></p>
 
-## Repository layout
+## Repository
 
-| Folder | What it holds |
-|---|---|
-| [`matlab/`](matlab) | Prototype: GVS models (SIP, R-SIP, Soft Furuta, …), DDP/iLQR/PFL controllers, simulation and analysis scripts |
-| [`cpp/`](cpp) | Real-time C++ implementation: Crocoddyl action models with analytical derivatives, NMPC examples, paper experiments, unit tests |
-| [`ros/soft_crocoddyl_ros/`](ros/soft_crocoddyl_ros) | ROS 1 package used for the Franka + cable hardware experiment (NMPC service node, simulator, Franka bridge) |
-| [`python/`](python) | Plotting and analysis of the paper figures, a Python port of the SIP gravity model, test suite |
-| [`data/`](data) | Simulation output (CSV / MAT) used by the figures, plus motion-capture data from the experiment |
-| [`results/`](results) | Generated figures, run summaries (`results/notes/`), simulation videos |
-| [`docs/`](docs) | Figures for the thesis and slides |
-
-This repository merges three earlier repositories, and their full git history is kept:
-`optimal-control-of-soft-robots` (MATLAB + figures), `soft-crocoddyl` (now `cpp/`) and
-`soft_crocoddyl_ros` (now `ros/soft_crocoddyl_ros/`).
-
-## Paper ↔ code
-
-| Paper | Generate data | Plot |
-|---|---|---|
-| Sec. IV-A, Fig. 1a: SIP swing-up | `cpp` → `nominal_simulation` · `matlab/scripts/DDP_SIP.m` | `python/plots/plot_nominal_results.py` |
-| Fig. 1b–c: disturbance rejection | `cpp` → `disturbance_rejection` | `python/plots/plot_disturbance_results.py` |
-| Fig. 2: analytical vs numerical derivatives | `cpp` → `analytical_vs_numerical` | `python/plots/plot_analytical_vs_numerical.py` |
-| Sec. IV-B, Fig. 3: feasibility over (m, k) | `matlab/experiments/grid_DDP_success.m`, `grid_PFL_success.m` | `python/experiments/control_feasibility_regions.py` (also `grid_ddp_success.py`, `grid_pfl_success.py`) |
-| Sec. IV-C, Fig. 4: R-SIP and Soft Furuta | `matlab/scripts/DDP_RSIP.m`, `DDP_SoftFuruta.m` | MATLAB figures |
-| Sec. IV-C: solve time vs number of DoF | `cpp` → `ndof_computation_time` | `python/plots/plot_ndof_computation_time.py` |
-| Sec. V, Figs. 5–6: Franka + cable | `ros/soft_crocoddyl_ros` · system ID: `matlab/experiments/identify_params.m` | — |
-| Extra (thesis): model mismatch, solver comparison | `cpp` → `model_robustness`, `solver_comparison` | `plot_robustness_results.py`, `plot_solver_comparison.py` |
-
-Each step reads from and writes to `data/`, so you can re-plot every figure from the committed
-data without rebuilding anything.
+```
+cpp/          C++ / Crocoddyl: action models, NMPC examples, paper experiments, tests
+ros/          ROS 1 package for the Franka + cable hardware experiment
+matlab/       prototype: GVS models (SIP, R-SIP, Soft Furuta, …), DDP/iLQR/PFL controllers
+python/       figures, feasibility analysis, Python port of the SIP model, tests
+data/         simulation output used by every figure (CSV / MAT)
+results/      generated figures, animations and run summaries
+```
 
 ## Quick start
 
-### Python: figures and tests
+**Python: figures from the committed data**
 
 ```bash
-python3 -m pip install -r python/requirements.txt
-python3 python/plots/plot_nominal_results.py           # → results/python_plots/
-python3 python/experiments/control_feasibility_regions.py
-python3 -m pytest                                      # run from the repo root
+pip install -r python/requirements.txt
+python3 python/plots/plot_nominal_results.py        # → results/python_plots/
+python3 python/plots/animate_sip_swingup.py         # → results/animations/sip_swingup.gif
 ```
 
-### C++: Crocoddyl NMPC
-
-Requirements: CMake ≥ 3.14, a C++17 compiler, Eigen 3,
-[Crocoddyl](https://github.com/loco-3d/crocoddyl) 3.x (`pip install crocoddyl` works too), and (optionally)
-[mim_solvers](https://github.com/machines-in-motion/mim_solvers) for the SQP/CSQP comparisons.
+**C++: NMPC with Crocoddyl 3** (`pip install crocoddyl` works too; see [`cpp/`](cpp))
 
 ```bash
-cmake -S cpp -B build
-cmake --build build -j
-ctest --test-dir build --output-on-failure   # unit tests (need only Eigen)
-./build/nominal_simulation                   # writes CSVs into data/
+cmake -S cpp -B build && cmake --build build -j
+./build/sip_nmpc_minimal        # swing-up example below
+./build/nominal_simulation      # paper experiment → data/nominal_results.csv
 ```
 
-Without Crocoddyl, CMake still builds and runs the Eigen-only unit tests. See [`cpp/README.md`](cpp/README.md).
-
-### MATLAB: prototype
-
-Every script sets its own path. Open one in `matlab/scripts/` and run it:
+**MATLAB: prototype.** Each script loads its own model:
 
 ```matlab
-run matlab/scripts/DDP_SIP.m
+run matlab/scripts/DDP_SIP.m           % also DDP_RSIP.m, DDP_SoftFuruta.m, collocated_PFL_SIP.m
 ```
 
-Scripts call `add_repo_paths('<model>')`, which puts the shared folders and **one** model on
-the path (`SIP`, `RSIP`, `CDM`, `ClosedSIP`, `SoftFuruta`, `SoftRigid`). The model folders
-reuse function names (`FK`, `computeK`, …), so only one model may be on the path at a time.
+**ROS: hardware.** `roslaunch soft_crocoddyl_ros nmpc_with_simulator.launch` (see [`ros/`](ros/soft_crocoddyl_ros)).
 
-### ROS: hardware experiment
+## Example: SIP swing-up in C++
 
-See [`ros/soft_crocoddyl_ros/README.md`](ros/soft_crocoddyl_ros/README.md).
+From [`cpp/examples/sip_nmpc_minimal.cpp`](cpp/examples/sip_nmpc_minimal.cpp) (trimmed):
+
+```cpp
+SoftLinkParams<double> p;                       // 1 m rod, r = 3 cm, E = 1 MPa
+p.ndof = 2;  p.dt = 0.01;
+p.compute_B = [](double s) {                    // affine curvature k(s) = q1 + q2·s
+  Eigen::Matrix<double, 6, Eigen::Dynamic> B = Eigen::Matrix<double, 6, Eigen::Dynamic>::Zero(6, 2);
+  B(1, 0) = 1;  B(1, 1) = s;  return B;
+};
+
+auto running  = std::make_shared<ActionModelSoftLinkTpl<double>>(p);   // analytical derivatives
+auto terminal = std::make_shared<ActionModelSoftLinkTpl<double>>(p);
+auto problem  = std::make_shared<ShootingProblem>(x, std::vector<std::shared_ptr<ActionModelAbstract>>(100, running), terminal);
+SolverFDDP solver(problem);
+
+for (int k = 0; k <= 300; ++k) {                // receding horizon
+  problem->set_x0(x);
+  solver.solve(solver.get_xs(), solver.get_us(), 1);    // 1 warm-started DDP iteration
+  plant->calc(plant_data, x, solver.get_us()[0]);       // apply first control
+  x = plant_data->xnext;
+}
+```
+
+## Paper ↔ code
+
+| Result | Generate | Plot |
+|---|---|---|
+| Fig. 1: swing-up, disturbance rejection | `nominal_simulation`, `disturbance_rejection` | `plot_nominal_results.py`, `plot_disturbance_results.py` |
+| Fig. 2: analytical vs numerical derivatives (4.4× faster) | `analytical_vs_numerical` | `plot_analytical_vs_numerical.py` |
+| Fig. 3: feasibility over (m, k) | `matlab/experiments/grid_DDP_success.m`, `grid_PFL_success.m` | `control_feasibility_regions.py` |
+| Fig. 4: R-SIP, Soft Furuta | `matlab/scripts/DDP_RSIP.m`, `DDP_SoftFuruta.m` | MATLAB |
+| Solve time vs DoF (7–28 ms) | `ndof_computation_time` | `plot_ndof_computation_time.py` |
+| Figs. 5–6: Franka + cable | `ros/soft_crocoddyl_ros` | — |
+
+C++ programs are in `cpp/experiments/` and write to `data/`. Plot scripts are in `python/plots/` and `python/experiments/`.
 
 ## Tests
 
-| Suite | Command | What it checks |
-|---|---|---|
-| C++ | `ctest --test-dir build` | Eigen only: SE(3)/se(3) operator identities, exp and tangent maps against the matrix exponential and finite differences, Gauss quadrature, Legendre basis, Magnus step. With Crocoddyl: analytical action-model derivatives (SIP, R-SIP) against finite differences |
-| Python | `python3 -m pytest` | Same Lie-group identities for the Python port; SIP gravity stiffness `dG/dq` against its closed form and a finite-difference Hessian of the potential; every plotting script runs on the committed data |
-| MATLAB | `matlab/scripts/validateSIP_model.m`, `validateRSIP_model.m`, `compare_dynamics_and_gradients_implementation.m` | Model and gradient validation against [SoRoSim](https://github.com/SoROSim/SoRoSim) and finite differences |
-
-CI runs the C++ and Python suites on every push (`.github/workflows/tests.yml`).
+```bash
+python3 -m pytest                                  # Lie-group maths, SIP gravity model, every plot script
+ctest --test-dir build --output-on-failure         # Lie-group maths, quadrature; with Crocoddyl: analytical vs finite-difference derivatives
+```
 
 ## Citation
 
@@ -113,9 +108,5 @@ CI runs the C++ and Python suites on every push (`.github/workflows/tests.yml`).
 }
 ```
 
-## Acknowledgements
-
-Supported in part by the Dutch Research Foundation (NWO) through VENI grant ROSES 20297 (Project
-EMERGE), and by the European Union (ERC, RIPLEY, 101165078). The C++ implementation builds on
-[Crocoddyl](https://github.com/loco-3d/crocoddyl). The GVS modelling follows
-[SoRoSim](https://github.com/SoROSim/SoRoSim) (Mathew et al., IJRR 2025).
+Supported by NWO (VENI ROSES 20297, Project EMERGE) and the ERC (RIPLEY, 101165078). Built on
+[Crocoddyl](https://github.com/loco-3d/crocoddyl); GVS modelling follows [SoRoSim](https://github.com/SoROSim/SoRoSim).
