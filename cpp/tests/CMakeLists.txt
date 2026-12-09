@@ -1,0 +1,5 @@
+foreach(test_name test_lie_group test_quadrature_and_basis)
+  add_executable(${test_name} ${test_name}.cpp)
+  target_link_libraries(${test_name} PRIVATE softrobot_utils)
+  add_test(NAME ${test_name} COMMAND ${test_name})
+endforeach()
