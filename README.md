@@ -102,7 +102,7 @@ for (int k = 0; k <= 300; ++k) {                // receding horizon
 | Fig. 1: swing-up, disturbance rejection | `nominal_simulation`, `disturbance_rejection` | `plot_nominal_results.py`, `plot_disturbance_results.py` |
 | Fig. 2: analytical vs numerical derivatives (4.4× faster) | `analytical_vs_numerical` | `plot_analytical_vs_numerical.py` |
 | Fig. 3: feasibility over (m, k) | `matlab/experiments/grid_DDP_success.m`, `grid_PFL_success.m` | `control_feasibility_regions.py` |
-| Fig. 4: R-SIP, Soft Furuta | `matlab/scripts/DDP_RSIP.m`, `DDP_SoftFuruta.m` | MATLAB |
+| Fig. 4: R-SIP, Soft Furuta | `matlab/scripts/DDP_RSIP.m`, `DDP_SoftFuruta.m` | same scripts (states/input figure + `plot_robot` animation at the end) |
 | Solve time vs DoF (7–28 ms) | `ndof_computation_time` | `plot_ndof_computation_time.py` |
 
 C++ programs are in `cpp/experiments/` and write to `data/`. Plot scripts are in `python/plots/` and `python/experiments/`.
