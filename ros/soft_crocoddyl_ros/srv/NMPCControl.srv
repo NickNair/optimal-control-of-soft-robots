@@ -1,0 +1,11 @@
+# NMPCControl.srv
+# Service for NMPC control computation
+
+# Request: Current state of the soft robot
+float64[] joint_positions    # q (ndof elements)
+float64[] joint_velocities   # qdot (ndof elements)
+---
+# Response: Computed control command
+float64[] control_command    # u (nu elements)
+bool success                 # Whether computation was successful
+string message               # Status message or error description
