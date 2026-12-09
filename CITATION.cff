@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+license: BSD-3-Clause
+message: "If you use this code, please cite the paper below."
+title: "Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria: A Model-Based Optimal Control Approach"
+authors:
+  - family-names: Nair
+    given-names: Nikhil
+  - family-names: Caradonna
+    given-names: Daniele
+  - family-names: Mathew
+    given-names: Anup Teejo
+  - family-names: Renda
+    given-names: Federico
+  - family-names: Della Santina
+    given-names: Cosimo
+  - family-names: Feliu-Talegon
+    given-names: Daniel
+preferred-citation:
+  type: article
+  title: "Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria: A Model-Based Optimal Control Approach"
+  authors:
+    - family-names: Nair
+      given-names: Nikhil
+    - family-names: Caradonna
+      given-names: Daniele
+    - family-names: Mathew
+      given-names: Anup Teejo
+    - family-names: Renda
+      given-names: Federico
+    - family-names: Della Santina
+      given-names: Cosimo
+    - family-names: Feliu-Talegon
+      given-names: Daniel
+  journal: "arXiv preprint arXiv:2610.17295"
+  year: 2026
+  url: "https://arxiv.org/abs/2610.17295"

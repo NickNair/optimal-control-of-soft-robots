@@ -10,7 +10,7 @@ if ~exist(utils_dir,'dir')
     utils_dir = fullfile(fileparts(mfilename('fullpath')),'..','..','utils');
 end
 addpath(utils_dir);
-add_repo_paths;
+add_repo_paths('RSIP');
 
 % addpath("models/SIP/utils");
 

@@ -1,0 +1,12 @@
+foreach(test_name test_lie_group test_quadrature_and_basis)
+  add_executable(${test_name} ${test_name}.cpp)
+  target_link_libraries(${test_name} PRIVATE softrobot_utils)
+  add_test(NAME ${test_name} COMMAND ${test_name})
+endforeach()
+
+# Analytical vs finite-difference derivatives of the action models (needs Crocoddyl)
+if(TARGET softrobot)
+  add_executable(test_action_model_derivatives test_action_model_derivatives.cpp)
+  target_link_libraries(test_action_model_derivatives PRIVATE softrobot)
+  add_test(NAME test_action_model_derivatives COMMAND test_action_model_derivatives)
+endif()

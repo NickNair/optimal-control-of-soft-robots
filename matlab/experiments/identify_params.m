@@ -5,6 +5,9 @@ function results = identify_params(t_meas, X_meas, U_meas)
 %   t_meas : [N x 1] time vector
 %   X_meas : [N x nx] measured states (nx = 2*ndof recommended)
 %   U_meas : [N x nu] controls (nu must match what dynamicsSoftFuruta expects)
+%
+% Requires the SoftRigid model on the path: call add_repo_paths('SoftRigid') first
+% (test_synth_id.m does this).
 
 %% ------------------------------- Setup ---------------------------------
 prop = struct();

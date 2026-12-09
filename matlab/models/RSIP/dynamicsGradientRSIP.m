@@ -237,7 +237,14 @@ for i=np-1:-1:1
 end
 
 coAdgstep = Adg_hinv((ij-1)*6+1:6*ij,:)';
- 
+
+% Crossing the joint adds the base of the soft link (X = 0), whose quadrature weight
+% Ws(1) is zero (dynamicsRSIP gives it no inertia). Reset the per-point terms so the
+% first Gauss point's inertia from the last loop iteration is not counted twice.
+M_ap1 = zeros(6,6);
+N_ap1 = zeros(6,6);
+F_ap1 = zeros(6,1);
+
 M_C = coAdgstep*(M_ap1+M_C)*Adg_hinv((ij-1)*6+1:6*ij,:);
 N_C = coAdgstep*(N_ap1+N_C)*Adg_hinv((ij-1)*6+1:6*ij,:);
 F_C = coAdgstep*(F_ap1+F_C);

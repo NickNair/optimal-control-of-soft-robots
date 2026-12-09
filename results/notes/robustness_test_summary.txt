@@ -1,0 +1,214 @@
+MODEL ROBUSTNESS TEST CASES SUMMARY
+===================================
+
+Controller uses NOMINAL parameters:
+  Mass density: 1000 kg/m³
+  Stiffness: 1e+06 Pa
+  Damping: 10000 Pa·s
+
+Case 1: Nominal
+  Parameter type: nominal
+  Error level: 0%
+  File: robustness_case_1_nominal.csv
+
+Case 2: Mass +1%
+  Parameter type: mass_increase
+  Error level: 1%
+  Plant parameters:
+    Mass density: 1010 kg/m³
+  File: robustness_case_2_massincrease_1pct.csv
+
+Case 3: Mass +2%
+  Parameter type: mass_increase
+  Error level: 2%
+  Plant parameters:
+    Mass density: 1020 kg/m³
+  File: robustness_case_3_massincrease_2pct.csv
+
+Case 4: Mass +5%
+  Parameter type: mass_increase
+  Error level: 5%
+  Plant parameters:
+    Mass density: 1050 kg/m³
+  File: robustness_case_4_massincrease_5pct.csv
+
+Case 5: Mass +10%
+  Parameter type: mass_increase
+  Error level: 10%
+  Plant parameters:
+    Mass density: 1100 kg/m³
+  File: robustness_case_5_massincrease_10pct.csv
+
+Case 6: Mass +15%
+  Parameter type: mass_increase
+  Error level: 15%
+  Plant parameters:
+    Mass density: 1150 kg/m³
+  File: robustness_case_6_massincrease_15pct.csv
+
+Case 7: Mass +25%
+  Parameter type: mass_increase
+  Error level: 25%
+  Plant parameters:
+    Mass density: 1250 kg/m³
+  File: robustness_case_7_massincrease_25pct.csv
+
+Case 8: Mass +50%
+  Parameter type: mass_increase
+  Error level: 50%
+  Plant parameters:
+    Mass density: 1500 kg/m³
+  File: robustness_case_8_massincrease_50pct.csv
+
+Case 9: Mass -1%
+  Parameter type: mass_decrease
+  Error level: 1%
+  Plant parameters:
+    Mass density: 990 kg/m³
+  File: robustness_case_9_massdecrease_1pct.csv
+
+Case 10: Mass -2%
+  Parameter type: mass_decrease
+  Error level: 2%
+  Plant parameters:
+    Mass density: 980 kg/m³
+  File: robustness_case_10_massdecrease_2pct.csv
+
+Case 11: Mass -5%
+  Parameter type: mass_decrease
+  Error level: 5%
+  Plant parameters:
+    Mass density: 950 kg/m³
+  File: robustness_case_11_massdecrease_5pct.csv
+
+Case 12: Mass -10%
+  Parameter type: mass_decrease
+  Error level: 10%
+  Plant parameters:
+    Mass density: 900 kg/m³
+  File: robustness_case_12_massdecrease_10pct.csv
+
+Case 13: Mass -15%
+  Parameter type: mass_decrease
+  Error level: 15%
+  Plant parameters:
+    Mass density: 850 kg/m³
+  File: robustness_case_13_massdecrease_15pct.csv
+
+Case 14: Mass -25%
+  Parameter type: mass_decrease
+  Error level: 25%
+  Plant parameters:
+    Mass density: 750 kg/m³
+  File: robustness_case_14_massdecrease_25pct.csv
+
+Case 15: Mass -50%
+  Parameter type: mass_decrease
+  Error level: 50%
+  Plant parameters:
+    Mass density: 500 kg/m³
+  File: robustness_case_15_massdecrease_50pct.csv
+
+Case 16: Stiffness +1%
+  Parameter type: stiffness_increase
+  Error level: 1%
+  Plant parameters:
+    Stiffness: 1.01e+06 Pa
+  File: robustness_case_16_stiffnessincrease_1pct.csv
+
+Case 17: Stiffness +2%
+  Parameter type: stiffness_increase
+  Error level: 2%
+  Plant parameters:
+    Stiffness: 1.02e+06 Pa
+  File: robustness_case_17_stiffnessincrease_2pct.csv
+
+Case 18: Stiffness +5%
+  Parameter type: stiffness_increase
+  Error level: 5%
+  Plant parameters:
+    Stiffness: 1.05e+06 Pa
+  File: robustness_case_18_stiffnessincrease_5pct.csv
+
+Case 19: Stiffness +10%
+  Parameter type: stiffness_increase
+  Error level: 10%
+  Plant parameters:
+    Stiffness: 1.1e+06 Pa
+  File: robustness_case_19_stiffnessincrease_10pct.csv
+
+Case 20: Stiffness +15%
+  Parameter type: stiffness_increase
+  Error level: 15%
+  Plant parameters:
+    Stiffness: 1.15e+06 Pa
+  File: robustness_case_20_stiffnessincrease_15pct.csv
+
+Case 21: Stiffness +25%
+  Parameter type: stiffness_increase
+  Error level: 25%
+  Plant parameters:
+    Stiffness: 1.25e+06 Pa
+  File: robustness_case_21_stiffnessincrease_25pct.csv
+
+Case 22: Stiffness +50%
+  Parameter type: stiffness_increase
+  Error level: 50%
+  Plant parameters:
+    Stiffness: 1.5e+06 Pa
+  File: robustness_case_22_stiffnessincrease_50pct.csv
+
+Case 23: Stiffness -1%
+  Parameter type: stiffness_decrease
+  Error level: 1%
+  Plant parameters:
+    Stiffness: 990000 Pa
+  File: robustness_case_23_stiffnessdecrease_1pct.csv
+
+Case 24: Stiffness -2%
+  Parameter type: stiffness_decrease
+  Error level: 2%
+  Plant parameters:
+    Stiffness: 980000 Pa
+  File: robustness_case_24_stiffnessdecrease_2pct.csv
+
+Case 25: Stiffness -5%
+  Parameter type: stiffness_decrease
+  Error level: 5%
+  Plant parameters:
+    Stiffness: 950000 Pa
+  File: robustness_case_25_stiffnessdecrease_5pct.csv
+
+Case 26: Stiffness -10%
+  Parameter type: stiffness_decrease
+  Error level: 10%
+  Plant parameters:
+    Stiffness: 900000 Pa
+  File: robustness_case_26_stiffnessdecrease_10pct.csv
+
+Case 27: Stiffness -15%
+  Parameter type: stiffness_decrease
+  Error level: 15%
+  Plant parameters:
+    Stiffness: 850000 Pa
+  File: robustness_case_27_stiffnessdecrease_15pct.csv
+
+Case 28: Stiffness -25%
+  Parameter type: stiffness_decrease
+  Error level: 25%
+  Plant parameters:
+    Stiffness: 750000 Pa
+  File: robustness_case_28_stiffnessdecrease_25pct.csv
+
+Case 29: Stiffness -50%
+  Parameter type: stiffness_decrease
+  Error level: 50%
+  Plant parameters:
+    Stiffness: 500000 Pa
+  File: robustness_case_29_stiffnessdecrease_50pct.csv
+
+Total test cases: 29
+Simulation parameters:
+  Timestep: 0.01 s
+  Total time: 20 s
+  Horizon: 1 s
