@@ -5,32 +5,44 @@ title: "Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria: A Model-Ba
 authors:
   - family-names: Nair
     given-names: Nikhil
+    affiliation: "Delft University of Technology"
   - family-names: Caradonna
     given-names: Daniele
+    affiliation: "Scuola Superiore Sant'Anna"
   - family-names: Mathew
     given-names: Anup Teejo
+    affiliation: "Khalifa University"
   - family-names: Renda
     given-names: Federico
+    affiliation: "Khalifa University"
   - family-names: Della Santina
     given-names: Cosimo
+    affiliation: "Delft University of Technology"
   - family-names: Feliu-Talegon
     given-names: Daniel
+    affiliation: "University of Seville"
 preferred-citation:
   type: article
   title: "Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria: A Model-Based Optimal Control Approach"
   authors:
     - family-names: Nair
       given-names: Nikhil
+      affiliation: "Delft University of Technology"
     - family-names: Caradonna
       given-names: Daniele
+      affiliation: "Scuola Superiore Sant'Anna"
     - family-names: Mathew
       given-names: Anup Teejo
+      affiliation: "Khalifa University"
     - family-names: Renda
       given-names: Federico
+      affiliation: "Khalifa University"
     - family-names: Della Santina
       given-names: Cosimo
+      affiliation: "Delft University of Technology"
     - family-names: Feliu-Talegon
       given-names: Daniel
+      affiliation: "University of Seville"
   journal: "arXiv preprint arXiv:2610.17295"
   year: 2026
   url: "https://arxiv.org/abs/2610.17295"

@@ -1,6 +1,12 @@
 # Stabilizing Low-Stiffness Soft Robots at Unstable Equilibria
 
+**Nikhil Nair**<sup>1</sup>, **Daniele Caradonna**<sup>2</sup>, **Anup Teejo Mathew**<sup>3</sup>, **Federico Renda**<sup>3</sup>, **Cosimo Della Santina**<sup>1</sup>, **Daniel Feliu-Talegon**<sup>4</sup><br>
+<sup>1</sup>TU Delft · <sup>2</sup>Scuola Superiore Sant'Anna · <sup>3</sup>Khalifa University · <sup>4</sup>University of Seville
+
+*IEEE Conference on Decision and Control (CDC) 2026*
+
 [![paper](https://img.shields.io/badge/arXiv-2610.17295-b31b1b)](https://arxiv.org/abs/2610.17295)
+[![CDC 2026](https://img.shields.io/badge/CDC-2026-1f4e79)](https://css.paperplaza.net/conferences/conferences/CDC26/program/CDC26_ContentListWeb_4.html#that6_05)
 [![thesis](https://img.shields.io/badge/MSc_thesis-TU_Delft-00a6d6)](https://repository.tudelft.nl/record/uuid:cc50c41d-1f8d-4328-adda-f1b2e3117635)
 [![license](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
 [![tests](https://github.com/NickNair/optimal-control-of-soft-robots/actions/workflows/tests.yml/badge.svg)](.github/workflows/tests.yml)
