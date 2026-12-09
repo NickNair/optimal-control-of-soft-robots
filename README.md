@@ -3,7 +3,7 @@
 **Nikhil Nair**<sup>1</sup>, **Daniele Caradonna**<sup>2</sup>, **Anup Teejo Mathew**<sup>3</sup>, **Federico Renda**<sup>3</sup>, **Cosimo Della Santina**<sup>1</sup>, **Daniel Feliu-Talegon**<sup>4</sup><br>
 <sup>1</sup>TU Delft · <sup>2</sup>Scuola Superiore Sant'Anna · <sup>3</sup>Khalifa University · <sup>4</sup>University of Seville
 
-*IEEE Conference on Decision and Control (CDC) 2026*
+*[IEEE Conference on Decision and Control (CDC) 2026](https://css.paperplaza.net/conferences/conferences/CDC26/program/CDC26_ContentListWeb_4.html#that6_05)*
 
 [![paper](https://img.shields.io/badge/arXiv-2610.17295-b31b1b)](https://arxiv.org/abs/2610.17295)
 [![CDC 2026](https://img.shields.io/badge/CDC-2026-1f4e79)](https://css.paperplaza.net/conferences/conferences/CDC26/program/CDC26_ContentListWeb_4.html#that6_05)
