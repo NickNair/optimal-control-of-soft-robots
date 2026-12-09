@@ -72,7 +72,7 @@ std::shared_ptr<crocoddyl::ActionModelAbstract> model_nd =
   const std::vector<Eigen::VectorXd>& xs_ = solver.get_xs();
   const std::vector<Eigen::VectorXd>& us_ = solver.get_us();
 
-  std::ofstream fout("../python_scripts/trajectory.csv");
+  std::ofstream fout(SOFTROBOT_DATA_DIR "/inverted_pendulum_trajectory.csv");
   fout << "t,theta,theta_dot,u\n";
   double dt = 0.01;
   for (std::size_t i = 0; i < N; ++i) {

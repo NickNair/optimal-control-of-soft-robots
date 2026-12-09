@@ -91,7 +91,7 @@ int main(int argc, char** argv) {
   std::vector<std::shared_ptr<ActionModelAbstract>> running_models(N, model_run);
   auto problem = std::make_shared<ShootingProblem>(x, running_models, model_term);
 
-  std::ofstream csv("../python_scripts/trajectory.csv");
+  std::ofstream csv(SOFTROBOT_DATA_DIR "/trajectory.csv");
   csv << "t,q1,q2,q1d,q2d,u\n";
 
   // quick diff check (unchanged)

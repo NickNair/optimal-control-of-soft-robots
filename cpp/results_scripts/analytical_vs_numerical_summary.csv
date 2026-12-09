@@ -1,3 +1,0 @@
-method,uses_numerical_diff,avg_solve_time_ms,total_simulation_time_ms,nmpc_iterations,avg_cost,final_state_norm,converged
-Analytical Derivatives,0,10.218839,15429.901000,1500,1.726887e+03,5.978509e-27,1
-Numerical Derivatives,1,45.215398,67924.657000,1500,9.327825e+02,1.110528e-07,1

@@ -75,19 +75,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-# Example executables
-add_executable(inverted_pendulum_example examples/inverted_pendulum_fddp.cpp)
-target_link_libraries(inverted_pendulum_example ${PROJECT_NAME} ${catkin_LIBRARIES})
-
-add_executable(soft_link_example examples/soft_link_fddp.cpp)
-target_link_libraries(soft_link_example ${PROJECT_NAME} ${catkin_LIBRARIES})
-
-add_executable(r_soft_link_example examples/r_soft_link_fddp.cpp)
-target_link_libraries(r_soft_link_example ${PROJECT_NAME} ${catkin_LIBRARIES})
-
-add_executable(cdm_fddp_example examples/cdm_fddp.cpp)
-target_link_libraries(cdm_fddp_example ${PROJECT_NAME} ${catkin_LIBRARIES})
-
+# ROS nodes
 # NMPC Controller Node
 add_executable(nmpc_controller_node src/nmpc_controller_node.cpp)
 target_link_libraries(nmpc_controller_node 
@@ -105,7 +93,7 @@ target_link_libraries(rsoft_link_simulator_node
 )
 
 # Install targets
-install(TARGETS ${PROJECT_NAME} inverted_pendulum_example soft_link_example r_soft_link_example cdm_fddp_example nmpc_controller_node rsoft_link_simulator_node
+install(TARGETS ${PROJECT_NAME} nmpc_controller_node rsoft_link_simulator_node
   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}

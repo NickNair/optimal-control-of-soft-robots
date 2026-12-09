@@ -157,7 +157,7 @@ std::cout<<"Here";
   std::vector<Eigen::VectorXd> us(N, Eigen::VectorXd::Zero(1));
 
   // Logging
-  std::ofstream csv("../python_scripts/trajectory_.csv");
+  std::ofstream csv(SOFTROBOT_DATA_DIR "/trajectory_.csv");
   csv << "t";
   for (int i = 0; i < 2*ndof; ++i) csv << ",x" << i+1;
   csv << ",u\n";

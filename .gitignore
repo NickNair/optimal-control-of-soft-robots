@@ -1,11 +1,30 @@
-# Ignore backup and video files
-*.avi
-*.asv
+# Build output
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.log
 
-# Ignore MATLAB specific files
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+env/
+
+# MATLAB
+*.asv
 *.fig
 *.mexw32
 *.mexw64
 *.slxc
 *.mdl.autosave
 
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Large media
+*.avi

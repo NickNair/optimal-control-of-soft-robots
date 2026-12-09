@@ -89,7 +89,7 @@ int main(int argc, char** argv) {
   std::vector<Eigen::VectorXd> us(N, 1 * Eigen::VectorXd::Zero(2));
 
   // Logging
-  std::ofstream file("../python_scripts/trajectory.csv");
+  std::ofstream file(SOFTROBOT_DATA_DIR "/trajectory.csv");
   
 
   Eigen::VectorXd x = x0;
@@ -111,7 +111,7 @@ int main(int argc, char** argv) {
   xs_ = solver.get_xs();
   us_ = solver.get_us();
 
-  std::ofstream fout("../python_scripts/trajectory.csv");
+  std::ofstream fout(SOFTROBOT_DATA_DIR "/trajectory.csv");
   fout << "t";
   for (int i = 0; i < 2 * ndof; ++i) {
     fout << ",x" << i;
