@@ -241,7 +241,7 @@ xlabel('$t \ (s)$','Interpreter','latex');
 ylabel('$u(t)$','Interpreter','latex');
 title('Control Input Over Time');
 legend({'$u$', '$u_{ref}$'}, 'Interpreter','latex');
-grid on; set(gca,   );
+grid on; set(gca,'FontSize',25);
 
 subplot(1,2,1);
 stairs(k(1:500), X_sim(1:500,1), 'b', 'LineWidth', 4); hold on;
