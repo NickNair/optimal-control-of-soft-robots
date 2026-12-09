@@ -12,12 +12,12 @@ namespace crocoddyl
 
   // template <typename Scalar>
   // ActionModelSoftLinkTpl<Scalar>::ActionModelSoftLinkTpl()
-  //     : Base(std::make_shared<StateVectorTpl<Scalar>>(4), 1, 5),
+  //     : Base(softrobot::make_shared<StateVectorTpl<Scalar>>(4), 1, 5),
   //       dt_(Scalar(0.01)), cost_weights_(VectorXs::Ones(5)) {}
 
   template <typename Scalar>
   ActionModelSoftLinkTpl<Scalar>::ActionModelSoftLinkTpl()
-      : Base(std::make_shared<StateVectorTpl<Scalar>>(4), 1),
+      : Base(softrobot::make_shared<StateVectorTpl<Scalar>>(4), 1),
         dt_(0.01),
         ndof_(2),
         nu_dim_(1),
@@ -32,7 +32,7 @@ namespace crocoddyl
 
   template <typename Scalar>
   ActionModelSoftLinkTpl<Scalar>::ActionModelSoftLinkTpl(const SoftLinkParams<Scalar> &params)
-      : Base(std::make_shared<StateVectorTpl<Scalar>>(2 * params.ndof), params.nu),
+      : Base(softrobot::make_shared<StateVectorTpl<Scalar>>(2 * params.ndof), params.nu),
         dt_(params.dt),
         ndof_(params.ndof),
         nu_dim_(params.nu),
@@ -45,6 +45,7 @@ namespace crocoddyl
     // Additional setup if needed
 
     softrobot::gaussQuadrature<Scalar>(nc_, Xs_, Ws_, np_);
+    cost_weights_ = VectorXs::Ones(2 * ndof_ + nu_dim_);  // overwritten by set_cost_weights()
     xi_star_ = params.xi_star.template cast<Scalar>();
     g_init_ = params.g_init.template cast<Scalar>();
 
@@ -65,11 +66,7 @@ namespace crocoddyl
     Eigen::Matrix<Scalar, 6, 6> Upsilon = damping_ * (Eigen::Matrix<Scalar, 6, 1>() << Jx, 3 * Jy, 3 * Jz, 3 * A, A, A).finished().asDiagonal();
 
     // Debug print
-    std::cout << "Gauss Quadrature Output:\n";
 
-    std::cout << "Xs = " << Xs_ << std::endl;
-    std::cout << "Ws = " << Ws_ << std::endl;
-    std::cout << "Sigma = " << Sigma << std::endl;
     // std::cout << "np = " << np_ << std::endl;
     Eigen::Matrix<Scalar, 6, Eigen::Dynamic> B_X(6, ndof_);
     B_matrices_.resize(2 * np_ - 1);
@@ -94,7 +91,7 @@ namespace crocoddyl
 
   template <typename Scalar>
   void ActionModelSoftLinkTpl<Scalar>::calc(
-      const std::shared_ptr<ActionDataAbstract> &data,
+      const softrobot::shared_ptr<ActionDataAbstract> &data,
       const Eigen::Ref<const VectorXs> &x,
       const Eigen::Ref<const VectorXs> &u)
   {
@@ -259,7 +256,7 @@ namespace crocoddyl
 
   template <typename Scalar>
   void ActionModelSoftLinkTpl<Scalar>::calcDiff(
-      const std::shared_ptr<ActionDataAbstract> &data,
+      const softrobot::shared_ptr<ActionDataAbstract> &data,
       const Eigen::Ref<const VectorXs> &x,
       const Eigen::Ref<const VectorXs> &u)
   {
@@ -575,17 +572,17 @@ namespace crocoddyl
   }
 
   template <typename Scalar>
-  std::shared_ptr<typename ActionModelSoftLinkTpl<Scalar>::ActionDataAbstract>
+  softrobot::shared_ptr<typename ActionModelSoftLinkTpl<Scalar>::ActionDataAbstract>
   ActionModelSoftLinkTpl<Scalar>::createData()
   {
-    return std::make_shared<Data>(this);
+    return softrobot::make_shared<Data>(this);
   }
 
   template <typename Scalar>
   bool ActionModelSoftLinkTpl<Scalar>::checkData(
-      const std::shared_ptr<ActionDataAbstract> &data)
+      const softrobot::shared_ptr<ActionDataAbstract> &data)
   {
-    return static_cast<bool>(std::dynamic_pointer_cast<Data>(data));
+    return static_cast<bool>(softrobot::dynamic_pointer_cast<Data>(data));
   }
 
   template <typename Scalar>

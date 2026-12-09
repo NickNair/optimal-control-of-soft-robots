@@ -7,7 +7,7 @@
 #include <geometry_msgs/Vector3.h>
 #include <soft_crocoddyl_ros/NMPCControl.h>
 
-#include "soft_crocoddyl_ros/action_model_r_soft_link.hpp"
+#include "softrobot/action_model_r_soft_link.hpp"
 
 #include <Eigen/Dense>
 #include <memory>
@@ -44,7 +44,7 @@ private:
     // RSoftLink dynamics model
     std::unique_ptr<crocoddyl::ActionModelRSoftLinkTpl<double>> dynamics_model_;
     crocoddyl::RSoftLinkParams<double> params_;
-    boost::shared_ptr<crocoddyl::ActionDataAbstractTpl<double>> model_data_;
+    softrobot::shared_ptr<crocoddyl::ActionDataAbstractTpl<double>> model_data_;
     
     // Initial conditions
     Eigen::VectorXd initial_state_;

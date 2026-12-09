@@ -111,7 +111,7 @@ void NMPCControllerNode::initializeParameters() {
 
 void NMPCControllerNode::initializeCrocoddylModels() {
     // Create running model
-    running_model_ = boost::make_shared<crocoddyl::ActionModelRSoftLinkTpl<double>>(params_);
+    running_model_ = softrobot::make_shared<crocoddyl::ActionModelRSoftLinkTpl<double>>(params_);
     running_model_->set_cost_weights(running_weights_);
     running_model_->set_u_lb(u_min_);
     running_model_->set_u_ub(u_max_);
@@ -120,7 +120,7 @@ void NMPCControllerNode::initializeCrocoddylModels() {
     running_model_->set_x_goal(w);
 
     // Create terminal model
-    terminal_model_ = boost::make_shared<crocoddyl::ActionModelRSoftLinkTpl<double>>(params_);
+    terminal_model_ = softrobot::make_shared<crocoddyl::ActionModelRSoftLinkTpl<double>>(params_);
     terminal_model_->set_cost_weights(terminal_weights_);
     terminal_model_->set_u_lb(u_min_);
     terminal_model_->set_u_ub(u_max_);
@@ -140,8 +140,8 @@ void NMPCControllerNode::initializeWarmStart() {
     us_warmstart_.resize(N_, Eigen::VectorXd::Zero(1));
     
     // Create initial shooting problem
-    std::vector<boost::shared_ptr<crocoddyl::ActionModelAbstractTpl<double>>> running_models(N_, running_model_);
-    problem_ = boost::make_shared<crocoddyl::ShootingProblem>(x_init, running_models, terminal_model_);
+    std::vector<softrobot::shared_ptr<crocoddyl::ActionModelAbstractTpl<double>>> running_models(N_, running_model_);
+    problem_ = softrobot::make_shared<crocoddyl::ShootingProblem>(x_init, running_models, terminal_model_);
     
     // Don't create solver here - create it fresh each time like the original example
     

@@ -4,6 +4,7 @@
 #include "crocoddyl/core/action-base.hpp"
 #include "crocoddyl/core/fwd.hpp"
 #include "crocoddyl/core/states/euclidean.hpp"
+#include "softrobot/compat.hpp"
 
 namespace crocoddyl {
 
@@ -45,16 +46,16 @@ class ActionModelSoftLinkTpl : public ActionModelAbstractTpl<_Scalar> {
   virtual ~ActionModelSoftLinkTpl() = default;
   
 
-  virtual void calc(const std::shared_ptr<ActionDataAbstract>& data,
+  virtual void calc(const softrobot::shared_ptr<ActionDataAbstract>& data,
                     const Eigen::Ref<const VectorXs>& x,
                     const Eigen::Ref<const VectorXs>& u) override;
 
-  virtual void calcDiff(const std::shared_ptr<ActionDataAbstract>& data,
+  virtual void calcDiff(const softrobot::shared_ptr<ActionDataAbstract>& data,
                         const Eigen::Ref<const VectorXs>& x,
                         const Eigen::Ref<const VectorXs>& u) override;
 
-  virtual std::shared_ptr<ActionDataAbstract> createData() override;
-  virtual bool checkData(const std::shared_ptr<ActionDataAbstract>& data) override;
+  virtual softrobot::shared_ptr<ActionDataAbstract> createData() override;
+  virtual bool checkData(const softrobot::shared_ptr<ActionDataAbstract>& data) override;
 
   void set_cost_weights(const VectorXs& weights) { cost_weights_ = weights; }
 

@@ -2,12 +2,12 @@ namespace crocoddyl {
 
 template <typename Scalar>
 ActionModelInvertedPendulumTpl<Scalar>::ActionModelInvertedPendulumTpl()
-    : Base(std::make_shared<StateVectorTpl<Scalar>>(2), 1,3),
+    : Base(softrobot::make_shared<StateVectorTpl<Scalar>>(2), 1,3),
       m_(1.0), l_(1.0), g_(9.81), dt_(0.01), cost_weights_(VectorXs::Ones(3)) {}
 
 template <typename Scalar>
 void ActionModelInvertedPendulumTpl<Scalar>::calc(
-    const std::shared_ptr<ActionDataAbstractTpl<Scalar>>& data,
+    const softrobot::shared_ptr<ActionDataAbstractTpl<Scalar>>& data,
     const Eigen::Ref<const VectorXs>& x,
     const Eigen::Ref<const VectorXs>& u) {
   Data* d = static_cast<Data*>(data.get());
@@ -27,7 +27,7 @@ void ActionModelInvertedPendulumTpl<Scalar>::calc(
 
 template <typename Scalar>
 void ActionModelInvertedPendulumTpl<Scalar>::calcDiff(
-    const std::shared_ptr<ActionDataAbstractTpl<Scalar>>& data,
+    const softrobot::shared_ptr<ActionDataAbstractTpl<Scalar>>& data,
     const Eigen::Ref<const VectorXs>& x,
     const Eigen::Ref<const VectorXs>& u) {
   Data* d = static_cast<Data*>(data.get());
@@ -59,15 +59,15 @@ void ActionModelInvertedPendulumTpl<Scalar>::calcDiff(
 }
 
 template <typename Scalar>
-std::shared_ptr<ActionDataAbstractTpl<Scalar>>
+softrobot::shared_ptr<ActionDataAbstractTpl<Scalar>>
 ActionModelInvertedPendulumTpl<Scalar>::createData() {
-  return std::make_shared<Data>(this);
+  return softrobot::make_shared<Data>(this);
 }
 
 template <typename Scalar>
 bool ActionModelInvertedPendulumTpl<Scalar>::checkData(
-    const std::shared_ptr<ActionDataAbstractTpl<Scalar>>& data) {
-  return static_cast<bool>(std::dynamic_pointer_cast<Data>(data));
+    const softrobot::shared_ptr<ActionDataAbstractTpl<Scalar>>& data) {
+  return static_cast<bool>(softrobot::dynamic_pointer_cast<Data>(data));
 }
 
 template <typename Scalar>

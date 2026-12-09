@@ -1,16 +1,12 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(soft_crocoddyl_ros)
 
-# Set C++17 standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-# Set build type to Release if not specified
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# Find catkin macros and libraries
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   std_msgs
@@ -19,7 +15,6 @@ find_package(catkin REQUIRED COMPONENTS
   message_generation
 )
 
-# Find crocoddyl - check conda environment first if CONDA_PREFIX is set
 if(DEFINED ENV{CONDA_PREFIX})
   set(CMAKE_PREFIX_PATH $ENV{CONDA_PREFIX} ${CMAKE_PREFIX_PATH})
 endif()
@@ -28,7 +23,16 @@ find_package(crocoddyl REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(Boost REQUIRED)
 
-# Generate services
+# The soft-robot models are shared with the standalone C++ project in <repo>/cpp.
+# Resolve symlinks first so this also works when the package is symlinked into a workspace.
+get_filename_component(_pkg_dir "${CMAKE_CURRENT_SOURCE_DIR}" REALPATH)
+set(SOFTROBOT_CPP_DIR "${_pkg_dir}/../../cpp" CACHE PATH "Path to the repository's cpp/ folder")
+get_filename_component(SOFTROBOT_CPP_DIR "${SOFTROBOT_CPP_DIR}" ABSOLUTE)
+if(NOT EXISTS "${SOFTROBOT_CPP_DIR}/include/softrobot/action_model_r_soft_link.hpp")
+  message(FATAL_ERROR "Shared models not found in ${SOFTROBOT_CPP_DIR}. "
+                      "Build this package from a full clone of the repository or set -DSOFTROBOT_CPP_DIR.")
+endif()
+
 add_service_files(
   FILES
   NMPCControl.srv
@@ -39,60 +43,41 @@ generate_messages(
   std_msgs
 )
 
-# Catkin package configuration
 catkin_package(
-  INCLUDE_DIRS include
+  INCLUDE_DIRS include ${SOFTROBOT_CPP_DIR}/include
   LIBRARIES ${PROJECT_NAME}
   CATKIN_DEPENDS roscpp std_msgs sensor_msgs geometry_msgs message_runtime
   DEPENDS crocoddyl
 )
 
-# Include directories
 include_directories(
   include
+  ${SOFTROBOT_CPP_DIR}/include
   ${catkin_INCLUDE_DIRS}
   ${EIGEN3_INCLUDE_DIRS}
   ${Boost_INCLUDE_DIRS}
 )
 
-# Core dynamics library
+# Soft-robot action models (same sources as the standalone C++ library)
 add_library(${PROJECT_NAME}
-    src/action_model_inverted_pendulum.cpp
-    src/action_model_soft_link.cpp
-    src/action_model_r_soft_link.cpp
+  ${SOFTROBOT_CPP_DIR}/src/action_model_inverted_pendulum.cpp
+  ${SOFTROBOT_CPP_DIR}/src/action_model_soft_link.cpp
+  ${SOFTROBOT_CPP_DIR}/src/action_model_r_soft_link.cpp
 )
-
-target_link_libraries(${PROJECT_NAME} 
+target_link_libraries(${PROJECT_NAME}
   ${catkin_LIBRARIES}
   crocoddyl::crocoddyl
   ${Boost_LIBRARIES}
 )
-
-target_include_directories(${PROJECT_NAME} PUBLIC
-  ${PROJECT_SOURCE_DIR}/include
-  ${EIGEN3_INCLUDE_DIRS}
-)
-
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # ROS nodes
-# NMPC Controller Node
-add_executable(nmpc_controller_node src/nmpc_controller_node.cpp)
-target_link_libraries(nmpc_controller_node 
-  ${PROJECT_NAME} 
-  ${catkin_LIBRARIES}
-  crocoddyl::crocoddyl
-)
+foreach(node nmpc_controller_node rsoft_link_simulator_node)
+  add_executable(${node} src/${node}.cpp)
+  add_dependencies(${node} ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+  target_link_libraries(${node} ${PROJECT_NAME} ${catkin_LIBRARIES} crocoddyl::crocoddyl)
+endforeach()
 
-# RSoftLink Simulator Node
-add_executable(rsoft_link_simulator_node src/rsoft_link_simulator_node.cpp)
-target_link_libraries(rsoft_link_simulator_node 
-  ${PROJECT_NAME} 
-  ${catkin_LIBRARIES}
-  crocoddyl::crocoddyl
-)
-
-# Install targets
 install(TARGETS ${PROJECT_NAME} nmpc_controller_node rsoft_link_simulator_node
   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
@@ -101,7 +86,12 @@ install(TARGETS ${PROJECT_NAME} nmpc_controller_node rsoft_link_simulator_node
 
 install(DIRECTORY include/${PROJECT_NAME}/
   DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION}
-  FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp" PATTERN "*.hxx"
+  FILES_MATCHING PATTERN "*.hpp"
+)
+
+install(DIRECTORY ${SOFTROBOT_CPP_DIR}/include/softrobot/
+  DESTINATION ${CATKIN_GLOBAL_INCLUDE_DESTINATION}/softrobot
+  FILES_MATCHING PATTERN "*.hpp" PATTERN "*.hxx"
 )
 
 install(DIRECTORY scripts/

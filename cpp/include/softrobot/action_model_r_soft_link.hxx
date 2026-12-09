@@ -12,12 +12,12 @@ namespace crocoddyl
 
   // template <typename Scalar>
   // ActionModelRRSoftLinkTpl<Scalar>::ActionModelRRSoftLinkTpl()
-  //     : Base(std::make_shared<StateVectorTpl<Scalar>>(4), 1, 5),
+  //     : Base(softrobot::make_shared<StateVectorTpl<Scalar>>(4), 1, 5),
   //       dt_(Scalar(0.01)), cost_weights_(VectorXs::Ones(5)) {}
 
   template <typename Scalar>
   ActionModelRSoftLinkTpl<Scalar>::ActionModelRSoftLinkTpl()
-      : Base(std::make_shared<StateVectorTpl<Scalar>>(4), 1),
+      : Base(softrobot::make_shared<StateVectorTpl<Scalar>>(4), 1),
         dt_(0.01),
         ndof_(2),
         nu_dim_(1),
@@ -32,7 +32,7 @@ namespace crocoddyl
 
   template <typename Scalar>
   ActionModelRSoftLinkTpl<Scalar>::ActionModelRSoftLinkTpl(const RSoftLinkParams<Scalar> &params)
-      : Base(std::make_shared<StateVectorTpl<Scalar>>(2 * params.ndof), params.nu),
+      : Base(softrobot::make_shared<StateVectorTpl<Scalar>>(2 * params.ndof), params.nu),
         dt_(params.dt),
         ndof_(params.ndof),
         nu_dim_(params.nu),
@@ -46,7 +46,8 @@ namespace crocoddyl
 
     L_      = params.length;
     softrobot::gaussQuadrature<Scalar>(nc_, Xs_, Ws_, np_);
-    std::cout<<Xs_<<"\n";
+    cost_weights_ = VectorXs::Ones(2 * ndof_ + nu_dim_);  // overwritten by set_cost_weights()
+    x_goal_ = VectorXs::Zero(2 * ndof_);                  // upright equilibrium; see set_x_goal()
     xi_star_joint_ = params.xi_star_joint.template cast<Scalar>();
     xi_star_soft_ = params.xi_star_soft.template cast<Scalar>();
     B_joint_ = params.B_joint.template cast<Scalar>();
@@ -120,7 +121,7 @@ namespace crocoddyl
 
   template <typename Scalar>
   void ActionModelRSoftLinkTpl<Scalar>::calc(
-      const std::shared_ptr<ActionDataAbstract> &data,
+      const softrobot::shared_ptr<ActionDataAbstract> &data,
       const Eigen::Ref<const VectorXs> &x,
       const Eigen::Ref<const VectorXs> &u)
   {
@@ -320,7 +321,7 @@ namespace crocoddyl
 
   template <typename Scalar>
   void ActionModelRSoftLinkTpl<Scalar>::calcDiff(
-      const std::shared_ptr<ActionDataAbstract> &data,
+      const softrobot::shared_ptr<ActionDataAbstract> &data,
       const Eigen::Ref<const VectorXs> &x,
       const Eigen::Ref<const VectorXs> &u)
   {
@@ -713,6 +714,12 @@ namespace crocoddyl
 }
 // Final step (rigid segment)
 
+// The point added when crossing the joint is the base of the soft link (X = 0), whose
+// quadrature weight Ws_[0] is zero (calc() gives it no inertia either). Reset the per-point
+// terms so the first Gauss point's inertia from the last loop iteration is not counted twice.
+M_ap1.setZero(6, 6);
+N_ap1.setZero(6, 6);
+F_ap1.setZero(6, 1);
 
 // Range blocks
 int idx6 = (ij - 1) * 6;
@@ -878,17 +885,17 @@ fu_cont.tail(ndof_) = M.ldlt().solve(B);
   }
 
   template <typename Scalar>
-  std::shared_ptr<typename ActionModelRSoftLinkTpl<Scalar>::ActionDataAbstract>
+  softrobot::shared_ptr<typename ActionModelRSoftLinkTpl<Scalar>::ActionDataAbstract>
   ActionModelRSoftLinkTpl<Scalar>::createData()
   {
-    return std::make_shared<Data>(this);
+    return softrobot::make_shared<Data>(this);
   }
 
   template <typename Scalar>
   bool ActionModelRSoftLinkTpl<Scalar>::checkData(
-      const std::shared_ptr<ActionDataAbstract> &data)
+      const softrobot::shared_ptr<ActionDataAbstract> &data)
   {
-    return static_cast<bool>(std::dynamic_pointer_cast<Data>(data));
+    return static_cast<bool>(softrobot::dynamic_pointer_cast<Data>(data));
   }
 
   template <typename Scalar>

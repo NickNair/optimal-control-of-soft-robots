@@ -8,7 +8,7 @@
 #include <geometry_msgs/Twist.h>
 #include <soft_crocoddyl_ros/NMPCControl.h>
 
-#include "soft_crocoddyl_ros/action_model_r_soft_link.hpp"
+#include "softrobot/action_model_r_soft_link.hpp"
 #include "crocoddyl/core/solvers/fddp.hpp"
 #include "crocoddyl/core/utils/timer.hpp"
 
@@ -43,9 +43,9 @@ private:
     int max_solver_iters_;
     
     // Crocoddyl objects
-    boost::shared_ptr<crocoddyl::ActionModelRSoftLinkTpl<double>> running_model_;
-    boost::shared_ptr<crocoddyl::ActionModelRSoftLinkTpl<double>> terminal_model_;
-    boost::shared_ptr<crocoddyl::ShootingProblem> problem_;
+    softrobot::shared_ptr<crocoddyl::ActionModelRSoftLinkTpl<double>> running_model_;
+    softrobot::shared_ptr<crocoddyl::ActionModelRSoftLinkTpl<double>> terminal_model_;
+    softrobot::shared_ptr<crocoddyl::ShootingProblem> problem_;
     
     // Warm start trajectories
     std::vector<Eigen::VectorXd> xs_warmstart_;
