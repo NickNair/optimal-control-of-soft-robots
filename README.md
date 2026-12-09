@@ -64,7 +64,7 @@ python3 -m pytest                                      # run from the repo root
 ### C++: Crocoddyl NMPC
 
 Requirements: CMake ≥ 3.14, a C++17 compiler, Eigen 3,
-[Crocoddyl](https://github.com/loco-3d/crocoddyl) ≥ 3.0, and (optionally)
+[Crocoddyl](https://github.com/loco-3d/crocoddyl) 3.x (`pip install crocoddyl` works too), and (optionally)
 [mim_solvers](https://github.com/machines-in-motion/mim_solvers) for the SQP/CSQP comparisons.
 
 ```bash
@@ -96,7 +96,7 @@ See [`ros/soft_crocoddyl_ros/README.md`](ros/soft_crocoddyl_ros/README.md).
 
 | Suite | Command | What it checks |
 |---|---|---|
-| C++ (Eigen only) | `ctest --test-dir build` | SE(3)/se(3) operator identities, exp map against the matrix exponential, tangent map and its derivative against finite differences, Gauss quadrature exactness, Legendre strain basis, Magnus step |
+| C++ | `ctest --test-dir build` | Eigen only: SE(3)/se(3) operator identities, exp and tangent maps against the matrix exponential and finite differences, Gauss quadrature, Legendre basis, Magnus step. With Crocoddyl: analytical action-model derivatives (SIP, R-SIP) against finite differences |
 | Python | `python3 -m pytest` | Same Lie-group identities for the Python port; SIP gravity stiffness `dG/dq` against its closed form and a finite-difference Hessian of the potential; every plotting script runs on the committed data |
 | MATLAB | `matlab/scripts/validateSIP_model.m`, `validateRSIP_model.m`, `compare_dynamics_and_gradients_implementation.m` | Model and gradient validation against [SoRoSim](https://github.com/SoROSim/SoRoSim) and finite differences |
 

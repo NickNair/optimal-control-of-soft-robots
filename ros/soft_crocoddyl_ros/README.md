@@ -17,15 +17,19 @@ link, quadratic curvature, 3 + 1 DoF).
 
 ## Build and run
 
+The package builds the soft-robot models from `cpp/` in this repository, so keep the whole
+repository together. catkin only picks up `ros/soft_crocoddyl_ros` (the one `package.xml`).
+
 ```bash
-# inside a catkin workspace: src/ → symlink or copy this folder
-catkin build soft_crocoddyl_ros        # or catkin_make
+cd ~/catkin_ws/src
+git clone <this repository>            # or symlink an existing clone
+cd .. && catkin build soft_crocoddyl_ros   # or catkin_make
 source devel/setup.bash
 
 roslaunch soft_crocoddyl_ros nmpc_with_simulator.launch   # closed loop in simulation
 roslaunch soft_crocoddyl_ros nmpc_controller.launch       # controller only (hardware)
 ```
 
-Dependencies: ROS Noetic, Eigen 3, Boost, and Crocoddyl **1.x/2.x** (the `boost::shared_ptr`
-API). The models in `include/soft_crocoddyl_ros/` mirror `cpp/include/softrobot/` from this
-repository. Port any model fix to both places.
+Dependencies: ROS Noetic, Eigen 3, Boost, and Crocoddyl 1.x/2.x or 3.x (`softrobot/compat.hpp`
+selects `boost::` or `std::` smart pointers to match). If the package is not inside a full clone,
+pass `-DSOFTROBOT_CPP_DIR=/path/to/repo/cpp`.
