@@ -98,7 +98,6 @@ for (int k = 0; k <= 300; ++k) {                // receding horizon
 | Fig. 3: feasibility over (m, k) | `matlab/experiments/grid_DDP_success.m`, `grid_PFL_success.m` | `control_feasibility_regions.py` |
 | Fig. 4: R-SIP, Soft Furuta | `matlab/scripts/DDP_RSIP.m`, `DDP_SoftFuruta.m` | MATLAB |
 | Solve time vs DoF (7–28 ms) | `ndof_computation_time` | `plot_ndof_computation_time.py` |
-| Figs. 5–6: Franka + cable | `ros/soft_crocoddyl_ros` | — |
 
 C++ programs are in `cpp/experiments/` and write to `data/`. Plot scripts are in `python/plots/` and `python/experiments/`.
 
