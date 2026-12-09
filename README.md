@@ -9,11 +9,22 @@ Geometric Variable Strain (GVS) model with **analytical derivatives** and runs a
 stabilizes soft robots in low-stiffness regimes where collocated and non-collocated PFL fail.
 
 <p align="center">
-  <img src="results/animations/sip_swingup.gif" width="62%" alt="Soft inverted pendulum swing-up with NMPC/DDP">
-  <img src="results/python_plots/control_feasibility_regions.png" width="36%" alt="Feasibility regions over mass and stiffness">
+  <a href="results/videos/hardware_experiment.mp4"><img src="results/animations/hardware_experiment.gif" width="80%" alt="Franka arm stabilizing a soft cable upright, with the model prediction alongside"></a>
 </p>
-<p align="center"><sub>Left: swing-up of the soft inverted pendulum (SIP) to its unstable upright equilibrium.
-Right: where each controller stabilizes the SIP across mass and stiffness; NMPC/DDP (dark green) reaches the lowest stiffnesses.</sub></p>
+<p align="center"><sub>Hardware: a Franka arm holds a soft cable at its unstable upright equilibrium (right), next to the GVS model (left).</sub></p>
+
+## Results
+
+| Swing-up (SIP) | Disturbance rejection | R-SIP and Soft Furuta |
+|:-:|:-:|:-:|
+| [<img src="results/animations/sip_swingup.gif" width="100%">](results/videos/sip_swingup.mp4) | [<img src="results/animations/disturbance_rejection.gif" width="100%">](results/videos/disturbance_rejection.mp4) | [<img src="results/animations/rsip_softfuruta.gif" width="100%">](results/videos/rsip_softfuruta.mp4) |
+| From curled-up to upright in 1.7 s | Tip and mid-rod pushes, recovered in about 1 s | Underactuated: one rigid joint drives the soft link |
+
+<p align="center">
+  <img src="results/python_plots/control_feasibility_regions.png" width="55%" alt="Feasibility regions over mass and stiffness">
+</p>
+<p align="center"><sub>Where each controller stabilizes the SIP across mass and stiffness. NMPC/DDP (dark green) reaches the lowest stiffnesses.
+Click a GIF for the full video; all videos are in <a href="results/videos">results/videos</a>.</sub></p>
 
 ## Repository
 
@@ -23,7 +34,7 @@ ros/          ROS 1 package for the Franka + cable hardware experiment
 matlab/       prototype: GVS models (SIP, R-SIP, Soft Furuta, …), DDP/iLQR/PFL controllers
 python/       figures, feasibility analysis, Python port of the SIP model, tests
 data/         simulation output used by every figure (CSV / MAT)
-results/      generated figures, animations and run summaries
+results/      generated figures, videos, animations and run summaries
 ```
 
 ## Quick start
